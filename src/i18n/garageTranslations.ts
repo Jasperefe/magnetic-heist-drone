@@ -1,0 +1,476 @@
+import type { PerkId, SkinId, UpgradeKey } from '../types';
+import type { LangCode } from './translations';
+
+export const GARAGE_UI_STRINGS: Record<LangCode, Record<string, string>> = {
+  en: {
+    tacticalPerks: 'TACTICAL PERKS',
+    perkActive: 'ACTIVE',
+    perkInactive: 'INACTIVE',
+    activatePerk: 'ACTIVATE',
+    deactivatePerk: 'DEACTIVATE',
+    unlockPerk: 'UNLOCK ${c}',
+  },
+  es: {
+    tacticalPerks: 'VENTAJAS TÁCTICAS',
+    perkActive: 'ACTIVA',
+    perkInactive: 'INACTIVA',
+    activatePerk: 'ACTIVAR',
+    deactivatePerk: 'DESACTIVAR',
+    unlockPerk: 'DESBLOQUEAR ${c}',
+  },
+  fr: {
+    tacticalPerks: 'ATOUTS TACTIQUES',
+    perkActive: 'ACTIF',
+    perkInactive: 'INACTIF',
+    activatePerk: 'ACTIVER',
+    deactivatePerk: 'DÉSACTIVER',
+    unlockPerk: 'DÉBLOQUER ${c}',
+  },
+  de: {
+    tacticalPerks: 'TAKTIK-PERKS',
+    perkActive: 'AKTIV',
+    perkInactive: 'INAKTIV',
+    activatePerk: 'AKTIVIEREN',
+    deactivatePerk: 'DEAKTIVIEREN',
+    unlockPerk: 'FREISCHALTEN ${c}',
+  },
+  pt: {
+    tacticalPerks: 'VANTAGENS TÁTICAS',
+    perkActive: 'ATIVO',
+    perkInactive: 'INATIVO',
+    activatePerk: 'ATIVAR',
+    deactivatePerk: 'DESATIVAR',
+    unlockPerk: 'DESBLOQUEAR ${c}',
+  },
+  it: {
+    tacticalPerks: 'VANTAGGI TATTICI',
+    perkActive: 'ATTIVO',
+    perkInactive: 'INATTIVO',
+    activatePerk: 'ATTIVA',
+    deactivatePerk: 'DISATTIVA',
+    unlockPerk: 'SBLOCCA ${c}',
+  },
+  nl: {
+    tacticalPerks: 'TACTISCHE PERKS',
+    perkActive: 'ACTIEF',
+    perkInactive: 'INACTIEF',
+    activatePerk: 'ACTIVEREN',
+    deactivatePerk: 'DEACTIVEREN',
+    unlockPerk: 'ONTGRENDEL ${c}',
+  },
+  pl: {
+    tacticalPerks: 'ATUTY TAKTYCZNE',
+    perkActive: 'AKTYWNY',
+    perkInactive: 'NIEAKTYWNY',
+    activatePerk: 'WŁĄCZ',
+    deactivatePerk: 'WYŁĄCZ',
+    unlockPerk: 'ODBLOKUJ ${c}',
+  },
+  tr: {
+    tacticalPerks: 'TAKTİK AVANTAJLAR',
+    perkActive: 'AKTİF',
+    perkInactive: 'PASİF',
+    activatePerk: 'ETKİNLEŞTİR',
+    deactivatePerk: 'DEVRE DIŞI',
+    unlockPerk: 'AÇ ${c}',
+  },
+  sv: {
+    tacticalPerks: 'TAKTISKA FÖRDELAR',
+    perkActive: 'AKTIV',
+    perkInactive: 'INAKTIV',
+    activatePerk: 'AKTIVERA',
+    deactivatePerk: 'AVAKTIVERA',
+    unlockPerk: 'LÅS UPP ${c}',
+  },
+  cs: {
+    tacticalPerks: 'TAKTICKÉ PERKY',
+    perkActive: 'AKTIVNÍ',
+    perkInactive: 'NEAKTIVNÍ',
+    activatePerk: 'AKTIVOVAT',
+    deactivatePerk: 'DEAKTIVOVAT',
+    unlockPerk: 'ODEMKNOUT ${c}',
+  },
+  uk: {
+    tacticalPerks: 'ТАКТИЧНІ ПЕРКИ',
+    perkActive: 'АКТИВНО',
+    perkInactive: 'ВИМКНЕНО',
+    activatePerk: 'УВІМКНУТИ',
+    deactivatePerk: 'ВИМКНУТИ',
+    unlockPerk: 'ВІДКРИТИ ${c}',
+  },
+  vi: {
+    tacticalPerks: 'ĐẶC QUYỀN CHIẾN THUẬT',
+    perkActive: 'ĐANG BẬT',
+    perkInactive: 'ĐANG TẮT',
+    activatePerk: 'KÍCH HOẠT',
+    deactivatePerk: 'TẮT ĐI',
+    unlockPerk: 'MỞ KHÓA ${c}',
+  },
+  th: {
+    tacticalPerks: 'สกิลยุทธวิธี',
+    perkActive: 'เปิดใช้งาน',
+    perkInactive: 'ปิดใช้งาน',
+    activatePerk: 'เปิดใช้',
+    deactivatePerk: 'ปิดใช้',
+    unlockPerk: 'ปลดล็อก ${c}',
+  },
+  id: {
+    tacticalPerks: 'PERK TAKTIS',
+    perkActive: 'AKTIF',
+    perkInactive: 'NONAKTIF',
+    activatePerk: 'AKTIFKAN',
+    deactivatePerk: 'NONAKTIFKAN',
+    unlockPerk: 'BUKA ${c}',
+  },
+  ja: {
+    tacticalPerks: '戦術パーク',
+    perkActive: '有効',
+    perkInactive: '無効',
+    activatePerk: '有効化',
+    deactivatePerk: '解除',
+    unlockPerk: '解放 ${c}',
+  },
+  ko: {
+    tacticalPerks: '전술 특전',
+    perkActive: '활성',
+    perkInactive: '비활성',
+    activatePerk: '활성화',
+    deactivatePerk: '비활성화',
+    unlockPerk: '해금 ${c}',
+  },
+  zh: {
+    tacticalPerks: '战术特长',
+    perkActive: '已启用',
+    perkInactive: '未启用',
+    activatePerk: '启用',
+    deactivatePerk: '停用',
+    unlockPerk: '解锁 ${c}',
+  },
+  hi: {
+    tacticalPerks: 'टैक्टिकल पर्क्स',
+    perkActive: 'सक्रिय',
+    perkInactive: 'निष्क्रिय',
+    activatePerk: 'सक्रिय करें',
+    deactivatePerk: 'बंद करें',
+    unlockPerk: 'खोलें ${c}',
+  },
+};
+
+export const EXTRA_UPGRADES_BY_LANG: Record<
+  LangCode,
+  Record<Extract<UpgradeKey, 'pulse' | 'booster'>, { name: string; desc: string; stat: (l: number) => string }>
+> = {
+  en: {
+    pulse: { name: 'Pulse Capacitor', desc: 'Faster Magnetic Pulse recharge, wider shockwave & stronger deflects.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s CD • +${(l - 1) * 15}% Force` },
+    booster: { name: 'Afterburner Core', desc: 'Faster boost recharge, lower fuel drain & higher boost speed.', stat: (l) => `+${(l - 1) * 18}% Regen • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  es: {
+    pulse: { name: 'Condensador de Pulso', desc: 'Recarga más rápida, mayor radio de choque y desvíos potentes.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% Fuerza` },
+    booster: { name: 'Núcleo Posquemador', desc: 'Recarga veloz, menor gasto de impulso y mayor velocidad punta.', stat: (l) => `+${(l - 1) * 18}% Rec • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  fr: {
+    pulse: { name: 'Condensateur d’Impulsion', desc: 'Recharge plus rapide, onde élargie et renvois plus puissants.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% Force` },
+    booster: { name: 'Cœur Postcombustion', desc: 'Recharge rapide, moindre consommation et vitesse de pointe accrue.', stat: (l) => `+${(l - 1) * 18}% Régén • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  de: {
+    pulse: { name: 'Pulskondensator', desc: 'Schnellere Puls-Erholung, größerer Radius & stärkere Abwehr.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% Kraft` },
+    booster: { name: 'Nachbrenner-Kern', desc: 'Schnellere Boost-Regeneration, weniger Verbrauch & mehr Tempo.', stat: (l) => `+${(l - 1) * 18}% Reg • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  pt: {
+    pulse: { name: 'Capacitor de Pulso', desc: 'Recarga mais rápida, onda maior e desvios mais fortes.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% Força` },
+    booster: { name: 'Núcleo Pós-Combustão', desc: 'Recarga veloz, menor gasto de energia e maior velocidade.', stat: (l) => `+${(l - 1) * 18}% Reg • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  it: {
+    pulse: { name: 'Condensatore Impulso', desc: 'Ricarica più rapida, onda d’urto più ampia e deviazioni forti.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% Forza` },
+    booster: { name: 'Nucleo Postbruciatore', desc: 'Ricarica boost più veloce, meno consumo e velocità extra.', stat: (l) => `+${(l - 1) * 18}% Rig • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  nl: {
+    pulse: { name: 'Pulsecondensator', desc: 'Snellere puls-oplading, bredere schokgolf & sterkere weerkaatsing.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% Kracht` },
+    booster: { name: 'Naverbrander-Kern', desc: 'Sneller boostherstel, lager verbruik & hogere topsnelheid.', stat: (l) => `+${(l - 1) * 18}% Her • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  pl: {
+    pulse: { name: 'Kondensator Impulsu', desc: 'Szybszy powrót impulsu, szersza fala i mocniejsze odbicia.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% Siła` },
+    booster: { name: 'Rdzeń Dopalacza', desc: 'Szybsza regeneracja, mniejsze zużycie i wyższa prędkość.', stat: (l) => `+${(l - 1) * 18}% Reg • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  tr: {
+    pulse: { name: 'Darbe Kondansatörü', desc: 'Daha hızlı darbe dolumu, geniş şok dalgası ve güçlü sektirme.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +%${(l - 1) * 15} Güç` },
+    booster: { name: 'Art Yakıcı Çekirdek', desc: 'Daha hızlı hız dolumu, az yakıt tüketimi ve yüksek hız.', stat: (l) => `+%${(l - 1) * 18} Dolum • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  sv: {
+    pulse: { name: 'Pulskondensator', desc: 'Snabbare pulsladdning, bredare chockvåg & starkare returer.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% Kraft` },
+    booster: { name: 'Efterbrännarkärna', desc: 'Snabbare boost-återhämtning, lägre åtgång & högre toppfart.', stat: (l) => `+${(l - 1) * 18}% Åter • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  cs: {
+    pulse: { name: 'Pulzní kondenzátor', desc: 'Rychlejší nabíjení pulzu, širší vlna a silnější odrazy.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% Síla` },
+    booster: { name: 'Jádro přídavného spalování', desc: 'Rychlejší obnova boostu, nižší spotřeba a vyšší rychlost.', stat: (l) => `+${(l - 1) * 18}% Obn • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  uk: {
+    pulse: { name: 'Імпульсний конденсатор', desc: 'Швидший перезаряд імпульсу, ширша хвиля й сильніші відбиття.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}с • +${(l - 1) * 15}% Сила` },
+    booster: { name: 'Ядро форсажу', desc: 'Швидше відновлення бусту, менша витрата й вища швидкість.', stat: (l) => `+${(l - 1) * 18}% Рег • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  vi: {
+    pulse: { name: 'Tụ Điện Xung Từ', desc: 'Hồi xung nhanh hơn, sóng xung kích rộng hơn & đẩy mạnh hơn.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% Lực` },
+    booster: { name: 'Lõi Đốt Sau', desc: 'Hồi năng lượng nhanh hơn, hao ít hơn & tăng tốc cao hơn.', stat: (l) => `+${(l - 1) * 18}% Hồi • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  th: {
+    pulse: { name: 'ตัวเก็บประจุคลื่น', desc: 'รีชาร์จคลื่นเร็วขึ้น รัศมีกว้างขึ้น และสะท้อนแรงขึ้น', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}วิ • +${(l - 1) * 15}% แรง` },
+    booster: { name: 'แกนอาฟเตอร์เบิร์น', desc: 'ฟื้นบูสต์เร็วขึ้น ประหยัดพลังงาน และเร่งความเร็วสูงสุด', stat: (l) => `+${(l - 1) * 18}% ฟื้น • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  id: {
+    pulse: { name: 'Kapasitor Pulsa', desc: 'Isi ulang pulsa lebih cepat, radius lebih luas & pantulan kuat.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}d • +${(l - 1) * 15}% Gaya` },
+    booster: { name: 'Inti Afterburner', desc: 'Pemulihan turbo lebih cepat, lebih hemat & kecepatan lebih tinggi.', stat: (l) => `+${(l - 1) * 18}% Pulih • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  ja: {
+    pulse: { name: 'パルスコンデンサ', desc: '電磁パルスのクールダウン短縮、範囲拡大＆反射強化。', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% 威力` },
+    booster: { name: 'アフターバーナー', desc: 'ブースト回復高速化、消費軽減＆最高ブースト速度アップ。', stat: (l) => `+${(l - 1) * 18}% 回復 • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  ko: {
+    pulse: { name: '펄스 커패시터', desc: '자기 펄스 재사용 시간 단축, 충격파 반경 및 반사력 증가.', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}초 • +${(l - 1) * 15}% 힘` },
+    booster: { name: '애프터버너 코어', desc: '부스트 회복 가속, 연료 소모 감소 및 최고 부스트 속도 증가.', stat: (l) => `+${(l - 1) * 18}% 회복 • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  zh: {
+    pulse: { name: '脉冲电容器', desc: '缩短磁力脉冲冷却，扩大冲击波范围并增强反弹力度。', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}秒 • +${(l - 1) * 15}% 推力` },
+    booster: { name: '加力燃烧核心', desc: '加快推进恢复、降低能耗并提升最高加速速度。', stat: (l) => `+${(l - 1) * 18}% 恢复 • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+  hi: {
+    pulse: { name: 'पल्स कैपेसिटर', desc: 'तेज़ पल्स रीचार्ज, बड़ा दायरा और मज़बूत पलटवार।', stat: (l) => `${(1.35 - (l - 1) * 0.15).toFixed(2)}s • +${(l - 1) * 15}% बल` },
+    booster: { name: 'आफ़्टरबर्नर कोर', desc: 'तेज़ बूस्ट रिकवरी, कम खपत और अधिक शीर्ष गति।', stat: (l) => `+${(l - 1) * 18}% रिक • ${(1.48 + (l - 1) * 0.08).toFixed(2)}x` },
+  },
+};
+
+export const PERK_I18N: Record<LangCode, Record<PerkId, { name: string; desc: string }>> = {
+  en: {
+    blastGuard: { name: 'Blast Shielding', desc: 'Immune to your own barrel explosions & -25% Boss shockwave damage.' },
+    portalVortex: { name: 'Portal Vortex', desc: 'Expands Extraction Portal capture radius & pulls nearby loot inward.' },
+    comboMaster: { name: 'Combo Overdrive', desc: 'Extends smash combo timer by +50% & grants +25% bonus combo cash.' },
+    cashBroker: { name: 'Heist Broker', desc: 'Boosts all extracted loot values and smash cash rewards by +25%.' },
+  },
+  es: {
+    blastGuard: { name: 'Escudo Antiexplosivos', desc: 'Inmune a tus barriles explosivos y -25% de daño de choque del Jefe.' },
+    portalVortex: { name: 'Vórtice del Portal', desc: 'Amplía el radio del Portal de Extracción y atrae el botín cercano.' },
+    comboMaster: { name: 'Sobrecarga Combo', desc: 'Extiende el tiempo de combo +50% y otorga +25% de bono por combo.' },
+    cashBroker: { name: 'Corredor de Botín', desc: 'Aumenta un +25% todo el dinero extraído y los bonos de destrozo.' },
+  },
+  fr: {
+    blastGuard: { name: 'Bouclier Anti-Souffle', desc: 'Immunisé à vos barils explosifs & -25% de dégâts des ondes de Boss.' },
+    portalVortex: { name: 'Vortex du Portail', desc: 'Élargit la zone du Portail et attire le butin proche vers la sortie.' },
+    comboMaster: { name: 'Combo Survolté', desc: 'Prolonge le chrono combo de +50% et donne +25% de bonus combo.' },
+    cashBroker: { name: 'Courtier du Butin', desc: 'Augmente de +25% la valeur du butin extrait et des primes de casse.' },
+  },
+  de: {
+    blastGuard: { name: 'Explosionsschutz', desc: 'Immun gegen eigene Sprengfässer & -25% Boss-Schockwellenschaden.' },
+    portalVortex: { name: 'Portal-Sog', desc: 'Vergrößert den Portalradius und zieht nahe Beute automatisch hinein.' },
+    comboMaster: { name: 'Kombo-Overdrive', desc: 'Verlängert Kombo-Timer um +50% & gibt +25% extra Kombo-Cash.' },
+    cashBroker: { name: 'Beute-Makler', desc: 'Erhöht alle Beutewerte und Zerstörungsprämien um +25%.' },
+  },
+  pt: {
+    blastGuard: { name: 'Blindagem Explosiva', desc: 'Imune aos próprios barris e -25% de dano de choque dos Chefes.' },
+    portalVortex: { name: 'Vórtice do Portal', desc: 'Amplia o raio do Portal de Extração e puxa o saque próximo.' },
+    comboMaster: { name: 'Combo Turbo', desc: 'Estende o tempo de combo em +50% e dá +25% de bônus de combo.' },
+    cashBroker: { name: 'Corretor do Assalto', desc: 'Aumenta em +25% todo o saque extraído e os bônus de destruição.' },
+  },
+  it: {
+    blastGuard: { name: 'Scudo Antiesplosione', desc: 'Immune ai tuoi barili esplosivi e -25% danni dalle onde dei Boss.' },
+    portalVortex: { name: 'Vortice Portale', desc: 'Amplia il raggio del Portale di Estrazione e attira il bottino vicino.' },
+    comboMaster: { name: 'Combo Overdrive', desc: 'Estende il timer combo del +50% e dona +25% di bonus combo.' },
+    cashBroker: { name: 'Mediatore Colpi', desc: 'Aumenta del +25% tutti i valori del bottino e i premi distruzione.' },
+  },
+  nl: {
+    blastGuard: { name: 'Explosieschild', desc: 'Immuun voor eigen vatexplosies & -25% schade door Baas-schokgolven.' },
+    portalVortex: { name: 'Portaal-Draaikolk', desc: 'Vergroot de Portaalradius en trekt nabije buit naar binnen.' },
+    comboMaster: { name: 'Combo Overdrive', desc: 'Verlengt de combotijd met +50% & geeft +25% extra combobonus.' },
+    cashBroker: { name: 'Buitmakelaar', desc: 'Verhoogt alle buitwaarden en vernielingsbeloningen met +25%.' },
+  },
+  pl: {
+    blastGuard: { name: 'Osłona Przeciwwybuchowa', desc: 'Odporność na własne beczki oraz -25% obrażeń od fal uderzeniowych.' },
+    portalVortex: { name: 'Wir Portalu', desc: 'Zwiększa zasięg Portalu Ekstrakcji i wciąga pobliskie łupy.' },
+    comboMaster: { name: 'Kombo Overdrive', desc: 'Wydłuża czas combo o +50% i daje +25% premii gotówki za combo.' },
+    cashBroker: { name: 'Makler Łupów', desc: 'Zwiększa wartość każdego łupu i nagród za zniszczenia o +25%.' },
+  },
+  tr: {
+    blastGuard: { name: 'Patlama Kalkanı', desc: 'Kendi varil patlamalarına bağışıklık & Boss şok dalgasından -%25 hasar.' },
+    portalVortex: { name: 'Portal Girdabı', desc: 'Çıkış Portalı yakalama alanını büyütür ve yakın ganimeti içeri çeker.' },
+    comboMaster: { name: 'Kombo Hızlandırıcı', desc: 'Kombo süresini +%50 uzatır ve +%25 ek kombo nakit bonusu verir.' },
+    cashBroker: { name: 'Soygun Simsarlığı', desc: 'Tüm çıkarılan ganimet değerlerini ve yıkım ödüllerini +%25 artırır.' },
+  },
+  sv: {
+    blastGuard: { name: 'Sprängskydd', desc: 'Immun mot egna fatexplosioner & -25% skada från bossens chockvåg.' },
+    portalVortex: { name: 'Portalvirvel', desc: 'Utökar Portalens fångstradie och drar närliggande byte inåt.' },
+    comboMaster: { name: 'Kombo-Överväxel', desc: 'Förlänger kombotiden med +50% & ger +25% extra kombobonus.' },
+    cashBroker: { name: 'Kuppmäklare', desc: 'Höjer allt bärgat byte och krossbelöningar med +25%.' },
+  },
+  cs: {
+    blastGuard: { name: 'Protiexplozní štít', desc: 'Imunita vůči vlastním sudům a -25% poškození z rázové vlny Bosse.' },
+    portalVortex: { name: 'Vír portálu', desc: 'Rozšiřuje zónu Portálu extrakce a přitahuje blízkou kořist dovnitř.' },
+    comboMaster: { name: 'Kombo Overdrive', desc: 'Prodlužuje čas komba o +50% a přidává +25% bonus za kombo.' },
+    cashBroker: { name: 'Makléř kořisti', desc: 'Zvyšuje hodnotu veškeré kořisti a odměn za ničení o +25%.' },
+  },
+  uk: {
+    blastGuard: { name: 'Вибухозахист', desc: 'Імунітет до власних бочок і -25% шкоди від ударних хвиль Боса.' },
+    portalVortex: { name: 'Вир порталу', desc: 'Розширює радіус Порталу евакуації та втягує близьку здобич.' },
+    comboMaster: { name: 'Комбо-форсаж', desc: 'Подовжує таймер комбо на +50% та додає +25% бонусу за комбо.' },
+    cashBroker: { name: 'Тіньовий брокер', desc: 'Збільшує цінність усієї здобичі та нагород за руйнування на +25%.' },
+  },
+  vi: {
+    blastGuard: { name: 'Giáp Chống Nổ', desc: 'Miễn nhiễm thùng nổ của mình & giảm 25% sát thương sóng xung kích Boss.' },
+    portalVortex: { name: 'Xoáy Hút Cổng', desc: 'Mở rộng bán kính Cổng Rút & tự động hút chiến lợi phẩm gần đó vào trong.' },
+    comboMaster: { name: 'Combo Quá Tải', desc: 'Tăng thời gian giữ combo thêm 50% & cộng thêm 25% tiền thưởng combo.' },
+    cashBroker: { name: 'Môi Giới Chiến Lợi', desc: 'Tăng +25% giá trị mọi chiến lợi phẩm thu hồi & thưởng phá hủy.' },
+  },
+  th: {
+    blastGuard: { name: 'เกราะกันระเบิด', desc: 'ป้องกันระเบิดถังของตัวเอง และลดความเสียหายคลื่นกระแทกบอส 25%' },
+    portalVortex: { name: 'พอร์ทัลดูดสมบัติ', desc: 'ขยายรัศมีพอร์ทัลส่งของและดึงสมบัติใกล้เคียงเข้าด้านใน' },
+    comboMaster: { name: 'คอมโบโอเวอร์ไดรฟ์', desc: 'ยืดเวลาคอมโบนานขึ้น +50% และเพิ่มเงินโบนัสคอมโบอีก +25%' },
+    cashBroker: { name: 'นายหน้าจอมโจร', desc: 'เพิ่มมูลค่าสมบัติที่ส่งออกและรางวัลทำลายล้างอีก +25%' },
+  },
+  id: {
+    blastGuard: { name: 'Perisai Ledakan', desc: 'Kebal terhadap ledakan tong sendiri & -25% damage gelombang Bos.' },
+    portalVortex: { name: 'Pusaran Portal', desc: 'Memperluas radius tangkap Portal Ekstraksi & menarik jarahan terdekat.' },
+    comboMaster: { name: 'Kombo Overdrive', desc: 'Memperpanjang timer kombo +50% & memberi +25% bonus uang kombo.' },
+    cashBroker: { name: 'Broker Perampokan', desc: 'Meningkatkan nilai semua jarahan & hadiah kehancuran sebesar +25%.' },
+  },
+  ja: {
+    blastGuard: { name: 'ブラストシールド', desc: '自分の爆薬バレル爆発を無効化し、ボスの衝撃波ダメージを25%軽減。' },
+    portalVortex: { name: 'ポータル渦流', desc: '脱出ポータルの回収範囲を拡大し、近くの戦利品を引き寄せます。' },
+    comboMaster: { name: 'コンボ延長', desc: 'コンボ受付時間を50%延長し、コンボボーナス報酬が25%増加します。' },
+    cashBroker: { name: '裏取引ブローカー', desc: '回収した戦利品と破壊ボーナスの獲得金額がすべて25%増加。' },
+  },
+  ko: {
+    blastGuard: { name: '폭발 방호막', desc: '자신의 배럴 폭발 피해 면역 및 보스 충격파 피해 25% 감소.' },
+    portalVortex: { name: '포탈 소용돌이', desc: '탈출 포탈 포획 반경을 확장하고 근처 전리품을 안으로 끌어당깁니다.' },
+    comboMaster: { name: '콤보 오버드라이브', desc: '콤보 유지 시간을 50% 늘리고 콤보 보너스 현금을 25% 추가합니다.' },
+    cashBroker: { name: '암시장 브로커', desc: '추출한 모든 전리품 가치와 파괴 보너스 보상이 25% 증가합니다.' },
+  },
+  zh: {
+    blastGuard: { name: '防爆护盾', desc: '免疫自己引爆的油桶伤害，并减少 25% 首领震荡波伤害。' },
+    portalVortex: { name: '传送门漩涡', desc: '扩大撤离传送门捕获半径，并将附近战利品吸入其中。' },
+    comboMaster: { name: '连击超频', desc: '连击计时延长 50%，并额外获得 25% 连击奖金。' },
+    cashBroker: { name: '黑市掮客', desc: '所有撤离战利品价值与破坏奖励现金提升 25%。' },
+  },
+  hi: {
+    blastGuard: { name: 'ब्लास्ट शील्डिंग', desc: 'अपने बैरल धमाकों से पूर्ण बचाव व बॉस शॉकवेव क्षति में 25% कमी।' },
+    portalVortex: { name: 'पोर्टल भँवर', desc: 'निकास पोर्टल का दायरा बढ़ाता है व पास की लूट को अंदर खींचता है।' },
+    comboMaster: { name: 'कॉम्बो ओवरड्राइव', desc: 'कॉम्बो समय +50% बढ़ाता है और +25% अतिरिक्त कॉम्बो नकद देता है।' },
+    cashBroker: { name: 'हाइस्ट ब्रोकर', desc: 'सभी निकाली गई लूट व तोड़फोड़ इनामों में +25% की बढ़ोतरी।' },
+  },
+};
+
+export const EXTRA_SKINS_BY_LANG: Record<
+  LangCode,
+  Record<Extract<SkinId, 'crimson' | 'arctic' | 'phantom' | 'quantum'>, { name: string; desc: string }>
+> = {
+  en: {
+    crimson: { name: 'Crimson Striker', desc: 'Anodized racing-red hull with blazing solar rotor discs & ember trail.' },
+    arctic: { name: 'Arctic Cryo', desc: 'Glacier-white chassis with crystalline cyan halo & frost-spark trail.' },
+    phantom: { name: 'Void Phantom', desc: 'Obsidian skull frame orbited by dual counter-spinning violet energy rings.' },
+    quantum: { name: 'Quantum Nova', desc: 'Solar-gold alien saucer with dual gyroscope plasma rings & starlight trail.' },
+  },
+  es: {
+    crimson: { name: 'Cazador Carmesí', desc: 'Casco rojo anodizado con rotores solares ardientes y estela de brasas.' },
+    arctic: { name: 'Crio Ártico', desc: 'Chasis blanco glaciar con halo cian cristalino y estela helada.' },
+    phantom: { name: 'Espectro del Vacío', desc: 'Cráneo obsidiana rodeado de dos anillos de energía violeta.' },
+    quantum: { name: 'Nova Cuántica', desc: 'Platillo dorado solar con giroscopio de plasma y estela estelar.' },
+  },
+  fr: {
+    crimson: { name: 'Faucon Cramoisi', desc: 'Coque rouge anodisée avec rotors solaires ardents et traînée de braises.' },
+    arctic: { name: 'Cryo Arctique', desc: 'Châssis blanc glacier avec halo cyan cristallin et sillage givré.' },
+    phantom: { name: 'Fantôme du Vide', desc: 'Crâne obsidienne entouré de deux anneaux d’énergie violette.' },
+    quantum: { name: 'Nova Quantique', desc: 'Soucoupe or solaire avec double gyroscope plasma et sillage stellaire.' },
+  },
+  de: {
+    crimson: { name: 'Karmesin-Stürmer', desc: 'Eloxiertes Rennrot mit feurigen Solar-Rotoren & Glutspur.' },
+    arctic: { name: 'Arktis-Kryo', desc: 'Gletscherweißes Chassis mit Kristall-Halo & Frostfunken-Spur.' },
+    phantom: { name: 'Leeren-Phantom', desc: 'Obsidian-Schädel mit gegenläufigen violetten Energieringen.' },
+    quantum: { name: 'Quanten-Nova', desc: 'Sonnengolde Scheibe mit doppeltem Plasma-Gyroskop & Sternenspur.' },
+  },
+  pt: {
+    crimson: { name: 'Atacante Carmesim', desc: 'Casco vermelho anodizado com rotores solares e rastro de brasas.' },
+    arctic: { name: 'Crio Ártico', desc: 'Chassi branco glacial com halo ciano cristalino e rastro gelado.' },
+    phantom: { name: 'Fantasma do Vazio', desc: 'Crânio obsidiana orbitado por dois anéis de energia violeta.' },
+    quantum: { name: 'Nova Quântica', desc: 'Disco dourado solar com duplo giroscópio de plasma e rastro estelar.' },
+  },
+  it: {
+    crimson: { name: 'Assaltatore Cremisi', desc: 'Scocca rosso corsa anodizzato con rotori solari e scia di braci.' },
+    arctic: { name: 'Crio Artico', desc: 'Telaio bianco ghiacciaio con alone ciano cristallino e scia glaciale.' },
+    phantom: { name: 'Fantasma del Vuoto', desc: 'Teschio d’ossidiana con due anelli viola controrotanti.' },
+    quantum: { name: 'Nova Quantica', desc: 'Disco alieno oro solare con doppio giroscopio al plasma e scia stellare.' },
+  },
+  nl: {
+    crimson: { name: 'Karmozijn-Jager', desc: 'Rood geanodiseerd frame met vlammende zonne-rotors & vonkenspoor.' },
+    arctic: { name: 'Arctische Cryo', desc: 'Gletsjerwit chassis met kristallen cyaan-halo & vorstspoor.' },
+    phantom: { name: 'Leegte-Fantoom', desc: 'Obsidiaan schedel met twee tegendraaiende paarse energieringen.' },
+    quantum: { name: 'Quantum Nova', desc: 'Zonnegouden schotel met dubbele plasma-gyroscoop & sterrenspoor.' },
+  },
+  pl: {
+    crimson: { name: 'Szkarłatny Szturm', desc: 'Anodowany czerwony kadłub z płonącymi wirnikami i smugą iskier.' },
+    arctic: { name: 'Arktyczny Krio', desc: 'Lodowcowa biel z krystaliczną aurą i mroźną smugą cząstek.' },
+    phantom: { name: 'Widmo Pustki', desc: 'Obsydianowa czaszka z dwoma przeciwbieżnymi fioletowymi pierścieniami.' },
+    quantum: { name: 'Kwantowa Nova', desc: 'Złoty spodek z podwójnym żyroskopem plazmowym i gwiezdnym śladem.' },
+  },
+  tr: {
+    crimson: { name: 'Kızıl Akıncı', desc: 'Parlak yarış kırmızısı gövde, ateşli rotorlar ve kor izi.' },
+    arctic: { name: 'Arktik Kriyo', desc: 'Buzul beyazı gövde, kristal camgöbeği hale ve buz kıvılcımı izi.' },
+    phantom: { name: 'Boşluk Hayaleti', desc: 'Ters dönen çift mor enerji halkalı obsidyen kafatası gövdesi.' },
+    quantum: { name: 'Kuantum Nova', desc: 'Çift jiroskop plazma halkalı ve yıldız izli altın uzaylı diski.' },
+  },
+  sv: {
+    crimson: { name: 'Karmosin-Anfallare', desc: 'Rödanodiserat chassi med flammande solrotorer & glödspår.' },
+    arctic: { name: 'Arktisk Kryo', desc: 'Glaciärvitt chassi med kristall-halo & frostgnistor.' },
+    phantom: { name: 'Tomrumsfantom', desc: 'Obsidianskalle med dubbla motroterande lila energiringar.' },
+    quantum: { name: 'Kvantum-Nova', desc: 'Solguldigt tefat med dubbla plasmagyroskop & stjärnfallsspår.' },
+  },
+  cs: {
+    crimson: { name: 'Karmínový útočník', desc: 'Eloxovaný rudý trup se žhnoucími rotory a ohnivou stopou.' },
+    arctic: { name: 'Arktické kryo', desc: 'Ledovcově bílý rám s krystalickou aurou a mrazivou stopou.' },
+    phantom: { name: 'Přízrak prázdnoty', desc: 'Obsidiánová lebka se dvěma protiběžnými fialovými prstenci.' },
+    quantum: { name: 'Kvantová Nova', desc: 'Zlatý talíř s dvojitým plazmovým gyroskopem a hvězdnou stopou.' },
+  },
+  uk: {
+    crimson: { name: 'Багряний нальотчик', desc: 'Червоний анодований корпус із вогняними роторами та іскристим шлейфом.' },
+    arctic: { name: 'Арктичний кріо', desc: 'Крижано-білий корпус із кришталевим ореолом та морозним слідом.' },
+    phantom: { name: 'Фантом безодні', desc: 'Обсидіановий череп із двома зустрічними фіолетовими кільцями.' },
+    quantum: { name: 'Квантова Нова', desc: 'Сонячно-золота тарілка з подвійним плазмовим гіроскопом.' },
+  },
+  vi: {
+    crimson: { name: 'Chiến Binh Đỏ Thẫm', desc: 'Thân đỏ rực bóng loáng với cánh quạt mặt trời & vệt lửa.' },
+    arctic: { name: 'Băng Giá Bắc Cực', desc: 'Khung trắng băng hà kèm vầng sáng pha lê & vệt tuyết lấp lánh.' },
+    phantom: { name: 'Bóng Ma Hư Không', desc: 'Đầu lâu hắc diện với hai vòng năng lượng tím xoay ngược chiều.' },
+    quantum: { name: 'Siêu Tân Tinh Lượng Tử', desc: 'Đĩa bay vàng ánh dương cùng vòng con quay plasma & vệt ánh sao.' },
+  },
+  th: {
+    crimson: { name: 'สไตรเกอร์สีชาด', desc: 'ตัวถังสีแดงเข้มเงางามพร้อมใบพัดสุริยะและประกายไฟ' },
+    arctic: { name: 'อาร์กติกไครโอ', desc: 'ตัวถังสีขาวธารน้ำแข็งพร้อมวงแหวนคริสตัลและสะเก็ดน้ำแข็ง' },
+    phantom: { name: 'วอยด์แฟนธอม', desc: 'กะโหลกออบซิเดียนพร้อมวงแหวนพลังงานสีม่วงหมุนสวนทางคู่' },
+    quantum: { name: 'ควอนตัมโนวา', desc: 'จานบินทองสุริยะพร้อมวงแหวนพลาสมาไจโรสโคปคู่และทางดาว' },
+  },
+  id: {
+    crimson: { name: 'Penyerang Merah', desc: 'Rangka merah balap mengilap dengan rotor surya & jejak bara api.' },
+    arctic: { name: 'Krio Arktik', desc: 'Rangka putih gletser dengan halo kristal cyan & jejak embun beku.' },
+    phantom: { name: 'Hantu Kehampaan', desc: 'Tengkorak obsidian dikelilingi dua cincin energi ungu berlawanan.' },
+    quantum: { name: 'Kuantum Nova', desc: 'Piring terbang emas surya dengan cincin plasma giroskop ganda.' },
+  },
+  ja: {
+    crimson: { name: 'クリムゾン・ストライカー', desc: '深紅のメタリック装甲に太陽プラズマローターと火花の軌跡を搭載。' },
+    arctic: { name: 'アークティック・クライオ', desc: '氷河ホワイト機体に結晶シアンリングと氷霧トレイルを搭載。' },
+    phantom: { name: 'ヴォイド・ファントム', desc: '黒曜スカルの周囲を二重の紫エネルギーリングが逆回転する機体。' },
+    quantum: { name: 'クォンタム・ノヴァ', desc: '黄金UFOに二重ジャイロ・プラズマリングと星屑トレイルを搭載。' },
+  },
+  ko: {
+    crimson: { name: '크림슨 스트라이커', desc: '강렬한 레이싱 레드 장갑과 태양광 로터, 불꽃 궤적을 갖춘 기체.' },
+    arctic: { name: '아크틱 크라이오', desc: '빙하 화이트 프레임에 크리스탈 시안 링과 서리 불꽃 궤적 탑재.' },
+    phantom: { name: '보이드 팬텀', desc: '흑요석 해골 주위를 역회전하는 이중 보라빛 에너지 링 탑재.' },
+    quantum: { name: '퀀텀 노바', desc: '태양빛 황금 UFO에 이중 자이로 플라즈마 링과 별빛 궤적 탑재.' },
+  },
+  zh: {
+    crimson: { name: '绯红强袭', desc: '阳极氧化竞速红机身，搭载烈焰旋翼与火星尾迹。' },
+    arctic: { name: '极地冰霜', desc: '冰川白机身搭配晶莹青色光环与寒霜粒子尾迹。' },
+    phantom: { name: '虚空幻影', desc: '黑曜石颅骨机身外绕双层逆向旋转紫晶能量环。' },
+    quantum: { name: '量子新星', desc: '耀金外星飞碟搭载双轴等离子陀螺环与星辉尾迹。' },
+  },
+  hi: {
+    crimson: { name: 'क्रिमसन स्ट्राइकर', desc: 'चमकते लाल रेसिंग कवच, सोलर रोटर और चिंगारी ट्रेल वाला ड्रोन।' },
+    arctic: { name: 'आर्कटिक क्रायो', desc: 'बर्फीला सफ़ेद ढाँचा, क्रिस्टल सियान हेलो और फ्रॉस्ट स्पार्क ट्रेल।' },
+    phantom: { name: 'वॉइड फ़ैंटम', desc: 'दो विपरीत घूमते बैंगनी ऊर्जा छल्लों वाला ऑब्सिडियन स्कल ड्रोन।' },
+    quantum: { name: 'क्वांटम नोवा', desc: 'दोहरे प्लाज़्मा जाइरोस्कोप रिंग और स्टारलाइट ट्रेल वाली गोल्डन डिस्क।' },
+  },
+};
