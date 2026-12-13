@@ -2241,7 +2241,7 @@ var require_howler = __commonJS({
 });
 
 // src/main.ts
-import * as THREE4 from "three";
+import * as THREE5 from "three";
 import RAPIER2 from "@dimforge/rapier3d-compat";
 
 // src/assets.ts
@@ -2398,97 +2398,97 @@ function buildDroneMesh(assets, skin) {
       mesh.receiveShadow = true;
       if (!mesh.material) return;
       const orig = mesh.material;
-      const mat = orig.clone();
+      const mat2 = orig.clone();
       if (skin === "yellow") {
         if (orig.name === "RotorDisc") {
-          mat.color.setHex(3718648);
-          mat.emissive.setHex(959977);
-          mat.emissiveIntensity = 0.55;
-          mat.transparent = true;
-          mat.opacity = 0.85;
+          mat2.color.setHex(3718648);
+          mat2.emissive.setHex(959977);
+          mat2.emissiveIntensity = 0.55;
+          mat2.transparent = true;
+          mat2.opacity = 0.85;
         } else if (orig.name === "Hull") {
-          mat.color.setHex(16436245);
-          mat.roughness = 0.24;
-          mat.metalness = 0.08;
+          mat2.color.setHex(16436245);
+          mat2.roughness = 0.24;
+          mat2.metalness = 0.08;
         }
       } else if (skin === "cyberpunk") {
         if (orig.name === "Hull") {
-          mat.color.setHex(7153881);
-          mat.metalness = 0.15;
-          mat.roughness = 0.22;
-          mat.emissive.setHex(4988309);
-          mat.emissiveIntensity = 0.2;
+          mat2.color.setHex(7153881);
+          mat2.metalness = 0.15;
+          mat2.roughness = 0.22;
+          mat2.emissive.setHex(4988309);
+          mat2.emissiveIntensity = 0.2;
         } else if (orig.name === "CyanGlow" || orig.name === "RotorDisc") {
-          mat.color.setHex(16007006);
-          mat.emissive.setHex(15485081);
-          mat.emissiveIntensity = 0.85;
+          mat2.color.setHex(16007006);
+          mat2.emissive.setHex(15485081);
+          mat2.emissiveIntensity = 0.85;
         } else if (orig.name === "MagnetCoil") {
-          mat.color.setHex(2282478);
-          mat.emissive.setHex(440020);
-          mat.emissiveIntensity = 0.75;
+          mat2.color.setHex(2282478);
+          mat2.emissive.setHex(440020);
+          mat2.emissiveIntensity = 0.75;
         }
       } else if (skin === "crimson") {
         if (orig.name === "Hull") {
-          mat.color.setHex(15680580);
-          mat.metalness = 0.18;
-          mat.roughness = 0.22;
-          mat.emissive.setHex(10033947);
-          mat.emissiveIntensity = 0.18;
+          mat2.color.setHex(15680580);
+          mat2.metalness = 0.18;
+          mat2.roughness = 0.22;
+          mat2.emissive.setHex(10033947);
+          mat2.emissiveIntensity = 0.18;
         } else if (orig.name === "RotorDisc" || orig.name === "CyanGlow") {
-          mat.color.setHex(16486972);
-          mat.emissive.setHex(16347926);
-          mat.emissiveIntensity = 0.95;
-          mat.transparent = true;
-          mat.opacity = 0.88;
+          mat2.color.setHex(16486972);
+          mat2.emissive.setHex(16347926);
+          mat2.emissiveIntensity = 0.95;
+          mat2.transparent = true;
+          mat2.opacity = 0.88;
         } else if (orig.name === "MagnetCoil") {
-          mat.color.setHex(16436245);
-          mat.emissive.setHex(15381256);
-          mat.emissiveIntensity = 0.8;
+          mat2.color.setHex(16436245);
+          mat2.emissive.setHex(15381256);
+          mat2.emissiveIntensity = 0.8;
         }
       } else if (skin === "arctic") {
         if (orig.name === "Hull") {
-          mat.color.setHex(14742270);
-          mat.metalness = 0.1;
-          mat.roughness = 0.2;
-          mat.emissive.setHex(165063);
-          mat.emissiveIntensity = 0.14;
+          mat2.color.setHex(14742270);
+          mat2.metalness = 0.1;
+          mat2.roughness = 0.2;
+          mat2.emissive.setHex(165063);
+          mat2.emissiveIntensity = 0.14;
         } else if (orig.name === "RotorDisc" || orig.name === "CyanGlow") {
-          mat.color.setHex(6809849);
-          mat.emissive.setHex(2282478);
-          mat.emissiveIntensity = 0.95;
-          mat.transparent = true;
-          mat.opacity = 0.86;
+          mat2.color.setHex(6809849);
+          mat2.emissive.setHex(2282478);
+          mat2.emissiveIntensity = 0.95;
+          mat2.transparent = true;
+          mat2.opacity = 0.86;
         } else if (orig.name === "MagnetCoil") {
-          mat.color.setHex(3718648);
-          mat.emissive.setHex(959977);
-          mat.emissiveIntensity = 0.85;
+          mat2.color.setHex(3718648);
+          mat2.emissive.setHex(959977);
+          mat2.emissiveIntensity = 0.85;
         }
       } else if (skin === "phantom") {
         if (orig.name.toLowerCase().includes("eye") || orig.name.toLowerCase().includes("glow") || orig.name.toLowerCase().includes("optic")) {
-          mat.color.setHex(15235577);
-          mat.emissive.setHex(12592851);
-          mat.emissiveIntensity = 1.15;
+          mat2.color.setHex(15235577);
+          mat2.emissive.setHex(12592851);
+          mat2.emissiveIntensity = 1.15;
         } else {
-          mat.color.setHex(3223169);
-          mat.metalness = 0.22;
-          mat.roughness = 0.22;
-          mat.emissive.setHex(4988309);
-          mat.emissiveIntensity = 0.26;
+          mat2.color.setHex(3223169);
+          mat2.metalness = 0.22;
+          mat2.roughness = 0.22;
+          mat2.emissive.setHex(4988309);
+          mat2.emissiveIntensity = 0.26;
         }
       } else if (skin === "quantum") {
         if (orig.name.toLowerCase().includes("glow") || orig.name.toLowerCase().includes("dome") || orig.name.toLowerCase().includes("beam")) {
-          mat.color.setHex(6220500);
-          mat.emissive.setHex(1096065);
-          mat.emissiveIntensity = 1.05;
+          mat2.color.setHex(6220500);
+          mat2.emissive.setHex(1096065);
+          mat2.emissiveIntensity = 1.05;
         } else {
-          mat.color.setHex(16436245);
-          mat.metalness = 0.35;
-          mat.roughness = 0.18;
-          mat.emissive.setHex(292951);
-          mat.emissiveIntensity = 0.16;
+          mat2.color.setHex(16436245);
+          mat2.metalness = 0.35;
+          mat2.roughness = 0.18;
+          mat2.emissive.setHex(292951);
+          mat2.emissiveIntensity = 0.16;
         }
       }
-      mesh.material = mat;
+      mesh.material = mat2;
     }
   });
   const box = new THREE.Box3().setFromObject(clone);
@@ -2724,7 +2724,7 @@ var AudioManager = class {
 var audio = new AudioManager();
 
 // src/game/HeistWorld.ts
-import * as THREE3 from "three";
+import * as THREE4 from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
@@ -12699,6 +12699,25 @@ function buildBossLevel(levelNum, sector) {
   };
   return { config, meta };
 }
+function mirrorLevelZ(cfg) {
+  const flip = (o) => {
+    if (Array.isArray(o)) {
+      o.forEach(flip);
+      return;
+    }
+    if (!o || typeof o !== "object") return;
+    const rec = o;
+    for (const k of Object.keys(rec)) {
+      const v = rec[k];
+      if (typeof v === "number" && (k === "z" || k === "z1" || k === "z2" || k === "generatorZ" || k === "patrolZ" || k === "dirZ")) {
+        rec[k] = v === 0 ? 0 : -v;
+      } else if (v && typeof v === "object") {
+        flip(v);
+      }
+    }
+  };
+  flip(cfg);
+}
 var EXPANSION_LEVELS = [];
 var EXPANSION_LEVEL_META = {};
 for (let levelNum = 31; levelNum <= 100; levelNum++) {
@@ -12706,6 +12725,8 @@ for (let levelNum = 31; levelNum <= 100; levelNum++) {
   const posInSector = (levelNum - 31) % 10;
   const sector = SECTORS[sectorIdx];
   const built = posInSector === 9 ? buildBossLevel(levelNum, sector) : buildStandardLevel(levelNum, sector, posInSector);
+  const mirror = posInSector === 9 ? sectorIdx % 2 === 1 : Math.floor((levelNum - 31) / 7) % 2 === 1;
+  if (mirror) mirrorLevelZ(built.config);
   EXPANSION_LEVELS.push(built.config);
   EXPANSION_LEVEL_META[built.config.id] = built.meta;
 }
@@ -15142,10 +15163,10 @@ function getStudBumpTexture() {
   const size = 256;
   const cells = 4;
   const cellSize = size / cells;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
+  const canvas2 = document.createElement("canvas");
+  canvas2.width = size;
+  canvas2.height = size;
+  const ctx = canvas2.getContext("2d");
   ctx.fillStyle = "#555555";
   ctx.fillRect(0, 0, size, size);
   for (let row = 0; row < cells; row++) {
@@ -15169,7 +15190,7 @@ function getStudBumpTexture() {
       ctx.fill();
     }
   }
-  const tex = new THREE2.CanvasTexture(canvas);
+  const tex = new THREE2.CanvasTexture(canvas2);
   tex.wrapS = THREE2.RepeatWrapping;
   tex.wrapT = THREE2.RepeatWrapping;
   tex.anisotropy = 4;
@@ -15184,15 +15205,15 @@ function adjustHex(hex, delta) {
 var studCanvasCache = /* @__PURE__ */ new Map();
 function createStudAlbedoTexture(opts) {
   const key2 = JSON.stringify(opts);
-  let canvas = studCanvasCache.get(key2);
-  if (!canvas) {
+  let canvas2 = studCanvasCache.get(key2);
+  if (!canvas2) {
     const size = 256;
     const cells = opts.cellsPerTile ?? 4;
     const cellSize = size / cells;
-    canvas = document.createElement("canvas");
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext("2d");
+    canvas2 = document.createElement("canvas");
+    canvas2.width = size;
+    canvas2.height = size;
+    const ctx = canvas2.getContext("2d");
     const base = opts.baseColor;
     const alt = opts.altColor ?? base;
     for (let row = 0; row < cells; row++) {
@@ -15286,9 +15307,9 @@ function createStudAlbedoTexture(opts) {
       drawCrack(crack1, 4, "#fbbf24");
       drawCrack(crack2, 3.5, "#fbbf24");
     }
-    studCanvasCache.set(key2, canvas);
+    studCanvasCache.set(key2, canvas2);
   }
-  const tex = new THREE2.CanvasTexture(canvas);
+  const tex = new THREE2.CanvasTexture(canvas2);
   tex.colorSpace = THREE2.SRGBColorSpace;
   tex.wrapS = THREE2.RepeatWrapping;
   tex.wrapT = THREE2.RepeatWrapping;
@@ -15324,10 +15345,10 @@ function createBrickBoxGeometry(w, h, d, tileWorldSize = 2.4) {
   return geo;
 }
 function createSkyDome() {
-  const canvas = document.createElement("canvas");
-  canvas.width = 4;
-  canvas.height = 256;
-  const ctx = canvas.getContext("2d");
+  const canvas2 = document.createElement("canvas");
+  canvas2.width = 4;
+  canvas2.height = 256;
+  const ctx = canvas2.getContext("2d");
   const grad = ctx.createLinearGradient(0, 0, 0, 256);
   grad.addColorStop(0, "#0284c7");
   grad.addColorStop(0.32, "#29b6f6");
@@ -15336,15 +15357,15 @@ function createSkyDome() {
   grad.addColorStop(1, "#7dd3fc");
   ctx.fillStyle = grad;
   ctx.fillRect(0, 0, 4, 256);
-  const tex = new THREE2.CanvasTexture(canvas);
+  const tex = new THREE2.CanvasTexture(canvas2);
   tex.colorSpace = THREE2.SRGBColorSpace;
-  const mat = new THREE2.MeshBasicMaterial({
+  const mat2 = new THREE2.MeshBasicMaterial({
     map: tex,
     side: THREE2.BackSide,
     depthWrite: false,
     fog: false
   });
-  return new THREE2.Mesh(new THREE2.SphereGeometry(160, 24, 16), mat);
+  return new THREE2.Mesh(new THREE2.SphereGeometry(160, 24, 16), mat2);
 }
 function createBlockyClouds() {
   const root = new THREE2.Group();
@@ -15376,10 +15397,10 @@ function createBlockyClouds() {
 }
 function createConveyorTexture(kind = "push") {
   const size = 256;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
+  const canvas2 = document.createElement("canvas");
+  canvas2.width = size;
+  canvas2.height = size;
+  const ctx = canvas2.getContext("2d");
   const bg = kind === "hazard" ? "#7f1d1d" : kind === "boost" ? "#1e3a8a" : "#334155";
   const rail = kind === "hazard" ? "#f97316" : kind === "boost" ? "#facc15" : "#38bdf8";
   const chevron = kind === "hazard" ? "#fb7185" : kind === "boost" ? "#fde047" : "#38bdf8";
@@ -15420,7 +15441,7 @@ function createConveyorTexture(kind = "push") {
     ctx.lineTo(size - 48, cy + 26);
     ctx.stroke();
   }
-  const tex = new THREE2.CanvasTexture(canvas);
+  const tex = new THREE2.CanvasTexture(canvas2);
   tex.colorSpace = THREE2.SRGBColorSpace;
   tex.wrapS = THREE2.RepeatWrapping;
   tex.wrapT = THREE2.RepeatWrapping;
@@ -15431,10 +15452,10 @@ var cachedHazardBarrelTex = null;
 function createHazardBarrelTexture() {
   if (cachedHazardBarrelTex) return cachedHazardBarrelTex;
   const size = 256;
-  const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
-  const ctx = canvas.getContext("2d");
+  const canvas2 = document.createElement("canvas");
+  canvas2.width = size;
+  canvas2.height = size;
+  const ctx = canvas2.getContext("2d");
   ctx.fillStyle = "#ef4444";
   ctx.fillRect(0, 0, size, size);
   for (let row = 0; row < 4; row++) {
@@ -15467,7 +15488,7 @@ function createHazardBarrelTexture() {
   ctx.fillStyle = "#0f172a";
   ctx.fillRect(0, 84, size, 6);
   ctx.fillRect(0, 166, size, 6);
-  const tex = new THREE2.CanvasTexture(canvas);
+  const tex = new THREE2.CanvasTexture(canvas2);
   tex.colorSpace = THREE2.SRGBColorSpace;
   tex.wrapS = THREE2.RepeatWrapping;
   tex.wrapT = THREE2.RepeatWrapping;
@@ -15903,6 +15924,836 @@ var MetaStore = class {
   }
 };
 
+// src/game/levelStyles.ts
+import * as THREE3 from "three";
+var S = (s) => s;
+var LEVEL_STYLES = {
+  bank: S({
+    id: "bank",
+    sky: ["#0284c7", "#38bdf8", "#bae6fd"],
+    stars: 0,
+    clouds: true,
+    fog: { color: 10214655, near: 95, far: 210 },
+    exposure: 1.02,
+    env: 0.3,
+    hemi: { sky: 16777215, ground: 8843180, i: 1.05 },
+    sun: { color: 16775132, i: 1.65 },
+    rim: { color: 3718648, i: 0.38 },
+    floor: { tex: "bank_floor", tile: 5 },
+    skirt: { color: "#22c55e", alt: "#16a34a" },
+    perimeter: { wall: "#2563eb", wallAlt: "#1d4ed8", trim: "#facc15", glow: 3718648 },
+    solid: { base: "#3b82f6", alt: "#2563eb", cap: "#facc15" },
+    cracked: { base: "#f97316", alt: "#fb923c", emissive: 8138002 },
+    glass: 8246268
+  }),
+  museum: S({
+    id: "museum",
+    sky: ["#c2410c", "#fb923c", "#fde68a"],
+    stars: 0,
+    clouds: true,
+    fog: { color: 16570792, near: 90, far: 200 },
+    exposure: 1,
+    env: 0.3,
+    hemi: { sky: 16773590, ground: 14066538, i: 1 },
+    sun: { color: 16767392, i: 1.7 },
+    rim: { color: 16486972, i: 0.4 },
+    floor: { tex: "museum_floor", tile: 9 },
+    skirt: { color: "#b91c1c", alt: "#991b1b" },
+    perimeter: { wall: "#f5f0e6", wallAlt: "#e7dcc8", trim: "#d4a017", glow: 16498468 },
+    solid: { base: "#e7e5e4", alt: "#d6d3d1", cap: "#d4a017" },
+    cracked: { base: "#b45309", alt: "#d97706", emissive: 7877903 },
+    glass: 16639626
+  }),
+  ship: S({
+    id: "ship",
+    sky: ["#075985", "#0ea5e9", "#e0f2fe"],
+    stars: 0,
+    clouds: true,
+    fog: { color: 11985911, near: 90, far: 200 },
+    exposure: 1.02,
+    env: 0.32,
+    hemi: { sky: 16777215, ground: 947344, i: 1 },
+    sun: { color: 16776171, i: 1.7 },
+    rim: { color: 2282478, i: 0.4 },
+    floor: { tex: "ship_deck", tile: 6 },
+    skirt: { color: "#0369a1", alt: "#075985", water: true },
+    perimeter: { wall: "#ef4444", wallAlt: "#dc2626", trim: "#f8fafc", glow: 16436245 },
+    solid: { base: "#f97316", alt: "#ea580c", cap: "#facc15" },
+    cracked: { base: "#a16207", alt: "#ca8a04", emissive: 7421714 },
+    glass: 6809849
+  }),
+  vault: S({
+    id: "vault",
+    sky: ["#020617", "#1e1b4b", "#3730a3"],
+    stars: 120,
+    clouds: false,
+    fog: { color: 1973067, near: 70, far: 170 },
+    exposure: 1.05,
+    env: 0.4,
+    hemi: { sky: 13095678, ground: 3223169, i: 0.9 },
+    sun: { color: 14739455, i: 1.6 },
+    rim: { color: 16436245, i: 0.55 },
+    floor: { tex: "vault_floor", tile: 6, tint: "#c7d2fe" },
+    skirt: { color: "#312e81", alt: "#1e1b4b" },
+    perimeter: { wall: "#64748b", wallAlt: "#475569", trim: "#facc15", glow: 16436245 },
+    solid: { base: "#94a3b8", alt: "#64748b", cap: "#facc15" },
+    cracked: { base: "#f59e0b", alt: "#fbbf24", emissive: 9584654 },
+    glass: 10859772
+  }),
+  foundry: S({
+    id: "foundry",
+    sky: ["#1c0a05", "#7c2d12", "#f97316"],
+    stars: 0,
+    clouds: false,
+    fog: { color: 8138002, near: 60, far: 150 },
+    exposure: 1.05,
+    env: 0.3,
+    hemi: { sky: 16765608, ground: 8138002, i: 0.95 },
+    sun: { color: 16756848, i: 1.7 },
+    rim: { color: 16734751, i: 0.9 },
+    floor: { tex: "cracked_wall", tile: 6, emissive: "#ff7a1a", emissiveIntensity: 0.35 },
+    skirt: { color: "#292524", alt: "#1c1917", emissive: "#3b0a00" },
+    perimeter: { wall: "#57534e", wallAlt: "#44403c", trim: "#f97316", glow: 16742938 },
+    solid: { base: "#78716c", alt: "#57534e", cap: "#f97316" },
+    cracked: { base: "#ea580c", alt: "#f97316", emissive: 12730636 },
+    glass: 16628340
+  }),
+  penthouse: S({
+    id: "penthouse",
+    sky: ["#1e1b4b", "#7e22ce", "#f472b6"],
+    stars: 80,
+    clouds: false,
+    fog: { color: 7020968, near: 75, far: 180 },
+    exposure: 1.05,
+    env: 0.45,
+    hemi: { sky: 16502760, ground: 4988309, i: 0.95 },
+    sun: { color: 16766695, i: 1.55 },
+    rim: { color: 16020150, i: 0.7 },
+    floor: { proc: { kind: "planks", base: "#3f2a1d", alt: "#56392a" }, tile: 4 },
+    skirt: { color: "#1f2937", alt: "#111827" },
+    perimeter: { wall: "#e2e8f0", wallAlt: "#cbd5e1", trim: "#f472b6", glow: 16020150 },
+    solid: { base: "#f1f5f9", alt: "#e2e8f0", cap: "#f472b6" },
+    cracked: { base: "#db2777", alt: "#ec4899", emissive: 8591427 },
+    glass: 16361684
+  }),
+  neon: S({
+    id: "neon",
+    sky: ["#030014", "#1e0b3a", "#4c1d95"],
+    stars: 160,
+    clouds: false,
+    fog: { color: 1968954, near: 60, far: 160 },
+    exposure: 1.1,
+    env: 0.35,
+    hemi: { sky: 12891645, ground: 1968954, i: 0.85 },
+    sun: { color: 15324671, i: 1.45 },
+    rim: { color: 2282478, i: 0.9 },
+    floor: { proc: { kind: "neonGrid", base: "#0f0a24", line1: "#22d3ee", line2: "#e879f9" }, tile: 6 },
+    skirt: { color: "#0b0820", alt: "#120c30", emissive: "#1a0b40" },
+    perimeter: { wall: "#1e1b4b", wallAlt: "#312e81", trim: "#22d3ee", glow: 15235577 },
+    solid: { base: "#312e81", alt: "#3730a3", cap: "#22d3ee" },
+    cracked: { base: "#c026d3", alt: "#e879f9", emissive: 10624175 },
+    glass: 2282478
+  }),
+  orbital: S({
+    id: "orbital",
+    sky: ["#000000", "#020617", "#0c1a3a"],
+    stars: 400,
+    clouds: false,
+    fog: { color: 132631, near: 80, far: 200 },
+    exposure: 1.08,
+    env: 0.45,
+    hemi: { sky: 14742270, ground: 988970, i: 0.85 },
+    sun: { color: 16777215, i: 1.9 },
+    rim: { color: 6333946, i: 0.8 },
+    floor: { proc: { kind: "panels", base: "#cbd5e1", alt: "#94a3b8", strip: "#38bdf8" }, tile: 6 },
+    skirt: { color: "#1e293b", alt: "#0f172a" },
+    perimeter: { wall: "#e2e8f0", wallAlt: "#cbd5e1", trim: "#38bdf8", glow: 3718648 },
+    solid: { base: "#cbd5e1", alt: "#94a3b8", cap: "#38bdf8" },
+    cracked: { base: "#0ea5e9", alt: "#38bdf8", emissive: 223649 },
+    glass: 9684477
+  }),
+  diamond: S({
+    id: "diamond",
+    sky: ["#831843", "#ec4899", "#fbcfe8"],
+    stars: 0,
+    clouds: true,
+    fog: { color: 16361684, near: 90, far: 200 },
+    exposure: 0.95,
+    env: 0.5,
+    hemi: { sky: 16777215, ground: 16361684, i: 1.05 },
+    sun: { color: 16774651, i: 1.6 },
+    rim: { color: 10875900, i: 0.6 },
+    floor: { tex: "bank_floor", tile: 5, tint: "#ffb3dc" },
+    skirt: { color: "#f0abfc", alt: "#e879f9" },
+    perimeter: { wall: "#fdf2f8", wallAlt: "#fce7f3", trim: "#eab308", glow: 6809849 },
+    solid: { base: "#f9a8d4", alt: "#f472b6", cap: "#eab308" },
+    cracked: { base: "#a855f7", alt: "#c084fc", emissive: 7020968 },
+    glass: 6809849
+  }),
+  fleet: S({
+    id: "fleet",
+    sky: ["#1e293b", "#475569", "#94a3b8"],
+    stars: 0,
+    clouds: true,
+    fog: { color: 6583435, near: 65, far: 170 },
+    exposure: 1.05,
+    env: 0.35,
+    hemi: { sky: 14870768, ground: 1981023, i: 1 },
+    sun: { color: 15857145, i: 1.6 },
+    rim: { color: 9684477, i: 0.5 },
+    floor: { tex: "ship_deck", tile: 6, tint: "#7c8a9e" },
+    skirt: { color: "#1e3a8a", alt: "#172554", water: true },
+    perimeter: { wall: "#475569", wallAlt: "#334155", trim: "#facc15", glow: 15680580 },
+    solid: { base: "#64748b", alt: "#475569", cap: "#facc15" },
+    cracked: { base: "#b91c1c", alt: "#dc2626", emissive: 8330525 },
+    glass: 9684477
+  }),
+  blacksite: S({
+    id: "blacksite",
+    sky: ["#000000", "#0a0a0a", "#3f0d12"],
+    stars: 60,
+    clouds: false,
+    fog: { color: 1705221, near: 55, far: 150 },
+    exposure: 1.12,
+    env: 0.3,
+    hemi: { sky: 16557477, ground: 2034186, i: 0.8 },
+    sun: { color: 16119285, i: 1.55 },
+    rim: { color: 15680580, i: 1 },
+    floor: { proc: { kind: "hex", base: "#18181b", line: "#ef4444" }, tile: 5 },
+    skirt: { color: "#0a0a0a", alt: "#171717" },
+    perimeter: { wall: "#27272a", wallAlt: "#18181b", trim: "#ef4444", glow: 15680580 },
+    solid: { base: "#3f3f46", alt: "#27272a", cap: "#ef4444" },
+    cracked: { base: "#dc2626", alt: "#ef4444", emissive: 10033947 },
+    glass: 16557477
+  }),
+  spire: S({
+    id: "spire",
+    sky: ["#0b0016", "#3b0764", "#a21caf"],
+    stars: 260,
+    clouds: false,
+    fog: { color: 3018853, near: 65, far: 170 },
+    exposure: 1.1,
+    env: 0.4,
+    hemi: { sky: 15772668, ground: 3018853, i: 0.9 },
+    sun: { color: 16109822, i: 1.5 },
+    rim: { color: 11032055, i: 1 },
+    floor: { proc: { kind: "rings", base: "#1e0b3a", ring: "#c084fc" }, tile: 8 },
+    skirt: { color: "#0b0016", alt: "#1e0b3a", emissive: "#2e1065" },
+    perimeter: { wall: "#4c1d95", wallAlt: "#3b0764", trim: "#f0abfc", glow: 12616956 },
+    solid: { base: "#6d28d9", alt: "#5b21b6", cap: "#f0abfc" },
+    cracked: { base: "#22d3ee", alt: "#67e8f9", emissive: 947344 },
+    glass: 15324671
+  }),
+  citadel: S({
+    id: "citadel",
+    sky: ["#7c2d12", "#f59e0b", "#fef3c7"],
+    stars: 0,
+    clouds: true,
+    fog: { color: 16569165, near: 80, far: 190 },
+    exposure: 1,
+    env: 0.5,
+    hemi: { sky: 16775126, ground: 7877903, i: 1 },
+    sun: { color: 16769184, i: 1.75 },
+    rim: { color: 16498468, i: 0.6 },
+    floor: { proc: { kind: "checkerMarble", a: "#111827", b: "#f8e7b0", vein: "#d4a017" }, tile: 4 },
+    skirt: { color: "#1f2937", alt: "#111827" },
+    perimeter: { wall: "#111827", wallAlt: "#1f2937", trim: "#eab308", glow: 15381256 },
+    solid: { base: "#1f2937", alt: "#111827", cap: "#eab308" },
+    cracked: { base: "#b91c1c", alt: "#dc2626", emissive: 8330525 },
+    glass: 16639626
+  }),
+  arena: S({
+    id: "arena",
+    sky: ["#9a3412", "#fb923c", "#fed7aa"],
+    stars: 0,
+    clouds: true,
+    fog: { color: 16628340, near: 85, far: 190 },
+    exposure: 1,
+    env: 0.3,
+    hemi: { sky: 16773600, ground: 12730636, i: 1 },
+    sun: { color: 16770244, i: 1.75 },
+    rim: { color: 16347926, i: 0.5 },
+    floor: { proc: { kind: "sand", base: "#e8c48a", alt: "#d9ad6b" }, tile: 6 },
+    skirt: { color: "#a16207", alt: "#854d0e" },
+    perimeter: { wall: "#b91c1c", wallAlt: "#991b1b", trim: "#facc15", glow: 16347926 },
+    solid: { base: "#d6d3d1", alt: "#a8a29e", cap: "#b91c1c" },
+    cracked: { base: "#f97316", alt: "#fb923c", emissive: 8138002 },
+    glass: 16701354
+  })
+};
+function styleIdForLevel(level, levelIndex) {
+  if (level.isArena) return "arena";
+  const title = level.title.toLowerCase();
+  if (levelIndex >= 30) {
+    const sector = Math.floor((levelIndex - 30) / 10);
+    return ["neon", "orbital", "diamond", "fleet", "blacksite", "spire", "citadel"][Math.min(6, sector)];
+  }
+  if (title.includes("foundry")) return "foundry";
+  if (title.includes("penthouse") || title.includes("skyline")) return "penthouse";
+  if (title.includes("black-site")) return "blacksite";
+  if (title.includes("citadel") || title.includes("apex omega") || title.includes("fortress")) return "citadel";
+  if (title.includes("cryo")) return "orbital";
+  if (title.includes("imperial") || title.includes("mirror")) return "diamond";
+  if (title.includes("dreadnought") || title.includes("storm")) return "fleet";
+  if (level.theme === "museum") return "museum";
+  if (level.theme === "ship") return "ship";
+  if (level.theme === "vault") return "vault";
+  return "bank";
+}
+var texLoader = new THREE3.TextureLoader();
+var fileTexCache = /* @__PURE__ */ new Map();
+var procCache = /* @__PURE__ */ new Map();
+var skyCache = /* @__PURE__ */ new Map();
+function fileTexture(name) {
+  let t2 = fileTexCache.get(name);
+  if (!t2) {
+    t2 = texLoader.load(`assets/textures/${name}.jpg`);
+    t2.colorSpace = THREE3.SRGBColorSpace;
+    t2.wrapS = t2.wrapT = THREE3.RepeatWrapping;
+    t2.anisotropy = 4;
+    fileTexCache.set(name, t2);
+  }
+  return t2;
+}
+function canvas(size = 512) {
+  const c = document.createElement("canvas");
+  c.width = c.height = size;
+  return [c, c.getContext("2d")];
+}
+function toTex(c, srgb = true) {
+  const t2 = new THREE3.CanvasTexture(c);
+  if (srgb) t2.colorSpace = THREE3.SRGBColorSpace;
+  t2.wrapS = t2.wrapT = THREE3.RepeatWrapping;
+  t2.anisotropy = 4;
+  return t2;
+}
+function rng(seed) {
+  let s = seed >>> 0 || 1;
+  return () => (s = s * 1664525 + 1013904223 >>> 0) / 4294967296;
+}
+function proceduralFloor(p) {
+  const key2 = JSON.stringify(p);
+  const hit = procCache.get(key2);
+  if (hit) return hit;
+  const N = 512;
+  const [c, g] = canvas(N);
+  const [ec, eg] = canvas(N);
+  eg.fillStyle = "#000";
+  eg.fillRect(0, 0, N, N);
+  let hasEmissive = false;
+  const r = rng(N + key2.length);
+  if (p.kind === "neonGrid") {
+    g.fillStyle = p.base;
+    g.fillRect(0, 0, N, N);
+    for (let i = 0; i <= 4; i++) {
+      const v = i * N / 4;
+      for (const ctx of [g, eg]) {
+        ctx.strokeStyle = i % 2 ? p.line2 : p.line1;
+        ctx.lineWidth = i % 4 === 0 ? 10 : 5;
+        ctx.beginPath();
+        ctx.moveTo(v, 0);
+        ctx.lineTo(v, N);
+        ctx.moveTo(0, v);
+        ctx.lineTo(N, v);
+        ctx.stroke();
+      }
+    }
+    hasEmissive = true;
+  } else if (p.kind === "panels") {
+    for (let y = 0; y < 2; y++)
+      for (let x = 0; x < 2; x++) {
+        g.fillStyle = (x + y) % 2 ? p.alt : p.base;
+        g.fillRect(x * 256, y * 256, 256, 256);
+        g.strokeStyle = "rgba(15,23,42,0.45)";
+        g.lineWidth = 6;
+        g.strokeRect(x * 256 + 3, y * 256 + 3, 250, 250);
+        g.fillStyle = "rgba(15,23,42,0.5)";
+        for (const [dx, dy] of [[18, 18], [238, 18], [18, 238], [238, 238]]) {
+          g.beginPath();
+          g.arc(x * 256 + dx, y * 256 + dy, 6, 0, Math.PI * 2);
+          g.fill();
+        }
+      }
+    for (const ctx of [g, eg]) {
+      ctx.fillStyle = p.strip;
+      ctx.fillRect(0, 250, N, 12);
+      ctx.fillRect(250, 0, 12, N);
+    }
+    hasEmissive = true;
+  } else if (p.kind === "hex") {
+    g.fillStyle = p.base;
+    g.fillRect(0, 0, N, N);
+    const R = 64;
+    const w = Math.sqrt(3) * R;
+    for (let row = -1; row < 7; row++)
+      for (let col = -1; col < 6; col++) {
+        const cx = col * w + (row % 2 ? w / 2 : 0);
+        const cy = row * R * 1.5;
+        for (const ctx of [g, eg]) {
+          ctx.strokeStyle = p.line;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let k = 0; k <= 6; k++) {
+            const a = Math.PI / 6 + k * Math.PI / 3;
+            const px = cx + R * 0.92 * Math.cos(a);
+            const py = cy + R * 0.92 * Math.sin(a);
+            if (k === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.stroke();
+        }
+        g.fillStyle = `rgba(255,255,255,${0.02 + r() * 0.04})`;
+        g.fill();
+      }
+    hasEmissive = true;
+  } else if (p.kind === "rings") {
+    g.fillStyle = p.base;
+    g.fillRect(0, 0, N, N);
+    for (let i = 1; i <= 5; i++) {
+      for (const ctx of [g, eg]) {
+        ctx.strokeStyle = p.ring;
+        ctx.globalAlpha = 1 - i * 0.13;
+        ctx.lineWidth = i === 5 ? 8 : 4;
+        ctx.beginPath();
+        ctx.arc(N / 2, N / 2, i * 48, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    }
+    hasEmissive = true;
+  } else if (p.kind === "checkerMarble") {
+    for (let y = 0; y < 2; y++)
+      for (let x = 0; x < 2; x++) {
+        g.fillStyle = (x + y) % 2 ? p.b : p.a;
+        g.fillRect(x * 256, y * 256, 256, 256);
+      }
+    g.strokeStyle = "rgba(255,255,255,0.12)";
+    g.lineWidth = 2;
+    for (let i = 0; i < 14; i++) {
+      g.beginPath();
+      let x = r() * N;
+      let y = r() * N;
+      g.moveTo(x, y);
+      for (let k = 0; k < 6; k++) {
+        x += (r() - 0.5) * 120;
+        y += (r() - 0.5) * 120;
+        g.lineTo(x, y);
+      }
+      g.stroke();
+    }
+    g.strokeStyle = p.vein;
+    g.lineWidth = 8;
+    g.strokeRect(0, 0, N, N);
+    g.beginPath();
+    g.moveTo(256, 0);
+    g.lineTo(256, N);
+    g.moveTo(0, 256);
+    g.lineTo(N, 256);
+    g.stroke();
+  } else if (p.kind === "planks") {
+    const h = N / 8;
+    for (let i = 0; i < 8; i++) {
+      const off = i % 2 * (N / 2);
+      for (let k = -1; k < 2; k++) {
+        g.fillStyle = (i + k) % 2 ? p.alt : p.base;
+        g.fillRect(off + k * (N / 2) * 1, i * h, N / 2, h);
+      }
+      g.fillStyle = "rgba(0,0,0,0.35)";
+      g.fillRect(0, i * h, N, 3);
+    }
+    g.fillStyle = "rgba(255,255,255,0.05)";
+    for (let i = 0; i < 300; i++) g.fillRect(r() * N, r() * N, 40 + r() * 80, 1);
+  } else {
+    g.fillStyle = p.base;
+    g.fillRect(0, 0, N, N);
+    for (let i = 0; i < 2600; i++) {
+      g.fillStyle = r() > 0.5 ? p.alt : "rgba(255,255,255,0.25)";
+      g.fillRect(r() * N, r() * N, 2 + r() * 3, 2 + r() * 3);
+    }
+    g.strokeStyle = "rgba(120,53,15,0.18)";
+    g.lineWidth = 3;
+    for (let i = 0; i < 6; i++) {
+      g.beginPath();
+      g.arc(r() * N, r() * N, 60 + r() * 120, 0, Math.PI);
+      g.stroke();
+    }
+  }
+  const out = { map: toTex(c), emissive: hasEmissive ? toTex(ec) : void 0 };
+  procCache.set(key2, out);
+  return out;
+}
+function floorMaterial(style, aw, ad) {
+  const f = style.floor;
+  const repX = Math.max(2, Math.round(aw / f.tile));
+  const repY = Math.max(2, Math.round(ad / f.tile));
+  if ("tex" in f) {
+    const map2 = fileTexture(f.tex).clone();
+    map2.needsUpdate = true;
+    map2.repeat.set(repX, repY);
+    const mat3 = new THREE3.MeshStandardMaterial({
+      map: map2,
+      color: new THREE3.Color(f.tint ?? "#ffffff"),
+      roughness: 0.42,
+      metalness: 0.06
+    });
+    if (f.emissive) {
+      mat3.emissive = new THREE3.Color(f.emissive);
+      mat3.emissiveMap = map2;
+      mat3.emissiveIntensity = f.emissiveIntensity ?? 0.3;
+    }
+    return mat3;
+  }
+  const { map, emissive } = proceduralFloor(f.proc);
+  const m = map.clone();
+  m.needsUpdate = true;
+  m.repeat.set(repX, repY);
+  const mat2 = new THREE3.MeshStandardMaterial({ map: m, roughness: 0.38, metalness: 0.12 });
+  if (emissive) {
+    const e = emissive.clone();
+    e.needsUpdate = true;
+    e.repeat.set(repX, repY);
+    mat2.emissive = new THREE3.Color("#ffffff");
+    mat2.emissiveMap = e;
+    mat2.emissiveIntensity = 0.9;
+  }
+  return mat2;
+}
+function skyTexture(style) {
+  const hit = skyCache.get(style.id);
+  if (hit) return hit;
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 256;
+  const g = c.getContext("2d");
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, style.sky[0]);
+  grad.addColorStop(0.45, style.sky[1]);
+  grad.addColorStop(0.62, style.sky[2]);
+  grad.addColorStop(1, style.sky[2]);
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 512, 256);
+  const r = rng(style.id.length * 97 + 13);
+  for (let i = 0; i < style.stars; i++) {
+    const y = r() * 140;
+    g.fillStyle = `rgba(255,255,255,${0.35 + r() * 0.65})`;
+    const s = r() < 0.08 ? 2 : 1;
+    g.fillRect(r() * 512, y, s, s);
+  }
+  const t2 = new THREE3.CanvasTexture(c);
+  t2.colorSpace = THREE3.SRGBColorSpace;
+  skyCache.set(style.id, t2);
+  return t2;
+}
+var geoBox = new THREE3.BoxGeometry(1, 1, 1);
+var geoCyl = new THREE3.CylinderGeometry(0.5, 0.5, 1, 16);
+var geoCone = new THREE3.ConeGeometry(0.5, 1, 16);
+var matCache = /* @__PURE__ */ new Map();
+function mat(color, emissive, ei = 1) {
+  const k = `${color}|${emissive ?? ""}|${ei}`;
+  let m = matCache.get(k);
+  if (!m) {
+    m = new THREE3.MeshStandardMaterial({
+      color,
+      roughness: 0.45,
+      metalness: 0.1,
+      emissive: emissive ? new THREE3.Color(emissive) : void 0,
+      emissiveIntensity: emissive ? ei : 0
+    });
+    matCache.set(k, m);
+  }
+  return m;
+}
+var Decor = class {
+  constructor(aw, ad, seed) {
+    this.aw = aw;
+    this.ad = ad;
+    this.root = new THREE3.Group();
+    this.r = rng(seed);
+  }
+  box(x, y, z, w, h, d, m, ry = 0) {
+    const mesh = new THREE3.Mesh(geoBox, m);
+    mesh.scale.set(w, h, d);
+    mesh.position.set(x, y + h / 2, z);
+    mesh.rotation.y = ry;
+    this.root.add(mesh);
+    return mesh;
+  }
+  cyl(x, y, z, rad, h, m) {
+    const mesh = new THREE3.Mesh(geoCyl, m);
+    mesh.scale.set(rad * 2, h, rad * 2);
+    mesh.position.set(x, y + h / 2, z);
+    this.root.add(mesh);
+    return mesh;
+  }
+  cone(x, y, z, rad, h, m) {
+    const mesh = new THREE3.Mesh(geoCone, m);
+    mesh.scale.set(rad * 2, h, rad * 2);
+    mesh.position.set(x, y + h / 2, z);
+    this.root.add(mesh);
+    return mesh;
+  }
+  /** Points along the far side (behind the arena) and the left/right sides. */
+  far(count, gap = 4) {
+    const out = [];
+    const z = -this.ad / 2 - gap;
+    for (let i = 0; i < count; i++) out.push([-this.aw / 2 - 4 + (this.aw + 8) * (i + 0.5) / count, z]);
+    return out;
+  }
+  sides(countPerSide, gap = 4) {
+    const out = [];
+    for (const s of [-1, 1])
+      for (let i = 0; i < countPerSide; i++)
+        out.push([s * (this.aw / 2 + gap), -this.ad / 2 - 2 + this.ad * 0.62 * (i + 0.5) / countPerSide]);
+    return out;
+  }
+};
+function buildDecor(style, aw, ad, seed) {
+  const d = new Decor(aw, ad, seed);
+  const R = d.r;
+  switch (style.id) {
+    case "bank": {
+      const marble = mat("#f8fafc");
+      const gold = mat("#facc15", "#a16207", 0.25);
+      for (const [x, z] of [...d.far(7, 4.5), ...d.sides(3, 4.5)]) {
+        d.cyl(x, 0, z, 0.9, 8, marble);
+        d.box(x, 8, z, 2.6, 0.6, 2.6, marble);
+        d.box(x, 0, z, 2.4, 0.5, 2.4, marble);
+      }
+      d.box(0, 8.6, -ad / 2 - 4.5, aw + 10, 1.2, 2.8, marble);
+      for (const [x, z] of d.sides(2, 8)) for (let k = 0; k < 4; k++) for (let j = 0; j < 4 - k; j++) d.box(x - 1.5 + j + k * 0.5, k * 0.5, z, 0.9, 0.45, 1.6, gold);
+      break;
+    }
+    case "museum": {
+      const wall = mat("#f5ecd9");
+      const frame = mat("#d4a017", "#78350f", 0.2);
+      d.box(0, 0, -ad / 2 - 5, aw + 14, 9, 1, wall);
+      const colors = ["#2563eb", "#dc2626", "#16a34a", "#9333ea", "#f59e0b", "#0891b2"];
+      const n = Math.round(aw / 8);
+      for (let i = 0; i < n; i++) {
+        const x = -aw / 2 + 4 + i * (aw - 8) / Math.max(1, n - 1);
+        d.box(x, 3, -ad / 2 - 4.4, 4.4, 3.4, 0.3, frame);
+        d.box(x, 3.3, -ad / 2 - 4.2, 3.8, 2.8, 0.2, mat(colors[i % colors.length]));
+      }
+      for (const [x, z] of d.sides(3, 4.5)) {
+        d.box(x, 0, z, 2, 1.2, 2, wall);
+        d.cyl(x, 1.2, z, 0.5, 1.4, mat("#facc15", "#a16207", 0.3));
+        d.cone(x, 2.6, z, 0.7, 1.2, mat("#facc15", "#a16207", 0.3));
+      }
+      break;
+    }
+    case "ship":
+    case "fleet": {
+      const cols = style.id === "ship" ? ["#ef4444", "#2563eb", "#16a34a", "#f59e0b", "#7c3aed"] : ["#475569", "#64748b", "#334155"];
+      for (const [x, z] of d.sides(3, 6)) {
+        const h = 1 + Math.floor(R() * 3);
+        for (let k = 0; k < h; k++) d.box(x, k * 2.6, z, 2.6, 2.6, 5.6, mat(cols[Math.floor(R() * cols.length)]));
+      }
+      if (style.id === "ship") {
+        const yellow = mat("#facc15");
+        for (const x of [-aw / 4, aw / 4]) {
+          const z = -ad / 2 - 6;
+          d.box(x, 0, z, 1.2, 14, 1.2, yellow);
+          d.box(x + 4, 14, z, 12, 1, 1.2, yellow);
+          d.box(x + 9.5, 9, z, 0.15, 5, 0.15, mat("#1f2937"));
+          d.box(x + 8.5, 6.5, z - 0.6, 3, 2.6, 2.6, mat(cols[Math.floor(R() * cols.length)]));
+        }
+      } else {
+        const grey = mat("#475569");
+        d.box(0, -2, -ad / 2 - 12, aw + 20, 5, 8, grey);
+        for (const x of [-aw / 3, 0, aw / 3]) {
+          d.box(x, 3, -ad / 2 - 12, 5, 3, 5, mat("#334155"));
+          d.box(x + 2.5, 4.5, -ad / 2 - 12, 6, 0.8, 0.8, mat("#1e293b"));
+        }
+        d.box(aw / 2 - 6, 3, -ad / 2 - 12, 4, 10, 4, mat("#64748b"));
+        d.cyl(aw / 2 - 6, 13, -ad / 2 - 12, 1.6, 0.4, mat("#ef4444", "#ef4444", 1.2));
+      }
+      break;
+    }
+    case "vault": {
+      const steel = mat("#94a3b8");
+      const z = -ad / 2 - 6;
+      const door = d.cyl(0, 6, z, 7, 1.6, steel);
+      door.rotation.x = Math.PI / 2;
+      door.position.y = 7;
+      const ring = new THREE3.Mesh(new THREE3.TorusGeometry(7, 0.6, 12, 40), mat("#facc15", "#a16207", 0.4));
+      ring.position.set(0, 7, z + 0.9);
+      d.root.add(ring);
+      for (let i = 0; i < 6; i++) {
+        const a = i / 6 * Math.PI * 2;
+        d.box(Math.cos(a) * 3.2, 7 + Math.sin(a) * 3.2 - 0.3, z + 1, 0.6, 0.6, 0.6, mat("#e2e8f0"));
+      }
+      d.box(0, 6.4, z + 1.1, 6, 1.2, 0.4, mat("#cbd5e1"));
+      for (const [x, zz] of d.sides(3, 5)) for (let k = 0; k < 5; k++) d.cyl(x + (R() - 0.5) * 2, k * 0.25, zz + (R() - 0.5) * 2, 0.7, 0.22, mat("#facc15", "#a16207", 0.3));
+      break;
+    }
+    case "foundry": {
+      const brick = mat("#7f1d1d");
+      for (const [x, z] of d.far(5, 6)) {
+        d.cyl(x, 0, z, 1.6, 12 + R() * 6, brick);
+        d.cyl(x, 12, z - 0.01, 1.8, 0.6, mat("#ff7a1a", "#ff5a00", 2));
+      }
+      for (const [x, z] of d.sides(2, 6)) {
+        d.cyl(x, 0, z, 3, 0.3, mat("#ff6a00", "#ff4d00", 2.2));
+        d.box(x, 0, z + 4, 1, 5, 1, mat("#44403c"));
+      }
+      break;
+    }
+    case "penthouse":
+    case "neon": {
+      const neon = style.id === "neon";
+      const winTex = windowTexture(neon);
+      const n = Math.round(aw / 4);
+      for (let i = 0; i < n; i++) {
+        const x = -aw / 2 - 8 + (aw + 16) * i / (n - 1);
+        const h = 10 + R() * 22;
+        const m = new THREE3.MeshStandardMaterial({ color: neon ? "#1e1b4b" : "#1f2937", emissive: "#ffffff", emissiveMap: winTex, emissiveIntensity: neon ? 1.2 : 0.9, map: winTex });
+        const b = d.box(x, -4, -ad / 2 - 9 - R() * 8, 3.5 + R() * 2.5, h, 3.5 + R() * 2, m);
+        void b;
+      }
+      for (const [x, z] of d.sides(3, 5)) {
+        if (neon) {
+          d.box(x, 0, z, 0.35, 7, 0.35, mat("#22d3ee", "#22d3ee", 2));
+          d.box(x, 7, z, 2.6, 0.35, 0.35, mat("#e879f9", "#e879f9", 2));
+        } else {
+          d.box(x, 0, z, 2.2, 0.9, 2.2, mat("#e2e8f0"));
+          d.cone(x, 0.9, z, 1.1, 2.4, mat("#16a34a"));
+        }
+      }
+      break;
+    }
+    case "orbital": {
+      const planet = new THREE3.Mesh(new THREE3.SphereGeometry(16, 32, 24), mat("#2563eb", "#1d4ed8", 0.35));
+      planet.position.set(aw * 0.35, 10, -ad / 2 - 45);
+      d.root.add(planet);
+      const ringM = new THREE3.Mesh(new THREE3.TorusGeometry(24, 1.2, 8, 60), mat("#93c5fd", "#60a5fa", 0.6));
+      ringM.position.copy(planet.position);
+      ringM.rotation.set(1.2, 0.3, 0);
+      d.root.add(ringM);
+      const panel = mat("#1e40af", "#1d4ed8", 0.35);
+      for (const [x, z] of d.sides(3, 6)) {
+        d.box(x, 0, z, 0.4, 3, 0.4, mat("#cbd5e1"));
+        d.box(x, 3, z, 3.2, 0.15, 5, panel);
+      }
+      break;
+    }
+    case "diamond": {
+      const crystalCols = ["#67e8f9", "#f0abfc", "#a5b4fc"];
+      for (const [x, z] of [...d.far(6, 5), ...d.sides(3, 5)]) {
+        for (let k = 0; k < 3; k++) {
+          const c = new THREE3.Mesh(new THREE3.OctahedronGeometry(1, 0), mat(crystalCols[k % 3], crystalCols[k % 3], 0.6));
+          const s = 1 + R() * 1.6;
+          c.scale.set(s * 0.7, s * 1.8, s * 0.7);
+          c.position.set(x + (R() - 0.5) * 3, s * 1.6, z + (R() - 0.5) * 3);
+          c.rotation.set((R() - 0.5) * 0.5, R() * 3, (R() - 0.5) * 0.5);
+          d.root.add(c);
+        }
+        d.box(x, 0, z, 2.4, 0.6, 2.4, mat("#eab308", "#a16207", 0.3));
+      }
+      break;
+    }
+    case "blacksite": {
+      const rack = serverTexture();
+      const rm = new THREE3.MeshStandardMaterial({ color: "#0a0a0a", map: rack, emissive: "#ffffff", emissiveMap: rack, emissiveIntensity: 1.2 });
+      for (const [x, z] of [...d.far(8, 4.5), ...d.sides(4, 4.5)]) d.box(x, 0, z, 2.2, 5, 1.4, rm);
+      const beam = new THREE3.MeshBasicMaterial({ color: "#ff3b3b", transparent: true, opacity: 0.12, blending: THREE3.AdditiveBlending, depthWrite: false });
+      for (const x of [-aw / 3, aw / 3]) {
+        const c = new THREE3.Mesh(new THREE3.ConeGeometry(4, 18, 24, 1, true), beam);
+        c.position.set(x, 9, -ad / 2 - 3);
+        c.rotation.x = 0.5;
+        d.root.add(c);
+        d.cyl(x, 0, -ad / 2 - 6, 0.5, 18, mat("#27272a"));
+        d.cyl(x, 18, -ad / 2 - 6, 0.9, 0.8, mat("#ef4444", "#ef4444", 2.2));
+      }
+      break;
+    }
+    case "spire": {
+      for (let i = 0; i < 14; i++) {
+        const c = new THREE3.Mesh(new THREE3.OctahedronGeometry(1, 0), mat("#c084fc", "#a855f7", 1.2));
+        const s = 0.8 + R() * 2;
+        c.scale.set(s, s * 2, s);
+        const side = R() < 0.5 ? -1 : 1;
+        c.position.set(side * (aw / 2 + 4 + R() * 8), 4 + R() * 10, -ad / 2 + R() * ad * 0.6 - 6);
+        c.rotation.set(R() * 3, R() * 3, R() * 3);
+        d.root.add(c);
+      }
+      for (let i = 0; i < 3; i++) {
+        const t2 = new THREE3.Mesh(new THREE3.TorusGeometry(8 + i * 5, 0.25, 8, 64), mat("#f0abfc", "#e879f9", 1.6));
+        t2.position.set(0, 10 + i * 3, -ad / 2 - 18);
+        t2.rotation.x = 0.2;
+        d.root.add(t2);
+      }
+      break;
+    }
+    case "citadel": {
+      const black = mat("#111827");
+      const gold = mat("#eab308", "#a16207", 0.4);
+      for (const [x, z] of [...d.far(5, 6), ...d.sides(2, 6)]) {
+        const h = 8 + R() * 8;
+        d.box(x, 0, z, 3.2, h, 3.2, black);
+        d.box(x, h, z, 3.8, 0.6, 3.8, gold);
+        d.cone(x, h + 0.6, z, 1.8, 4, gold);
+        d.box(x + 1.7, h - 5, z, 0.1, 4, 1.6, mat("#b91c1c"));
+      }
+      break;
+    }
+    case "arena": {
+      const stone = mat("#d6d3d1");
+      for (let k = 0; k < 4; k++) {
+        d.box(0, k * 1.4, -ad / 2 - 4 - k * 1.8, aw + 12 + k * 3, 1.4, 1.8, stone);
+        for (const s of [-1, 1]) d.box(s * (aw / 2 + 4 + k * 1.8), k * 1.4, 0, 1.8, 1.4, ad + 6, stone);
+      }
+      for (const [x, z] of d.far(6, 11)) {
+        d.box(x, 0, z, 0.2, 10, 0.2, mat("#78350f"));
+        d.box(x + 1.2, 7.5, z, 2.2, 2.2, 0.1, mat(R() < 0.5 ? "#dc2626" : "#facc15"));
+      }
+      break;
+    }
+  }
+  d.root.traverse((o) => {
+    o.castShadow = false;
+    o.receiveShadow = false;
+  });
+  return d.root;
+}
+var winTexCache = {};
+function windowTexture(neon) {
+  const k = neon ? "n" : "p";
+  if (winTexCache[k]) return winTexCache[k];
+  const [c, g] = canvas(128);
+  g.fillStyle = "#000";
+  g.fillRect(0, 0, 128, 128);
+  const r = rng(neon ? 7 : 3);
+  const lit = neon ? ["#22d3ee", "#e879f9", "#a78bfa"] : ["#fde68a", "#fbbf24", "#fef3c7"];
+  for (let y = 4; y < 128; y += 12)
+    for (let x = 4; x < 128; x += 12) {
+      if (r() < 0.55) {
+        g.fillStyle = lit[Math.floor(r() * lit.length)];
+        g.fillRect(x, y, 7, 8);
+      }
+    }
+  const t2 = toTex(c);
+  t2.repeat.set(1, 2);
+  winTexCache[k] = t2;
+  return t2;
+}
+var serverTex = null;
+function serverTexture() {
+  if (serverTex) return serverTex;
+  const [c, g] = canvas(64);
+  g.fillStyle = "#000";
+  g.fillRect(0, 0, 64, 64);
+  const r = rng(11);
+  for (let y = 3; y < 64; y += 6)
+    for (let x = 4; x < 60; x += 7) {
+      if (r() < 0.6) {
+        g.fillStyle = r() < 0.7 ? "#22c55e" : "#ef4444";
+        g.fillRect(x, y, 3, 2);
+      }
+    }
+  serverTex = toTex(c);
+  return serverTex;
+}
+
 // src/game/economy.ts
 function levelPayoutTarget(levelIndex, hasBoss) {
   const base = 4e3 + 110 * Math.max(0, levelIndex);
@@ -15952,19 +16803,20 @@ var POWERUP_DURATIONS = {
   turbo: 9
 };
 var HeistWorld = class {
-  constructor(canvas, assets, save, onRunEnd, onPauseToggle) {
+  constructor(canvas2, assets, save, onRunEnd, onPauseToggle) {
+    this.style = LEVEL_STYLES.bank;
     this.world = null;
     this.eventQueue = null;
-    this.levelGroup = new THREE3.Group();
+    this.levelGroup = new THREE4.Group();
     this.clouds = [];
     // Player state
     this.droneRb = null;
     this.droneColliderHandle = -1;
-    this.droneVisual = new THREE3.Group();
+    this.droneVisual = new THREE4.Group();
     this.droneRotors = [];
     this.droneAccents = [];
     this.trailSpawnTimer = 0;
-    this.portalGroup = new THREE3.Group();
+    this.portalGroup = new THREE4.Group();
     this.portalCore = null;
     this.portalSpinner = null;
     this.portalVortexRing = null;
@@ -16041,17 +16893,17 @@ var HeistWorld = class {
     this.isBoosting = false;
     // Inputs
     this.keys = /* @__PURE__ */ new Set();
-    this.mouseNdc = new THREE3.Vector2(0, 0);
+    this.mouseNdc = new THREE4.Vector2(0, 0);
     this.mouseMoved = false;
     this.mouseLeftDown = false;
     this.pulseQueued = false;
-    this.raycaster = new THREE3.Raycaster();
-    this.aimPlane = new THREE3.Plane(new THREE3.Vector3(0, 1, 0), -1.1);
-    this.cursorWorld = new THREE3.Vector3(0, 1.1, 0);
-    this.lastAimDir = new THREE3.Vector2(1, 0);
-    this.camFocus = new THREE3.Vector3(0, 0.5, 0);
+    this.raycaster = new THREE4.Raycaster();
+    this.aimPlane = new THREE4.Plane(new THREE4.Vector3(0, 1, 0), -1.1);
+    this.cursorWorld = new THREE4.Vector3(0, 1.1, 0);
+    this.lastAimDir = new THREE4.Vector2(1, 0);
+    this.camFocus = new THREE4.Vector3(0, 0.5, 0);
     this.contextLost = false;
-    this.canvas = canvas;
+    this.canvas = canvas2;
     this.assets = assets;
     this.save = save;
     this.onRunEnd = onRunEnd;
@@ -16059,36 +16911,39 @@ var HeistWorld = class {
     this.currentLevel = getLevelById(save.selectedLevelId);
     this.studBumpTex = getStudBumpTexture();
     this.brickDebrisGeos = [
-      new THREE3.BoxGeometry(0.36, 0.24, 0.36),
-      new THREE3.BoxGeometry(0.52, 0.22, 0.28),
-      new THREE3.BoxGeometry(0.28, 0.28, 0.28)
+      new THREE4.BoxGeometry(0.36, 0.24, 0.36),
+      new THREE4.BoxGeometry(0.52, 0.22, 0.28),
+      new THREE4.BoxGeometry(0.28, 0.28, 0.28)
     ];
-    this.renderer = new THREE3.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
+    this.renderer = new THREE4.WebGLRenderer({ canvas: canvas2, antialias: true, powerPreference: "high-performance" });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
-    this.renderer.outputColorSpace = THREE3.SRGBColorSpace;
-    this.renderer.toneMapping = THREE3.ACESFilmicToneMapping;
+    this.renderer.outputColorSpace = THREE4.SRGBColorSpace;
+    this.renderer.toneMapping = THREE4.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.02;
     this.renderer.shadowMap.enabled = true;
-    this.renderer.shadowMap.type = THREE3.PCFShadowMap;
-    this.scene = new THREE3.Scene();
-    this.scene.background = new THREE3.Color(3718648);
-    this.scene.fog = new THREE3.Fog(8246268, 95, 210);
-    const pmrem = new THREE3.PMREMGenerator(this.renderer);
+    this.renderer.shadowMap.type = THREE4.PCFShadowMap;
+    this.scene = new THREE4.Scene();
+    this.scene.background = new THREE4.Color(3718648);
+    this.scene.fog = new THREE4.Fog(8246268, 95, 210);
+    const pmrem = new THREE4.PMREMGenerator(this.renderer);
     this.scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     this.scene.environmentIntensity = 0.28;
     pmrem.dispose();
-    this.scene.add(createSkyDome());
+    this.skyDome = createSkyDome();
+    this.scene.add(this.skyDome);
     const cloudData = createBlockyClouds();
     this.clouds = cloudData.clouds;
+    this.cloudRoot = cloudData.root;
     this.scene.add(cloudData.root);
-    const w = canvas.clientWidth || window.innerWidth;
-    const h = canvas.clientHeight || window.innerHeight;
-    this.camera = new THREE3.PerspectiveCamera(46, w / h, 0.5, 220);
+    const w = canvas2.clientWidth || window.innerWidth;
+    const h = canvas2.clientHeight || window.innerHeight;
+    this.camera = new THREE4.PerspectiveCamera(46, w / h, 0.5, 220);
     this.camera.position.set(0, 15.5, 20.5);
     this.camera.lookAt(0, 1, 0);
-    const hemi = new THREE3.HemisphereLight(16777215, 6333946, 1.05);
+    const hemi = new THREE4.HemisphereLight(16777215, 6333946, 1.05);
+    this.hemiLight = hemi;
     this.scene.add(hemi);
-    this.dirLight = new THREE3.DirectionalLight(16775132, 1.65);
+    this.dirLight = new THREE4.DirectionalLight(16775132, 1.65);
     this.dirLight.position.set(16, 28, 18);
     this.dirLight.castShadow = true;
     this.dirLight.shadow.mapSize.set(1024, 1024);
@@ -16102,21 +16957,22 @@ var HeistWorld = class {
     this.dirLight.shadow.bias = -5e-4;
     this.scene.add(this.dirLight);
     this.scene.add(this.dirLight.target);
-    const rimLight = new THREE3.DirectionalLight(3718648, 0.38);
+    const rimLight = new THREE4.DirectionalLight(3718648, 0.38);
     rimLight.position.set(-18, 14, -18);
+    this.rimLight = rimLight;
     this.scene.add(rimLight);
     this.scene.add(this.levelGroup);
     this.scene.add(this.droneVisual);
     const initSkinVis = getSkinVisualConfig(save.equippedSkin);
-    this.droneShadowRing = new THREE3.Mesh(
-      new THREE3.RingGeometry(0.46, 0.78, 24),
-      new THREE3.MeshBasicMaterial({ color: initSkinVis.shadowColor, transparent: true, opacity: 0.45, side: THREE3.DoubleSide })
+    this.droneShadowRing = new THREE4.Mesh(
+      new THREE4.RingGeometry(0.46, 0.78, 24),
+      new THREE4.MeshBasicMaterial({ color: initSkinVis.shadowColor, transparent: true, opacity: 0.45, side: THREE4.DoubleSide })
     );
     this.droneShadowRing.rotation.x = -Math.PI / 2;
     this.scene.add(this.droneShadowRing);
-    this.droneShieldMesh = new THREE3.Mesh(
-      new THREE3.IcosahedronGeometry(1.22, 0),
-      new THREE3.MeshBasicMaterial({
+    this.droneShieldMesh = new THREE4.Mesh(
+      new THREE4.IcosahedronGeometry(1.22, 0),
+      new THREE4.MeshBasicMaterial({
         color: 2282478,
         transparent: true,
         opacity: 0.36,
@@ -16125,39 +16981,39 @@ var HeistWorld = class {
     );
     this.droneShieldMesh.visible = false;
     this.scene.add(this.droneShieldMesh);
-    this.magnetRangeRing = new THREE3.Mesh(
-      new THREE3.RingGeometry(8.25, 8.5, 48),
-      new THREE3.MeshBasicMaterial({ color: 959977, transparent: true, opacity: 0.26, side: THREE3.DoubleSide })
+    this.magnetRangeRing = new THREE4.Mesh(
+      new THREE4.RingGeometry(8.25, 8.5, 48),
+      new THREE4.MeshBasicMaterial({ color: 959977, transparent: true, opacity: 0.26, side: THREE4.DoubleSide })
     );
     this.magnetRangeRing.rotation.x = -Math.PI / 2;
     this.scene.add(this.magnetRangeRing);
-    this.aimReticle = new THREE3.Mesh(
-      new THREE3.RingGeometry(0.32, 0.56, 20),
-      new THREE3.MeshBasicMaterial({ color: 165063, transparent: true, opacity: 0.88, side: THREE3.DoubleSide })
+    this.aimReticle = new THREE4.Mesh(
+      new THREE4.RingGeometry(0.32, 0.56, 20),
+      new THREE4.MeshBasicMaterial({ color: 165063, transparent: true, opacity: 0.88, side: THREE4.DoubleSide })
     );
     this.aimReticle.rotation.x = -Math.PI / 2;
     this.scene.add(this.aimReticle);
-    this.targetHighlightRing = new THREE3.Mesh(
-      new THREE3.RingGeometry(0.95, 1.24, 24),
-      new THREE3.MeshBasicMaterial({ color: 16436245, transparent: true, opacity: 0.92, side: THREE3.DoubleSide })
+    this.targetHighlightRing = new THREE4.Mesh(
+      new THREE4.RingGeometry(0.95, 1.24, 24),
+      new THREE4.MeshBasicMaterial({ color: 16436245, transparent: true, opacity: 0.92, side: THREE4.DoubleSide })
     );
     this.targetHighlightRing.rotation.x = -Math.PI / 2;
     this.targetHighlightRing.visible = false;
     this.scene.add(this.targetHighlightRing);
-    const beamGeo = new THREE3.CylinderGeometry(0.14, 0.14, 1, 8);
+    const beamGeo = new THREE4.CylinderGeometry(0.14, 0.14, 1, 8);
     beamGeo.rotateX(Math.PI / 2);
-    this.tetherBeam = new THREE3.Mesh(
+    this.tetherBeam = new THREE4.Mesh(
       beamGeo,
-      new THREE3.MeshBasicMaterial({ color: initSkinVis.tetherColor, transparent: true, opacity: 0.95 })
+      new THREE4.MeshBasicMaterial({ color: initSkinVis.tetherColor, transparent: true, opacity: 0.95 })
     );
     this.tetherBeam.visible = false;
     this.scene.add(this.tetherBeam);
     this.rebuildDroneSkin(save.equippedSkin);
-    this.flingGuide = new THREE3.Group();
-    const guideMat = new THREE3.MeshBasicMaterial({ color: 16436245, transparent: true, opacity: 0.92 });
-    const shaft = new THREE3.Mesh(new THREE3.BoxGeometry(0.18, 0.14, 3), guideMat);
+    this.flingGuide = new THREE4.Group();
+    const guideMat = new THREE4.MeshBasicMaterial({ color: 16436245, transparent: true, opacity: 0.92 });
+    const shaft = new THREE4.Mesh(new THREE4.BoxGeometry(0.18, 0.14, 3), guideMat);
     shaft.position.z = 1.5;
-    const tip = new THREE3.Mesh(new THREE3.ConeGeometry(0.36, 0.72, 4), guideMat);
+    const tip = new THREE4.Mesh(new THREE4.ConeGeometry(0.36, 0.72, 4), guideMat);
     tip.rotation.x = Math.PI / 2;
     tip.rotation.y = Math.PI / 4;
     tip.position.z = 3.25;
@@ -16182,9 +17038,9 @@ var HeistWorld = class {
     if (aspect < 0.72) {
       this.camera.fov = 60;
     } else if (aspect < 1) {
-      this.camera.fov = THREE3.MathUtils.lerp(60, 52, (aspect - 0.72) / 0.28);
+      this.camera.fov = THREE4.MathUtils.lerp(60, 52, (aspect - 0.72) / 0.28);
     } else if (aspect < 1.45) {
-      this.camera.fov = THREE3.MathUtils.lerp(52, 46, (aspect - 1) / 0.45);
+      this.camera.fov = THREE4.MathUtils.lerp(52, 46, (aspect - 1) / 0.45);
     } else {
       this.camera.fov = 44;
     }
@@ -16243,8 +17099,8 @@ var HeistWorld = class {
     this.canvas.addEventListener("pointermove", (e) => {
       const rect = this.canvas.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        this.mouseNdc.x = THREE3.MathUtils.clamp((e.clientX - rect.left) / rect.width * 2 - 1, -1, 1);
-        this.mouseNdc.y = THREE3.MathUtils.clamp(-((e.clientY - rect.top) / rect.height) * 2 + 1, -1, 1);
+        this.mouseNdc.x = THREE4.MathUtils.clamp((e.clientX - rect.left) / rect.width * 2 - 1, -1, 1);
+        this.mouseNdc.y = THREE4.MathUtils.clamp(-((e.clientY - rect.top) / rect.height) * 2 + 1, -1, 1);
         this.mouseMoved = true;
       }
     });
@@ -16253,8 +17109,8 @@ var HeistWorld = class {
       if (this.screen !== "playing") return;
       const rect = this.canvas.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
-        this.mouseNdc.x = THREE3.MathUtils.clamp((e.clientX - rect.left) / rect.width * 2 - 1, -1, 1);
-        this.mouseNdc.y = THREE3.MathUtils.clamp(-((e.clientY - rect.top) / rect.height) * 2 + 1, -1, 1);
+        this.mouseNdc.x = THREE4.MathUtils.clamp((e.clientX - rect.left) / rect.width * 2 - 1, -1, 1);
+        this.mouseNdc.y = THREE4.MathUtils.clamp(-((e.clientY - rect.top) / rect.height) * 2 + 1, -1, 1);
         this.mouseMoved = true;
       }
       if (e.button === 0) {
@@ -16400,9 +17256,25 @@ var HeistWorld = class {
     } else {
       this.onboardingStep = 0;
     }
-    const skyBg = this.currentLevel.theme === "bank" ? 3718648 : this.currentLevel.theme === "museum" ? 3718648 : this.currentLevel.theme === "vault" ? 165063 : 959977;
-    this.scene.background = new THREE3.Color(skyBg);
-    this.scene.fog.color.setHex(8246268);
+    const style = LEVEL_STYLES[styleIdForLevel(this.currentLevel, this.levelIndex)];
+    this.style = style;
+    this.scene.background = new THREE4.Color(style.sky[2]);
+    const fog = this.scene.fog;
+    fog.color.setHex(style.fog.color);
+    fog.near = style.fog.near;
+    fog.far = style.fog.far;
+    this.skyDome.material.map = skyTexture(style);
+    this.skyDome.material.needsUpdate = true;
+    this.cloudRoot.visible = style.clouds;
+    this.renderer.toneMappingExposure = style.exposure;
+    this.scene.environmentIntensity = style.env;
+    this.hemiLight.color.setHex(style.hemi.sky);
+    this.hemiLight.groundColor.setHex(style.hemi.ground);
+    this.hemiLight.intensity = style.hemi.i;
+    this.dirLight.color.setHex(style.sun.color);
+    this.dirLight.intensity = style.sun.i;
+    this.rimLight.color.setHex(style.rim.color);
+    this.rimLight.intensity = style.rim.i;
     if (this.eventQueue) {
       try {
         this.eventQueue.free();
@@ -16423,49 +17295,34 @@ var HeistWorld = class {
     const ad = this.currentLevel.arenaDepth;
     const floorRb = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, -0.5, 0));
     this.world.createCollider(RAPIER.ColliderDesc.cuboid(aw / 2 + 2, 0.5, ad / 2 + 2), floorRb);
-    const floorColors = this.currentLevel.theme === "bank" ? { baseColor: "#e2f1ec", altColor: "#cbd5e1" } : this.currentLevel.theme === "museum" ? { baseColor: "#fef9e7", altColor: "#fde68a" } : this.currentLevel.theme === "vault" ? { baseColor: "#dbeafe", altColor: "#bfdbfe" } : { baseColor: "#bae6fd", altColor: "#e0f2fe" };
-    const floorTex = createStudAlbedoTexture({
-      baseColor: floorColors.baseColor,
-      altColor: floorColors.altColor,
-      checker: true,
-      cellsPerTile: 4
-    });
-    const floorRepX = Math.max(2, Math.round(aw / 2.2));
-    const floorRepY = Math.max(2, Math.round(ad / 2.2));
-    floorTex.repeat.set(floorRepX, floorRepY);
-    const floorBump = this.studBumpTex.clone();
-    floorBump.needsUpdate = true;
-    floorBump.repeat.set(floorRepX, floorRepY);
-    const floorMat = new THREE3.MeshStandardMaterial({
-      map: floorTex,
-      bumpMap: floorBump,
-      bumpScale: 0.08,
-      roughness: 0.34,
-      metalness: 0.04
-    });
-    const floorMesh = new THREE3.Mesh(new THREE3.PlaneGeometry(aw, ad), floorMat);
+    const floorMat = floorMaterial(style, aw, ad);
+    const floorMesh = new THREE4.Mesh(new THREE4.PlaneGeometry(aw, ad), floorMat);
     floorMesh.rotation.x = -Math.PI / 2;
     floorMesh.receiveShadow = true;
     this.levelGroup.add(floorMesh);
-    const skirtColors = this.currentLevel.theme === "ship" ? { baseColor: "#0284c7", altColor: "#0369a1" } : this.currentLevel.theme === "vault" ? { baseColor: "#4f46e5", altColor: "#4338ca" } : { baseColor: "#22c55e", altColor: "#16a34a" };
+    const skirtColors = { baseColor: style.skirt.color, altColor: style.skirt.alt };
     const skirtTex = createStudAlbedoTexture({
       baseColor: skirtColors.baseColor,
       altColor: skirtColors.altColor,
       checker: true
     });
     skirtTex.repeat.set(Math.round((aw + 14) / 2.4), Math.round((ad + 14) / 2.4));
-    const skirtMat = new THREE3.MeshStandardMaterial({
+    const skirtMat = style.skirt.water ? new THREE4.MeshStandardMaterial({ color: style.skirt.color, roughness: 0.08, metalness: 0.35, emissive: style.skirt.alt, emissiveIntensity: 0.25 }) : new THREE4.MeshStandardMaterial({
       map: skirtTex,
       bumpMap: this.studBumpTex,
       bumpScale: 0.08,
       roughness: 0.34,
-      metalness: 0.03
+      metalness: 0.03,
+      emissive: style.skirt.emissive ?? "#000000",
+      emissiveIntensity: style.skirt.emissive ? 0.6 : 0
     });
-    const skirtMesh = new THREE3.Mesh(new THREE3.BoxGeometry(aw + 10, 0.8, ad + 10), skirtMat);
+    const skirtExtent = style.skirt.water ? 140 : 10;
+    const skirtMesh = new THREE4.Mesh(new THREE4.BoxGeometry(aw + skirtExtent, 0.8, ad + skirtExtent), skirtMat);
     skirtMesh.position.y = -0.42;
     skirtMesh.receiveShadow = true;
     this.levelGroup.add(skirtMesh);
-    const wallPalette = this.currentLevel.theme === "bank" ? { wall: "#2563eb", wallAlt: "#1d4ed8", trim: "#facc15", glow: 3718648 } : this.currentLevel.theme === "museum" ? { wall: "#8b5cf6", wallAlt: "#7c3aed", trim: "#fbbf24", glow: 10980346 } : this.currentLevel.theme === "vault" ? { wall: "#0ea5e9", wallAlt: "#0284c7", trim: "#facc15", glow: 16436245 } : { wall: "#ef4444", wallAlt: "#dc2626", trim: "#facc15", glow: 3718648 };
+    this.levelGroup.add(buildDecor(style, aw, ad, this.levelIndex + 7));
+    const wallPalette = style.perimeter;
     const perimThick = 1.6;
     const perimHeight = 2.6;
     const perimColliderHeight = 16;
@@ -16480,7 +17337,7 @@ var HeistWorld = class {
       altColor: wallPalette.wallAlt,
       brickRows: true
     });
-    const perimMat = new THREE3.MeshStandardMaterial({
+    const perimMat = new THREE4.MeshStandardMaterial({
       map: perimTex,
       bumpMap: this.studBumpTex,
       bumpScale: 0.1,
@@ -16491,7 +17348,7 @@ var HeistWorld = class {
       baseColor: wallPalette.trim,
       altColor: wallPalette.trim
     });
-    const trimMat = new THREE3.MeshStandardMaterial({
+    const trimMat = new THREE4.MeshStandardMaterial({
       map: trimTex,
       bumpMap: this.studBumpTex,
       bumpScale: 0.1,
@@ -16503,21 +17360,21 @@ var HeistWorld = class {
         RAPIER.RigidBodyDesc.fixed().setTranslation(px, perimColliderHeight / 2 - 1, pz)
       );
       this.world.createCollider(RAPIER.ColliderDesc.cuboid(pw / 2, perimColliderHeight / 2, pd / 2), rb);
-      const m = new THREE3.Mesh(createBrickBoxGeometry(pw, perimHeight, pd, 2.4), perimMat);
+      const m = new THREE4.Mesh(createBrickBoxGeometry(pw, perimHeight, pd, 2.4), perimMat);
       m.position.set(px, perimHeight / 2, pz);
       m.castShadow = true;
       m.receiveShadow = true;
       this.levelGroup.add(m);
-      const trim = new THREE3.Mesh(createBrickBoxGeometry(pw + 0.08, 0.36, pd + 0.08, 2.4), trimMat);
+      const trim = new THREE4.Mesh(createBrickBoxGeometry(pw + 0.08, 0.36, pd + 0.08, 2.4), trimMat);
       trim.position.set(px, perimHeight + 0.18, pz);
       trim.castShadow = true;
       trim.receiveShadow = true;
       this.levelGroup.add(trim);
     }
-    const pilasterBeaconMat = new THREE3.MeshBasicMaterial({ color: wallPalette.glow });
+    const pilasterBeaconMat = new THREE4.MeshBasicMaterial({ color: wallPalette.glow });
     const pilasterGeo = createBrickBoxGeometry(1.88, perimHeight + 0.45, 1.88, 2);
     const pilasterCapGeo = createBrickBoxGeometry(2.04, 0.32, 2.04, 2);
-    const pilasterStudGeo = new THREE3.CylinderGeometry(0.36, 0.36, 0.2, 12);
+    const pilasterStudGeo = new THREE4.CylinderGeometry(0.36, 0.36, 0.2, 12);
     const cornerCoords = [
       [-aw / 2 - perimThick / 2, -ad / 2 - perimThick / 2],
       [aw / 2 + perimThick / 2, -ad / 2 - perimThick / 2],
@@ -16527,14 +17384,14 @@ var HeistWorld = class {
       [0, ad / 2 + perimThick / 2]
     ];
     for (const [cx, cz] of cornerCoords) {
-      const pMesh = new THREE3.Mesh(pilasterGeo, perimMat);
+      const pMesh = new THREE4.Mesh(pilasterGeo, perimMat);
       pMesh.position.set(cx, (perimHeight + 0.45) / 2, cz);
       pMesh.castShadow = true;
       pMesh.receiveShadow = true;
-      const pCap = new THREE3.Mesh(pilasterCapGeo, trimMat);
+      const pCap = new THREE4.Mesh(pilasterCapGeo, trimMat);
       pCap.position.set(cx, perimHeight + 0.52, cz);
       pCap.castShadow = true;
-      const pBeacon = new THREE3.Mesh(pilasterStudGeo, pilasterBeaconMat);
+      const pBeacon = new THREE4.Mesh(pilasterStudGeo, pilasterBeaconMat);
       pBeacon.position.set(cx, perimHeight + 0.76, cz);
       this.levelGroup.add(pMesh, pCap, pBeacon);
     }
@@ -16570,8 +17427,8 @@ var HeistWorld = class {
       const legacyTypes = ["magnet", "shield", "turbo", "emp", "repair"];
       const pType = legacyTypes[this.levelIndex % legacyTypes.length];
       const sp2 = this.currentLevel.spawn;
-      const px = THREE3.MathUtils.clamp(sp2.x + 3.2, -aw * 0.5 + 2.5, aw * 0.5 - 2.5);
-      const pz = THREE3.MathUtils.clamp(sp2.z + (sp2.z >= 0 ? -3 : 3), -ad * 0.5 + 2.5, ad * 0.5 - 2.5);
+      const px = THREE4.MathUtils.clamp(sp2.x + 3.2, -aw * 0.5 + 2.5, aw * 0.5 - 2.5);
+      const pz = THREE4.MathUtils.clamp(sp2.z + (sp2.z >= 0 ? -3 : 3), -ad * 0.5 + 2.5, ad * 0.5 - 2.5);
       this.spawnPowerup({ type: pType, x: px, z: pz });
     }
     const sp = this.currentLevel.spawn;
@@ -16597,26 +17454,26 @@ var HeistWorld = class {
     }
   }
   buildPortal(x, z) {
-    this.portalGroup = new THREE3.Group();
+    this.portalGroup = new THREE4.Group();
     this.portalGroup.position.set(x, 0.04, z);
     const padTex = createStudAlbedoTexture({ baseColor: "#16a34a", altColor: "#15803d", checker: true });
-    const pad = new THREE3.Mesh(
+    const pad = new THREE4.Mesh(
       createBrickBoxGeometry(5.2, 0.28, 5.2, 2.2),
-      new THREE3.MeshStandardMaterial({ map: padTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28, metalness: 0.05 })
+      new THREE4.MeshStandardMaterial({ map: padTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28, metalness: 0.05 })
     );
     pad.position.y = 0.08;
     pad.receiveShadow = true;
     this.portalGroup.add(pad);
-    this.portalCore = new THREE3.Mesh(
-      new THREE3.CircleGeometry(2.2, 24),
-      new THREE3.MeshBasicMaterial({ color: 4906624, transparent: true, opacity: 0.65, side: THREE3.DoubleSide })
+    this.portalCore = new THREE4.Mesh(
+      new THREE4.CircleGeometry(2.2, 24),
+      new THREE4.MeshBasicMaterial({ color: 4906624, transparent: true, opacity: 0.65, side: THREE4.DoubleSide })
     );
     this.portalCore.rotation.x = -Math.PI / 2;
     this.portalCore.position.y = 0.24;
     this.portalGroup.add(this.portalCore);
-    this.portalSpinner = new THREE3.Group();
+    this.portalSpinner = new THREE4.Group();
     this.portalSpinner.position.y = 0.28;
-    const segMat = new THREE3.MeshStandardMaterial({
+    const segMat = new THREE4.MeshStandardMaterial({
       color: 16436245,
       emissive: 4906624,
       emissiveIntensity: 0.5,
@@ -16624,27 +17481,27 @@ var HeistWorld = class {
     });
     for (let i = 0; i < 8; i++) {
       const ang = i / 8 * Math.PI * 2;
-      const arc = new THREE3.Mesh(new THREE3.BoxGeometry(0.75, 0.22, 0.36), segMat);
+      const arc = new THREE4.Mesh(new THREE4.BoxGeometry(0.75, 0.22, 0.36), segMat);
       arc.position.set(Math.cos(ang) * 2.35, 0, Math.sin(ang) * 2.35);
       arc.rotation.y = -ang + Math.PI / 2;
       this.portalSpinner.add(arc);
     }
     this.portalGroup.add(this.portalSpinner);
-    const beam = new THREE3.Mesh(
-      new THREE3.CylinderGeometry(2.05, 2.25, 3.6, 16, 1, true),
-      new THREE3.MeshBasicMaterial({
+    const beam = new THREE4.Mesh(
+      new THREE4.CylinderGeometry(2.05, 2.25, 3.6, 16, 1, true),
+      new THREE4.MeshBasicMaterial({
         color: 4906624,
         transparent: true,
         opacity: 0.22,
-        side: THREE3.DoubleSide,
+        side: THREE4.DoubleSide,
         depthWrite: false
       })
     );
     beam.position.y = 1.9;
     this.portalGroup.add(beam);
-    this.portalVortexRing = new THREE3.Mesh(
-      new THREE3.RingGeometry(3.48, 3.72, 28),
-      new THREE3.MeshBasicMaterial({ color: 4906624, transparent: true, opacity: 0.55, side: THREE3.DoubleSide })
+    this.portalVortexRing = new THREE4.Mesh(
+      new THREE4.RingGeometry(3.48, 3.72, 28),
+      new THREE4.MeshBasicMaterial({ color: 4906624, transparent: true, opacity: 0.55, side: THREE4.DoubleSide })
     );
     this.portalVortexRing.rotation.x = -Math.PI / 2;
     this.portalVortexRing.position.y = 0.08;
@@ -16663,10 +17520,10 @@ var HeistWorld = class {
       ),
       rb
     );
-    let mat;
+    let mat2;
     if (wDef.kind === "glass") {
-      mat = new THREE3.MeshPhysicalMaterial({
-        color: 8246268,
+      mat2 = new THREE4.MeshPhysicalMaterial({
+        color: this.style.glass,
         transparent: true,
         opacity: 0.48,
         roughness: 0.12,
@@ -16674,29 +17531,29 @@ var HeistWorld = class {
       });
     } else if (wDef.kind === "cracked") {
       const crackedTex = createStudAlbedoTexture({
-        baseColor: "#f97316",
-        altColor: "#fb923c",
+        baseColor: this.style.cracked.base,
+        altColor: this.style.cracked.alt,
         brickRows: true,
         cracked: true
       });
-      mat = new THREE3.MeshStandardMaterial({
+      mat2 = new THREE4.MeshStandardMaterial({
         map: crackedTex,
         bumpMap: this.studBumpTex,
         bumpScale: 0.12,
         roughness: 0.3,
         metalness: 0.05,
-        emissive: 8138002,
-        emissiveIntensity: 0.14
+        emissive: this.style.cracked.emissive,
+        emissiveIntensity: 0.18
       });
     } else {
-      const solidHex = this.currentLevel.theme === "ship" ? "#0284c7" : this.currentLevel.theme === "museum" ? "#e7e5e4" : this.currentLevel.theme === "vault" ? "#6366f1" : "#3b82f6";
-      const altHex = this.currentLevel.theme === "ship" ? "#0369a1" : this.currentLevel.theme === "museum" ? "#d6d3d1" : this.currentLevel.theme === "vault" ? "#4f46e5" : "#2563eb";
+      const solidHex = this.style.solid.base;
+      const altHex = this.style.solid.alt;
       const solidTex = createStudAlbedoTexture({
         baseColor: solidHex,
         altColor: altHex,
         brickRows: true
       });
-      mat = new THREE3.MeshStandardMaterial({
+      mat2 = new THREE4.MeshStandardMaterial({
         map: solidTex,
         bumpMap: this.studBumpTex,
         bumpScale: 0.1,
@@ -16705,35 +17562,35 @@ var HeistWorld = class {
       });
     }
     const geo = createBrickBoxGeometry(wDef.w, wDef.h, wDef.d, 2.2);
-    const mesh = new THREE3.Mesh(geo, mat);
+    const mesh = new THREE4.Mesh(geo, mat2);
     mesh.position.set(wDef.x, wDef.h / 2, wDef.z);
     mesh.castShadow = wDef.kind !== "glass";
     mesh.receiveShadow = true;
     if (wDef.kind === "glass") {
-      const edges = new THREE3.LineSegments(
-        new THREE3.EdgesGeometry(mesh.geometry),
-        new THREE3.LineBasicMaterial({ color: 14742270, transparent: true, opacity: 0.95 })
+      const edges = new THREE4.LineSegments(
+        new THREE4.EdgesGeometry(mesh.geometry),
+        new THREE4.LineBasicMaterial({ color: 14742270, transparent: true, opacity: 0.95 })
       );
       mesh.add(edges);
-      const capMat = new THREE3.MeshStandardMaterial({
+      const capMat = new THREE4.MeshStandardMaterial({
         map: createStudAlbedoTexture({ baseColor: "#38bdf8" }),
         bumpMap: this.studBumpTex,
         bumpScale: 0.08,
         roughness: 0.25
       });
-      const cap = new THREE3.Mesh(createBrickBoxGeometry(wDef.w + 0.12, 0.24, wDef.d + 0.12, 2), capMat);
+      const cap = new THREE4.Mesh(createBrickBoxGeometry(wDef.w + 0.12, 0.24, wDef.d + 0.12, 2), capMat);
       cap.position.y = wDef.h / 2 + 0.08;
       mesh.add(cap);
     } else if (wDef.kind === "solid") {
-      const capColor = this.currentLevel.theme === "museum" ? "#fbbf24" : "#facc15";
-      const capMat = new THREE3.MeshStandardMaterial({
+      const capColor = this.style.solid.cap;
+      const capMat = new THREE4.MeshStandardMaterial({
         map: createStudAlbedoTexture({ baseColor: capColor }),
         bumpMap: this.studBumpTex,
         bumpScale: 0.08,
         roughness: 0.24,
         metalness: 0.06
       });
-      const cap = new THREE3.Mesh(createBrickBoxGeometry(wDef.w + 0.1, 0.24, wDef.d + 0.1, 2), capMat);
+      const cap = new THREE4.Mesh(createBrickBoxGeometry(wDef.w + 0.1, 0.24, wDef.d + 0.1, 2), capMat);
       cap.position.y = wDef.h / 2 + 0.08;
       mesh.add(cap);
     }
@@ -16779,22 +17636,22 @@ var HeistWorld = class {
       radius = 0.96;
       halfH = 0.72;
     } else if (def.type === "quantum_core") {
-      mesh = new THREE3.Group();
+      mesh = new THREE4.Group();
       const baseTex = createStudAlbedoTexture({ baseColor: "#1e293b", altColor: "#0f172a", checker: true });
-      const baseMat = new THREE3.MeshStandardMaterial({ map: baseTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28, metalness: 0.08 });
-      const frameMat = new THREE3.MeshStandardMaterial({ color: 3718648, emissive: 165063, emissiveIntensity: 0.45, roughness: 0.22, metalness: 0.12 });
-      const coreMat = new THREE3.MeshStandardMaterial({ color: 11032055, emissive: 8266446, emissiveIntensity: 0.8, roughness: 0.16, metalness: 0.1 });
-      const cradle = new THREE3.Mesh(createBrickBoxGeometry(1.48, 0.28, 1.48, 1.4), baseMat);
+      const baseMat = new THREE4.MeshStandardMaterial({ map: baseTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28, metalness: 0.08 });
+      const frameMat = new THREE4.MeshStandardMaterial({ color: 3718648, emissive: 165063, emissiveIntensity: 0.45, roughness: 0.22, metalness: 0.12 });
+      const coreMat = new THREE4.MeshStandardMaterial({ color: 11032055, emissive: 8266446, emissiveIntensity: 0.8, roughness: 0.16, metalness: 0.1 });
+      const cradle = new THREE4.Mesh(createBrickBoxGeometry(1.48, 0.28, 1.48, 1.4), baseMat);
       cradle.position.y = 0.14;
       cradle.castShadow = true;
-      const coreCube = new THREE3.Mesh(new THREE3.BoxGeometry(0.68, 0.68, 0.68), coreMat);
+      const coreCube = new THREE4.Mesh(new THREE4.BoxGeometry(0.68, 0.68, 0.68), coreMat);
       coreCube.position.y = 0.96;
       coreCube.rotation.set(0.4, 0.6, 0);
       coreCube.castShadow = true;
-      const frameA = new THREE3.Mesh(new THREE3.TorusGeometry(0.68, 0.09, 4, 4), frameMat);
+      const frameA = new THREE4.Mesh(new THREE4.TorusGeometry(0.68, 0.09, 4, 4), frameMat);
       frameA.position.y = 0.96;
       frameA.rotation.x = Math.PI / 3;
-      const frameB = new THREE3.Mesh(new THREE3.TorusGeometry(0.68, 0.09, 4, 4), frameMat);
+      const frameB = new THREE4.Mesh(new THREE4.TorusGeometry(0.68, 0.09, 4, 4), frameMat);
       frameB.position.y = 0.96;
       frameB.rotation.y = Math.PI / 3;
       frameB.rotation.x = -Math.PI / 4;
@@ -16802,25 +17659,25 @@ var HeistWorld = class {
       radius = 0.86;
       halfH = 0.86;
     } else if (def.type === "diamond_vault") {
-      mesh = new THREE3.Group();
+      mesh = new THREE4.Group();
       const goldTex = createStudAlbedoTexture({ baseColor: "#facc15" });
-      const goldMat = new THREE3.MeshStandardMaterial({ map: goldTex, bumpMap: this.studBumpTex, bumpScale: 0.08, metalness: 0.35, roughness: 0.22 });
-      const crystalMat = new THREE3.MeshPhysicalMaterial({
+      const goldMat = new THREE4.MeshStandardMaterial({ map: goldTex, bumpMap: this.studBumpTex, bumpScale: 0.08, metalness: 0.35, roughness: 0.22 });
+      const crystalMat = new THREE4.MeshPhysicalMaterial({
         color: 8246268,
         emissive: 959977,
         emissiveIntensity: 0.35,
         roughness: 0.1,
         metalness: 0.1
       });
-      const plinth = new THREE3.Mesh(createBrickBoxGeometry(1.36, 0.34, 1.36, 1.4), goldMat);
+      const plinth = new THREE4.Mesh(createBrickBoxGeometry(1.36, 0.34, 1.36, 1.4), goldMat);
       plinth.position.y = 0.17;
       plinth.castShadow = true;
-      const prism = new THREE3.Mesh(new THREE3.OctahedronGeometry(0.76, 0), crystalMat);
+      const prism = new THREE4.Mesh(new THREE4.OctahedronGeometry(0.76, 0), crystalMat);
       prism.scale.set(1, 1.28, 1);
       prism.position.y = 1.08;
       prism.castShadow = true;
       for (const [px, pz] of [[-0.52, -0.52], [0.52, -0.52], [-0.52, 0.52], [0.52, 0.52]]) {
-        const post = new THREE3.Mesh(new THREE3.BoxGeometry(0.22, 0.56, 0.22), goldMat);
+        const post = new THREE4.Mesh(new THREE4.BoxGeometry(0.22, 0.56, 0.22), goldMat);
         post.position.set(px, 0.58, pz);
         post.castShadow = true;
         mesh.add(post);
@@ -16829,64 +17686,64 @@ var HeistWorld = class {
       radius = 0.88;
       halfH = 0.96;
     } else if (def.type === "antimatter_pod") {
-      mesh = new THREE3.Group();
+      mesh = new THREE4.Group();
       const darkTex = createStudAlbedoTexture({ baseColor: "#312e81", altColor: "#1e1b4b", checker: true });
-      const darkMat = new THREE3.MeshStandardMaterial({ map: darkTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28, metalness: 0.08 });
-      const glowMat = new THREE3.MeshStandardMaterial({ color: 16007006, emissive: 14753096, emissiveIntensity: 0.85, roughness: 0.18 });
-      const goldMat = new THREE3.MeshStandardMaterial({ color: 16436245, roughness: 0.22, metalness: 0.25 });
-      const botCap = new THREE3.Mesh(createBrickBoxGeometry(1.4, 0.32, 1.4, 1.4), darkMat);
+      const darkMat = new THREE4.MeshStandardMaterial({ map: darkTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28, metalness: 0.08 });
+      const glowMat = new THREE4.MeshStandardMaterial({ color: 16007006, emissive: 14753096, emissiveIntensity: 0.85, roughness: 0.18 });
+      const goldMat = new THREE4.MeshStandardMaterial({ color: 16436245, roughness: 0.22, metalness: 0.25 });
+      const botCap = new THREE4.Mesh(createBrickBoxGeometry(1.4, 0.32, 1.4, 1.4), darkMat);
       botCap.position.y = 0.16;
       botCap.castShadow = true;
-      const coreBlock = new THREE3.Mesh(new THREE3.BoxGeometry(0.92, 1.02, 0.92), glowMat);
+      const coreBlock = new THREE4.Mesh(new THREE4.BoxGeometry(0.92, 1.02, 0.92), glowMat);
       coreBlock.position.y = 0.84;
       coreBlock.castShadow = true;
-      const topCap = new THREE3.Mesh(createBrickBoxGeometry(1.36, 0.3, 1.36, 1.4), darkMat);
+      const topCap = new THREE4.Mesh(createBrickBoxGeometry(1.36, 0.3, 1.36, 1.4), darkMat);
       topCap.position.y = 1.5;
       topCap.castShadow = true;
-      const band1 = new THREE3.Mesh(new THREE3.BoxGeometry(1.06, 0.14, 1.06), goldMat);
+      const band1 = new THREE4.Mesh(new THREE4.BoxGeometry(1.06, 0.14, 1.06), goldMat);
       band1.position.y = 0.62;
-      const band2 = new THREE3.Mesh(new THREE3.BoxGeometry(1.06, 0.14, 1.06), goldMat);
+      const band2 = new THREE4.Mesh(new THREE4.BoxGeometry(1.06, 0.14, 1.06), goldMat);
       band2.position.y = 1.1;
-      const topStud = new THREE3.Mesh(new THREE3.CylinderGeometry(0.24, 0.24, 0.14, 10), goldMat);
+      const topStud = new THREE4.Mesh(new THREE4.CylinderGeometry(0.24, 0.24, 0.14, 10), goldMat);
       topStud.position.y = 1.72;
       mesh.add(botCap, coreBlock, topCap, band1, band2, topStud);
       radius = 0.88;
       halfH = 0.92;
     } else if (def.type === "cash_register") {
-      mesh = new THREE3.Group();
+      mesh = new THREE4.Group();
       const bodyTex = createStudAlbedoTexture({ baseColor: "#38bdf8" });
-      const body = new THREE3.Mesh(
+      const body = new THREE4.Mesh(
         createBrickBoxGeometry(0.95, 0.68, 0.8, 1.4),
-        new THREE3.MeshStandardMaterial({ map: bodyTex, bumpMap: this.studBumpTex, bumpScale: 0.06, roughness: 0.25 })
+        new THREE4.MeshStandardMaterial({ map: bodyTex, bumpMap: this.studBumpTex, bumpScale: 0.06, roughness: 0.25 })
       );
       body.position.y = 0.42;
       body.castShadow = true;
-      const drawer = new THREE3.Mesh(
+      const drawer = new THREE4.Mesh(
         createBrickBoxGeometry(0.98, 0.26, 0.88, 1.4),
-        new THREE3.MeshStandardMaterial({ color: 16436245, roughness: 0.25, metalness: 0.15 })
+        new THREE4.MeshStandardMaterial({ color: 16436245, roughness: 0.25, metalness: 0.15 })
       );
       drawer.position.y = 0.14;
       drawer.castShadow = true;
-      const screen = new THREE3.Mesh(
-        new THREE3.BoxGeometry(0.56, 0.28, 0.18),
-        new THREE3.MeshStandardMaterial({ color: 2278750, emissive: 1483594, emissiveIntensity: 0.45, roughness: 0.2 })
+      const screen = new THREE4.Mesh(
+        new THREE4.BoxGeometry(0.56, 0.28, 0.18),
+        new THREE4.MeshStandardMaterial({ color: 2278750, emissive: 1483594, emissiveIntensity: 0.45, roughness: 0.2 })
       );
       screen.position.set(0, 0.86, -0.18);
       mesh.add(body, drawer, screen);
       radius = 0.56;
       halfH = 0.44;
     } else if (def.type === "gold_stack") {
-      mesh = new THREE3.Group();
+      mesh = new THREE4.Group();
       const palletTex = createStudAlbedoTexture({ baseColor: "#ef4444" });
-      const base = new THREE3.Mesh(
+      const base = new THREE4.Mesh(
         createBrickBoxGeometry(1.22, 0.26, 1.02, 1.4),
-        new THREE3.MeshStandardMaterial({ map: palletTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28 })
+        new THREE4.MeshStandardMaterial({ map: palletTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28 })
       );
       base.position.y = 0.13;
       base.castShadow = true;
       mesh.add(base);
       const goldTex = createStudAlbedoTexture({ baseColor: "#facc15" });
-      const goldMat = new THREE3.MeshStandardMaterial({
+      const goldMat = new THREE4.MeshStandardMaterial({
         map: goldTex,
         bumpMap: this.studBumpTex,
         bumpScale: 0.06,
@@ -16895,7 +17752,7 @@ var HeistWorld = class {
       });
       for (let r = 0; r < 2; r++) {
         for (let c = 0; c < 2; c++) {
-          const bar = new THREE3.Mesh(createBrickBoxGeometry(0.46, 0.3, 0.78, 1.2), goldMat);
+          const bar = new THREE4.Mesh(createBrickBoxGeometry(0.46, 0.3, 0.78, 1.2), goldMat);
           bar.position.set(-0.26 + c * 0.52, 0.4 + r * 0.28, 0);
           bar.castShadow = true;
           mesh.add(bar);
@@ -16904,25 +17761,25 @@ var HeistWorld = class {
       radius = 0.7;
       halfH = 0.48;
     } else if (def.type === "pedestal") {
-      mesh = new THREE3.Group();
+      mesh = new THREE4.Group();
       const pedTex = createStudAlbedoTexture({ baseColor: "#f8fafc", altColor: "#e2e8f0", brickRows: true });
-      const pedMat = new THREE3.MeshStandardMaterial({
+      const pedMat = new THREE4.MeshStandardMaterial({
         map: pedTex,
         bumpMap: this.studBumpTex,
         bumpScale: 0.08,
         roughness: 0.26
       });
-      const ped = new THREE3.Mesh(createBrickBoxGeometry(0.88, 0.92, 0.88, 1.4), pedMat);
+      const ped = new THREE4.Mesh(createBrickBoxGeometry(0.88, 0.92, 0.88, 1.4), pedMat);
       ped.position.y = 0.46;
       ped.castShadow = true;
-      const cap = new THREE3.Mesh(
+      const cap = new THREE4.Mesh(
         createBrickBoxGeometry(1.02, 0.2, 1.02, 1.4),
-        new THREE3.MeshStandardMaterial({ color: 16436245, roughness: 0.24, metalness: 0.25 })
+        new THREE4.MeshStandardMaterial({ color: 16436245, roughness: 0.24, metalness: 0.25 })
       );
       cap.position.y = 0.94;
-      const trophy = new THREE3.Mesh(
-        new THREE3.BoxGeometry(0.5, 0.52, 0.5),
-        new THREE3.MeshStandardMaterial({ color: 3462041, roughness: 0.18, metalness: 0.2 })
+      const trophy = new THREE4.Mesh(
+        new THREE4.BoxGeometry(0.5, 0.52, 0.5),
+        new THREE4.MeshStandardMaterial({ color: 3462041, roughness: 0.18, metalness: 0.2 })
       );
       trophy.position.y = 1.28;
       trophy.rotation.y = Math.PI / 4;
@@ -16931,8 +17788,8 @@ var HeistWorld = class {
       radius = 0.56;
       halfH = 0.7;
     } else if (def.type === "explosive_barrel") {
-      mesh = new THREE3.Group();
-      const barrelMat = new THREE3.MeshStandardMaterial({
+      mesh = new THREE4.Group();
+      const barrelMat = new THREE4.MeshStandardMaterial({
         map: createHazardBarrelTexture(),
         bumpMap: this.studBumpTex,
         bumpScale: 0.07,
@@ -16941,78 +17798,78 @@ var HeistWorld = class {
         emissive: 8330525,
         emissiveIntensity: 0.18
       });
-      bodyMesh = new THREE3.Mesh(createBrickBoxGeometry(0.92, 1.12, 0.92, 1.3), barrelMat);
+      bodyMesh = new THREE4.Mesh(createBrickBoxGeometry(0.92, 1.12, 0.92, 1.3), barrelMat);
       bodyMesh.position.y = 0.56;
       bodyMesh.castShadow = true;
-      const rimMat = new THREE3.MeshStandardMaterial({ color: 1976635, roughness: 0.3, metalness: 0.12 });
-      const topRim = new THREE3.Mesh(new THREE3.BoxGeometry(0.98, 0.14, 0.98), rimMat);
+      const rimMat = new THREE4.MeshStandardMaterial({ color: 1976635, roughness: 0.3, metalness: 0.12 });
+      const topRim = new THREE4.Mesh(new THREE4.BoxGeometry(0.98, 0.14, 0.98), rimMat);
       topRim.position.y = 1.1;
-      const botRim = new THREE3.Mesh(new THREE3.BoxGeometry(0.98, 0.14, 0.98), rimMat);
+      const botRim = new THREE4.Mesh(new THREE4.BoxGeometry(0.98, 0.14, 0.98), rimMat);
       botRim.position.y = 0.07;
-      warningCap = new THREE3.Mesh(
-        new THREE3.CylinderGeometry(0.2, 0.2, 0.18, 10),
-        new THREE3.MeshBasicMaterial({ color: 16729344 })
+      warningCap = new THREE4.Mesh(
+        new THREE4.CylinderGeometry(0.2, 0.2, 0.18, 10),
+        new THREE4.MeshBasicMaterial({ color: 16729344 })
       );
       warningCap.position.y = 1.24;
-      const warnBase = new THREE3.Mesh(
-        new THREE3.BoxGeometry(0.54, 0.08, 0.54),
-        new THREE3.MeshBasicMaterial({ color: 16436245 })
+      const warnBase = new THREE4.Mesh(
+        new THREE4.BoxGeometry(0.54, 0.08, 0.54),
+        new THREE4.MeshBasicMaterial({ color: 16436245 })
       );
       warnBase.position.y = 1.18;
       mesh.add(bodyMesh, topRim, botRim, warningCap, warnBase);
       radius = 0.56;
       halfH = 0.58;
     } else if (def.type === "barrel") {
-      mesh = new THREE3.Group();
-      const drumMat = new THREE3.MeshStandardMaterial({ color: 2450411, metalness: 0.12, roughness: 0.26 });
-      const drum = new THREE3.Mesh(new THREE3.BoxGeometry(0.86, 1.08, 0.86), drumMat);
+      mesh = new THREE4.Group();
+      const drumMat = new THREE4.MeshStandardMaterial({ color: 2450411, metalness: 0.12, roughness: 0.26 });
+      const drum = new THREE4.Mesh(new THREE4.BoxGeometry(0.86, 1.08, 0.86), drumMat);
       drum.position.y = 0.54;
       drum.castShadow = true;
-      const band = new THREE3.Mesh(
-        new THREE3.BoxGeometry(0.92, 0.26, 0.92),
-        new THREE3.MeshStandardMaterial({ color: 16436245, roughness: 0.25 })
+      const band = new THREE4.Mesh(
+        new THREE4.BoxGeometry(0.92, 0.26, 0.92),
+        new THREE4.MeshStandardMaterial({ color: 16436245, roughness: 0.25 })
       );
       band.position.y = 0.54;
-      const stud = new THREE3.Mesh(new THREE3.CylinderGeometry(0.22, 0.22, 0.12, 12), drumMat);
+      const stud = new THREE4.Mesh(new THREE4.CylinderGeometry(0.22, 0.22, 0.12, 12), drumMat);
       stud.position.y = 1.13;
       mesh.add(drum, band, stud);
       radius = 0.52;
       halfH = 0.54;
     } else {
-      mesh = new THREE3.Group();
+      mesh = new THREE4.Group();
       const binTex = createStudAlbedoTexture({ baseColor: "#64748b" });
-      const can = new THREE3.Mesh(
+      const can = new THREE4.Mesh(
         createBrickBoxGeometry(0.78, 0.9, 0.78, 1.4),
-        new THREE3.MeshStandardMaterial({ map: binTex, bumpMap: this.studBumpTex, bumpScale: 0.06, roughness: 0.28 })
+        new THREE4.MeshStandardMaterial({ map: binTex, bumpMap: this.studBumpTex, bumpScale: 0.06, roughness: 0.28 })
       );
       can.position.y = 0.45;
       can.castShadow = true;
-      const lid = new THREE3.Mesh(
-        new THREE3.BoxGeometry(0.86, 0.16, 0.86),
-        new THREE3.MeshStandardMaterial({ color: 3718648, roughness: 0.25 })
+      const lid = new THREE4.Mesh(
+        new THREE4.BoxGeometry(0.86, 0.16, 0.86),
+        new THREE4.MeshStandardMaterial({ color: 3718648, roughness: 0.25 })
       );
       lid.position.y = 0.96;
       mesh.add(can, lid);
       radius = 0.48;
       halfH = 0.48;
     }
-    const visualWrap = new THREE3.Group();
+    const visualWrap = new THREE4.Group();
     const inner = mesh;
     inner.position.y = -halfH;
     visualWrap.add(inner);
     let outlineRing = null;
     let beacon = null;
     if (def.isTarget) {
-      outlineRing = new THREE3.Mesh(
-        new THREE3.RingGeometry(radius + 0.16, radius + 0.46, 24),
-        new THREE3.MeshBasicMaterial({ color: 16436245, side: THREE3.DoubleSide })
+      outlineRing = new THREE4.Mesh(
+        new THREE4.RingGeometry(radius + 0.16, radius + 0.46, 24),
+        new THREE4.MeshBasicMaterial({ color: 16436245, side: THREE4.DoubleSide })
       );
       outlineRing.rotation.x = -Math.PI / 2;
       outlineRing.position.y = -halfH + 0.07;
       visualWrap.add(outlineRing);
-      beacon = new THREE3.Mesh(
-        new THREE3.OctahedronGeometry(0.36, 0),
-        new THREE3.MeshBasicMaterial({ color: 16436245 })
+      beacon = new THREE4.Mesh(
+        new THREE4.OctahedronGeometry(0.36, 0),
+        new THREE4.MeshBasicMaterial({ color: 16436245 })
       );
       beacon.position.y = halfH + 0.95;
       visualWrap.add(beacon);
@@ -17057,47 +17914,47 @@ var HeistWorld = class {
   }
   spawnLaser(las) {
     if (!this.world) return;
-    const beamGroup = new THREE3.Group();
+    const beamGroup = new THREE4.Group();
     const dx = las.x2 - las.x1;
     const dz = las.z2 - las.z1;
     const len = Math.hypot(dx, dz);
     const mx = (las.x1 + las.x2) / 2;
     const mz = (las.z1 + las.z2) / 2;
     const postTex = createStudAlbedoTexture({ baseColor: "#334155", altColor: "#1e293b", brickRows: true });
-    const postMat = new THREE3.MeshStandardMaterial({ map: postTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28, metalness: 0.12 });
-    const postCapMat = new THREE3.MeshStandardMaterial({ color: 16436245, roughness: 0.24, metalness: 0.08 });
-    const emitterLensMat = new THREE3.MeshBasicMaterial({ color: 16722517 });
+    const postMat = new THREE4.MeshStandardMaterial({ map: postTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28, metalness: 0.12 });
+    const postCapMat = new THREE4.MeshStandardMaterial({ color: 16436245, roughness: 0.24, metalness: 0.08 });
+    const emitterLensMat = new THREE4.MeshBasicMaterial({ color: 16722517 });
     for (const [px, pz] of [
       [las.x1, las.z1],
       [las.x2, las.z2]
     ]) {
-      const base = new THREE3.Mesh(new THREE3.BoxGeometry(0.66, 0.26, 0.66), postMat);
+      const base = new THREE4.Mesh(new THREE4.BoxGeometry(0.66, 0.26, 0.66), postMat);
       base.position.set(px, 0.13, pz);
-      const post = new THREE3.Mesh(createBrickBoxGeometry(0.48, 2.95, 0.48, 1.4), postMat);
+      const post = new THREE4.Mesh(createBrickBoxGeometry(0.48, 2.95, 0.48, 1.4), postMat);
       post.position.set(px, 1.48, pz);
       post.castShadow = true;
-      const cap = new THREE3.Mesh(new THREE3.BoxGeometry(0.6, 0.26, 0.6), postCapMat);
+      const cap = new THREE4.Mesh(new THREE4.BoxGeometry(0.6, 0.26, 0.6), postCapMat);
       cap.position.set(px, 3.08, pz);
-      const capStud = new THREE3.Mesh(new THREE3.CylinderGeometry(0.18, 0.18, 0.12, 10), postCapMat);
+      const capStud = new THREE4.Mesh(new THREE4.CylinderGeometry(0.18, 0.18, 0.12, 10), postCapMat);
       capStud.position.set(px, 3.27, pz);
       this.levelGroup.add(base, post, cap, capStud);
       for (const by of [0.65, 1.35, 2.05, 2.75]) {
-        const ring = new THREE3.Mesh(new THREE3.BoxGeometry(0.54, 0.12, 0.54), emitterLensMat);
+        const ring = new THREE4.Mesh(new THREE4.BoxGeometry(0.54, 0.12, 0.54), emitterLensMat);
         ring.position.set(px, by, pz);
         this.levelGroup.add(ring);
       }
     }
-    const beamGeo = new THREE3.CylinderGeometry(0.085, 0.085, len, 6);
+    const beamGeo = new THREE4.CylinderGeometry(0.085, 0.085, len, 6);
     beamGeo.rotateX(Math.PI / 2);
-    const haloGeo = new THREE3.CylinderGeometry(0.15, 0.15, len, 6);
+    const haloGeo = new THREE4.CylinderGeometry(0.15, 0.15, len, 6);
     haloGeo.rotateX(Math.PI / 2);
-    const beamMat = new THREE3.MeshBasicMaterial({ color: 16731501 });
-    const haloMat = new THREE3.MeshBasicMaterial({ color: 16722517, transparent: true, opacity: 0.28 });
+    const beamMat = new THREE4.MeshBasicMaterial({ color: 16731501 });
+    const haloMat = new THREE4.MeshBasicMaterial({ color: 16722517, transparent: true, opacity: 0.28 });
     for (const by of [0.65, 1.35, 2.05, 2.75]) {
-      const b = new THREE3.Mesh(beamGeo, beamMat);
+      const b = new THREE4.Mesh(beamGeo, beamMat);
       b.position.set(mx, by, mz);
       b.lookAt(las.x2, by, las.z2);
-      const h = new THREE3.Mesh(haloGeo, haloMat);
+      const h = new THREE4.Mesh(haloGeo, haloMat);
       h.position.set(mx, by, mz);
       h.lookAt(las.x2, by, las.z2);
       beamGroup.add(b, h);
@@ -17106,26 +17963,26 @@ var HeistWorld = class {
     const cDx = las.x1 - las.generatorX;
     const cDz = las.z1 - las.generatorZ;
     const cLen = Math.hypot(cDx, cDz);
-    const cable = new THREE3.Mesh(
-      new THREE3.BoxGeometry(0.24, 0.08, cLen),
-      new THREE3.MeshBasicMaterial({ color: 16436245 })
+    const cable = new THREE4.Mesh(
+      new THREE4.BoxGeometry(0.24, 0.08, cLen),
+      new THREE4.MeshBasicMaterial({ color: 16436245 })
     );
     cable.position.set((las.x1 + las.generatorX) / 2, 0.04, (las.z1 + las.generatorZ) / 2);
     cable.rotation.y = Math.atan2(cDx, cDz);
     this.levelGroup.add(cable);
-    const genMesh = new THREE3.Group();
+    const genMesh = new THREE4.Group();
     const genTex = createStudAlbedoTexture({ baseColor: "#facc15", altColor: "#f97316", hazardBorder: true });
-    const box = new THREE3.Mesh(
+    const box = new THREE4.Mesh(
       createBrickBoxGeometry(1.25, 1.16, 1.25, 1.4),
-      new THREE3.MeshStandardMaterial({ map: genTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.26, metalness: 0.06 })
+      new THREE4.MeshStandardMaterial({ map: genTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.26, metalness: 0.06 })
     );
     box.position.y = 0.58;
     box.castShadow = true;
-    const rim = new THREE3.Mesh(new THREE3.BoxGeometry(0.84, 0.14, 0.84), postMat);
+    const rim = new THREE4.Mesh(new THREE4.BoxGeometry(0.84, 0.14, 0.84), postMat);
     rim.position.y = 1.18;
-    const core = new THREE3.Mesh(
-      new THREE3.BoxGeometry(0.52, 0.42, 0.52),
-      new THREE3.MeshBasicMaterial({ color: 16722517 })
+    const core = new THREE4.Mesh(
+      new THREE4.BoxGeometry(0.52, 0.42, 0.52),
+      new THREE4.MeshBasicMaterial({ color: 16722517 })
     );
     core.position.y = 1.4;
     genMesh.add(box, rim, core);
@@ -17227,27 +18084,27 @@ var HeistWorld = class {
     const dx = conv.dirX / len;
     const dz = conv.dirZ / len;
     const kind = conv.kind ?? "push";
-    const group = new THREE3.Group();
+    const group = new THREE4.Group();
     group.position.set(conv.x, 0.02, conv.z);
     group.rotation.y = Math.atan2(-dx, -dz);
     const tex = createConveyorTexture(kind);
     tex.repeat.set(Math.max(1, conv.w / 2.6), Math.max(1, conv.d / 2.8));
     const frameTex = createStudAlbedoTexture({ baseColor: "#334155", altColor: "#1e293b" });
-    const frameMat = new THREE3.MeshStandardMaterial({
+    const frameMat = new THREE4.MeshStandardMaterial({
       map: frameTex,
       bumpMap: this.studBumpTex,
       bumpScale: 0.07,
       roughness: 0.28,
       metalness: 0.08
     });
-    const base = new THREE3.Mesh(
+    const base = new THREE4.Mesh(
       createBrickBoxGeometry(conv.w + 0.3, 0.14, conv.d + 0.26, 1.8),
       frameMat
     );
     base.position.y = 0.05;
     base.receiveShadow = true;
     group.add(base);
-    const beltMat = new THREE3.MeshStandardMaterial({
+    const beltMat = new THREE4.MeshStandardMaterial({
       map: tex,
       roughness: 0.26,
       metalness: 0.1,
@@ -17255,28 +18112,28 @@ var HeistWorld = class {
       emissiveMap: tex,
       emissiveIntensity: 0.28
     });
-    const beltPlane = new THREE3.Mesh(new THREE3.PlaneGeometry(conv.w, conv.d), beltMat);
+    const beltPlane = new THREE4.Mesh(new THREE4.PlaneGeometry(conv.w, conv.d), beltMat);
     beltPlane.rotation.x = -Math.PI / 2;
     beltPlane.position.y = 0.13;
     beltPlane.receiveShadow = true;
     group.add(beltPlane);
     const capColor = kind === "hazard" ? 16347926 : kind === "boost" ? 16436245 : 3718648;
-    const railMat = new THREE3.MeshStandardMaterial({ color: 14870768, roughness: 0.24, metalness: 0.06 });
-    const glowCapMat = new THREE3.MeshStandardMaterial({
+    const railMat = new THREE4.MeshStandardMaterial({ color: 14870768, roughness: 0.24, metalness: 0.06 });
+    const glowCapMat = new THREE4.MeshStandardMaterial({
       color: capColor,
       emissive: capColor,
       emissiveIntensity: 0.55,
       roughness: 0.22
     });
-    const bumperGeo = new THREE3.BoxGeometry(conv.w + 0.24, 0.2, 0.2);
-    const exitBumper = new THREE3.Mesh(bumperGeo, glowCapMat);
+    const bumperGeo = new THREE4.BoxGeometry(conv.w + 0.24, 0.2, 0.2);
+    const exitBumper = new THREE4.Mesh(bumperGeo, glowCapMat);
     exitBumper.position.set(0, 0.1, -conv.d * 0.5 - 0.06);
-    const entryBumper = new THREE3.Mesh(bumperGeo, railMat);
+    const entryBumper = new THREE4.Mesh(bumperGeo, railMat);
     entryBumper.position.set(0, 0.1, conv.d * 0.5 + 0.06);
     group.add(exitBumper, entryBumper);
     const sideRailGeo = createBrickBoxGeometry(0.16, 0.18, conv.d + 0.2, 1.4);
     for (const sx of [-1, 1]) {
-      const rail = new THREE3.Mesh(sideRailGeo, glowCapMat);
+      const rail = new THREE4.Mesh(sideRailGeo, glowCapMat);
       rail.position.set(sx * (conv.w * 0.5 + 0.09), 0.11, 0);
       group.add(rail);
     }
@@ -17301,28 +18158,28 @@ var HeistWorld = class {
       repair: 4906624
     };
     const hex = colorMap[pu.type];
-    const group = new THREE3.Group();
+    const group = new THREE4.Group();
     group.position.set(pu.x, 0.04, pu.z);
     const padTex = createStudAlbedoTexture({ baseColor: "#1e293b", altColor: "#334155", checker: true });
-    const pad = new THREE3.Mesh(
+    const pad = new THREE4.Mesh(
       createBrickBoxGeometry(1.78, 0.14, 1.78, 1.4),
-      new THREE3.MeshStandardMaterial({ map: padTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28, metalness: 0.06 })
+      new THREE4.MeshStandardMaterial({ map: padTex, bumpMap: this.studBumpTex, bumpScale: 0.08, roughness: 0.28, metalness: 0.06 })
     );
     pad.position.y = 0.07;
-    const ring = new THREE3.Mesh(
-      new THREE3.RingGeometry(0.82, 1.08, 20),
-      new THREE3.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.88, side: THREE3.DoubleSide })
+    const ring = new THREE4.Mesh(
+      new THREE4.RingGeometry(0.82, 1.08, 20),
+      new THREE4.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.88, side: THREE4.DoubleSide })
     );
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = 0.15;
-    const beam = new THREE3.Mesh(
-      new THREE3.CylinderGeometry(0.55, 0.72, 2.1, 8, 1, true),
-      new THREE3.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.15, side: THREE3.DoubleSide, depthWrite: false })
+    const beam = new THREE4.Mesh(
+      new THREE4.CylinderGeometry(0.55, 0.72, 2.1, 8, 1, true),
+      new THREE4.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.15, side: THREE4.DoubleSide, depthWrite: false })
     );
     beam.position.y = 1.12;
-    const core = new THREE3.Group();
+    const core = new THREE4.Group();
     core.position.y = 1.15;
-    const emblemMat = new THREE3.MeshStandardMaterial({
+    const emblemMat = new THREE4.MeshStandardMaterial({
       color: hex,
       emissive: hex,
       emissiveIntensity: 0.55,
@@ -17330,43 +18187,43 @@ var HeistWorld = class {
       metalness: 0.08
     });
     if (pu.type === "magnet") {
-      const tipMat = new THREE3.MeshStandardMaterial({ color: 16317180, roughness: 0.2, metalness: 0.1 });
-      const bridge = new THREE3.Mesh(new THREE3.BoxGeometry(0.76, 0.2, 0.22), emblemMat);
+      const tipMat = new THREE4.MeshStandardMaterial({ color: 16317180, roughness: 0.2, metalness: 0.1 });
+      const bridge = new THREE4.Mesh(new THREE4.BoxGeometry(0.76, 0.2, 0.22), emblemMat);
       bridge.position.y = -0.26;
-      const armL = new THREE3.Mesh(new THREE3.BoxGeometry(0.2, 0.44, 0.22), emblemMat);
+      const armL = new THREE4.Mesh(new THREE4.BoxGeometry(0.2, 0.44, 0.22), emblemMat);
       armL.position.set(-0.28, 0.02, 0);
-      const armR = new THREE3.Mesh(new THREE3.BoxGeometry(0.2, 0.44, 0.22), emblemMat);
+      const armR = new THREE4.Mesh(new THREE4.BoxGeometry(0.2, 0.44, 0.22), emblemMat);
       armR.position.set(0.28, 0.02, 0);
-      const tipL = new THREE3.Mesh(new THREE3.BoxGeometry(0.22, 0.18, 0.24), tipMat);
+      const tipL = new THREE4.Mesh(new THREE4.BoxGeometry(0.22, 0.18, 0.24), tipMat);
       tipL.position.set(-0.28, 0.28, 0);
-      const tipR = new THREE3.Mesh(new THREE3.BoxGeometry(0.22, 0.18, 0.24), tipMat);
+      const tipR = new THREE4.Mesh(new THREE4.BoxGeometry(0.22, 0.18, 0.24), tipMat);
       tipR.position.set(0.28, 0.28, 0);
       core.add(bridge, armL, armR, tipL, tipR);
     } else if (pu.type === "shield") {
-      const dome = new THREE3.Mesh(new THREE3.OctahedronGeometry(0.42, 0), emblemMat);
-      const orbit = new THREE3.Mesh(new THREE3.TorusGeometry(0.56, 0.06, 4, 4), new THREE3.MeshBasicMaterial({ color: 16777215 }));
+      const dome = new THREE4.Mesh(new THREE4.OctahedronGeometry(0.42, 0), emblemMat);
+      const orbit = new THREE4.Mesh(new THREE4.TorusGeometry(0.56, 0.06, 4, 4), new THREE4.MeshBasicMaterial({ color: 16777215 }));
       orbit.rotation.x = Math.PI / 3;
       core.add(dome, orbit);
     } else if (pu.type === "turbo") {
-      const shaft = new THREE3.Mesh(new THREE3.BoxGeometry(0.26, 0.72, 0.26), emblemMat);
+      const shaft = new THREE4.Mesh(new THREE4.BoxGeometry(0.26, 0.72, 0.26), emblemMat);
       shaft.rotation.z = -Math.PI / 4;
-      const tip = new THREE3.Mesh(new THREE3.ConeGeometry(0.32, 0.42, 4), emblemMat);
+      const tip = new THREE4.Mesh(new THREE4.ConeGeometry(0.32, 0.42, 4), emblemMat);
       tip.rotation.z = -Math.PI / 4;
       tip.position.set(0.28, 0.28, 0);
-      const tail = new THREE3.Mesh(new THREE3.BoxGeometry(0.24, 0.24, 0.24), new THREE3.MeshBasicMaterial({ color: 16347926 }));
+      const tail = new THREE4.Mesh(new THREE4.BoxGeometry(0.24, 0.24, 0.24), new THREE4.MeshBasicMaterial({ color: 16347926 }));
       tail.position.set(-0.28, -0.28, 0);
       core.add(shaft, tip, tail);
     } else if (pu.type === "emp") {
-      const orb = new THREE3.Mesh(new THREE3.BoxGeometry(0.46, 0.46, 0.46), emblemMat);
-      const r1 = new THREE3.Mesh(new THREE3.TorusGeometry(0.54, 0.06, 4, 4), new THREE3.MeshBasicMaterial({ color: 3718648 }));
-      const r2 = new THREE3.Mesh(new THREE3.TorusGeometry(0.54, 0.06, 4, 4), new THREE3.MeshBasicMaterial({ color: 16638023 }));
+      const orb = new THREE4.Mesh(new THREE4.BoxGeometry(0.46, 0.46, 0.46), emblemMat);
+      const r1 = new THREE4.Mesh(new THREE4.TorusGeometry(0.54, 0.06, 4, 4), new THREE4.MeshBasicMaterial({ color: 3718648 }));
+      const r2 = new THREE4.Mesh(new THREE4.TorusGeometry(0.54, 0.06, 4, 4), new THREE4.MeshBasicMaterial({ color: 16638023 }));
       r1.rotation.x = Math.PI / 3;
       r2.rotation.y = Math.PI / 3;
       core.add(orb, r1, r2);
     } else {
-      const vBar = new THREE3.Mesh(new THREE3.BoxGeometry(0.26, 0.74, 0.26), emblemMat);
-      const hBar = new THREE3.Mesh(new THREE3.BoxGeometry(0.74, 0.26, 0.26), emblemMat);
-      const halo = new THREE3.Mesh(new THREE3.TorusGeometry(0.54, 0.06, 4, 4), new THREE3.MeshBasicMaterial({ color: 16777215 }));
+      const vBar = new THREE4.Mesh(new THREE4.BoxGeometry(0.26, 0.74, 0.26), emblemMat);
+      const hBar = new THREE4.Mesh(new THREE4.BoxGeometry(0.74, 0.26, 0.26), emblemMat);
+      const halo = new THREE4.Mesh(new THREE4.TorusGeometry(0.54, 0.06, 4, 4), new THREE4.MeshBasicMaterial({ color: 16777215 }));
       core.add(vBar, hBar, halo);
     }
     group.add(pad, ring, beam, core);
@@ -17384,25 +18241,25 @@ var HeistWorld = class {
   }
   spawnBossMech(cfg) {
     if (!this.world) return;
-    const root = new THREE3.Group();
+    const root = new THREE4.Group();
     root.position.set(cfg.x, 0, cfg.z);
-    const bodyGroup = new THREE3.Group();
+    const bodyGroup = new THREE4.Group();
     root.add(bodyGroup);
     const slateTex = createStudAlbedoTexture({ baseColor: "#334155", altColor: "#1e293b", brickRows: true });
-    const slateMat = new THREE3.MeshStandardMaterial({
+    const slateMat = new THREE4.MeshStandardMaterial({
       map: slateTex,
       bumpMap: this.studBumpTex,
       bumpScale: 0.08,
       roughness: 0.28,
       metalness: 0.08
     });
-    const whiteMat = new THREE3.MeshStandardMaterial({
+    const whiteMat = new THREE4.MeshStandardMaterial({
       color: 14870768,
       roughness: 0.24,
       metalness: 0.12
     });
     const crimsonTex = createStudAlbedoTexture({ baseColor: "#ef4444", altColor: "#dc2626", brickRows: true });
-    const crimsonMat = new THREE3.MeshStandardMaterial({
+    const crimsonMat = new THREE4.MeshStandardMaterial({
       map: crimsonTex,
       bumpMap: this.studBumpTex,
       bumpScale: 0.08,
@@ -17410,7 +18267,7 @@ var HeistWorld = class {
       metalness: 0.06
     });
     const goldTex = createStudAlbedoTexture({ baseColor: "#facc15", altColor: "#eab308" });
-    const goldMat = new THREE3.MeshStandardMaterial({
+    const goldMat = new THREE4.MeshStandardMaterial({
       map: goldTex,
       bumpMap: this.studBumpTex,
       bumpScale: 0.08,
@@ -17418,68 +18275,68 @@ var HeistWorld = class {
       metalness: 0.28
     });
     for (const side of [-0.76, 0.76]) {
-      const foot = new THREE3.Mesh(createBrickBoxGeometry(0.88, 0.44, 1.24, 1.4), goldMat);
+      const foot = new THREE4.Mesh(createBrickBoxGeometry(0.88, 0.44, 1.24, 1.4), goldMat);
       foot.position.set(side, 0.22, 0.1);
       foot.castShadow = true;
-      const shin = new THREE3.Mesh(createBrickBoxGeometry(0.66, 0.96, 0.72, 1.4), slateMat);
+      const shin = new THREE4.Mesh(createBrickBoxGeometry(0.66, 0.96, 0.72, 1.4), slateMat);
       shin.position.set(side, 0.9, 0);
       shin.castShadow = true;
-      const kneeBlock = new THREE3.Mesh(new THREE3.BoxGeometry(0.74, 0.26, 0.8), goldMat);
+      const kneeBlock = new THREE4.Mesh(new THREE4.BoxGeometry(0.74, 0.26, 0.8), goldMat);
       kneeBlock.position.set(side, 1.22, 0.04);
       bodyGroup.add(foot, shin, kneeBlock);
     }
-    const pelvis = new THREE3.Mesh(createBrickBoxGeometry(1.74, 0.44, 1.38, 1.6), slateMat);
+    const pelvis = new THREE4.Mesh(createBrickBoxGeometry(1.74, 0.44, 1.38, 1.6), slateMat);
     pelvis.position.set(0, 1.48, 0);
-    const torso = new THREE3.Mesh(createBrickBoxGeometry(2.24, 1.68, 1.72, 1.6), crimsonMat);
+    const torso = new THREE4.Mesh(createBrickBoxGeometry(2.24, 1.68, 1.72, 1.6), crimsonMat);
     torso.position.set(0, 2.35, 0);
     torso.castShadow = true;
     torso.receiveShadow = true;
-    const chestCollar = new THREE3.Mesh(new THREE3.BoxGeometry(1.66, 0.22, 1.36), whiteMat);
+    const chestCollar = new THREE4.Mesh(new THREE4.BoxGeometry(1.66, 0.22, 1.36), whiteMat);
     chestCollar.position.set(0, 3.22, 0);
     bodyGroup.add(pelvis, torso, chestCollar);
-    const coreBezel = new THREE3.Mesh(new THREE3.BoxGeometry(1.12, 1.06, 0.18), whiteMat);
+    const coreBezel = new THREE4.Mesh(new THREE4.BoxGeometry(1.12, 1.06, 0.18), whiteMat);
     coreBezel.position.set(0, 2.35, 0.86);
-    const coreMesh = new THREE3.Mesh(
-      new THREE3.BoxGeometry(0.78, 0.74, 0.28),
-      new THREE3.MeshBasicMaterial({ color: 3718648 })
+    const coreMesh = new THREE4.Mesh(
+      new THREE4.BoxGeometry(0.78, 0.74, 0.28),
+      new THREE4.MeshBasicMaterial({ color: 3718648 })
     );
     coreMesh.position.set(0, 2.35, 0.9);
     bodyGroup.add(coreBezel, coreMesh);
-    const head = new THREE3.Mesh(createBrickBoxGeometry(1.2, 0.82, 1.06, 1.4), slateMat);
+    const head = new THREE4.Mesh(createBrickBoxGeometry(1.2, 0.82, 1.06, 1.4), slateMat);
     head.position.set(0, 3.66, 0.04);
     head.castShadow = true;
-    const visor = new THREE3.Mesh(
-      new THREE3.BoxGeometry(0.98, 0.24, 0.2),
-      new THREE3.MeshBasicMaterial({ color: 16722517 })
+    const visor = new THREE4.Mesh(
+      new THREE4.BoxGeometry(0.98, 0.24, 0.2),
+      new THREE4.MeshBasicMaterial({ color: 16722517 })
     );
     visor.position.set(0, 3.68, 0.52);
     bodyGroup.add(head, visor);
     for (const side of [-0.42, 0.42]) {
-      const ant = new THREE3.Mesh(new THREE3.BoxGeometry(0.14, 0.62, 0.14), goldMat);
+      const ant = new THREE4.Mesh(new THREE4.BoxGeometry(0.14, 0.62, 0.14), goldMat);
       ant.position.set(side, 4.32, -0.04);
-      const tip = new THREE3.Mesh(
-        new THREE3.CylinderGeometry(0.11, 0.11, 0.12, 10),
-        new THREE3.MeshBasicMaterial({ color: 16722517 })
+      const tip = new THREE4.Mesh(
+        new THREE4.CylinderGeometry(0.11, 0.11, 0.12, 10),
+        new THREE4.MeshBasicMaterial({ color: 16722517 })
       );
       tip.position.set(side, 4.66, -0.04);
       bodyGroup.add(ant, tip);
     }
     const buildArm = (side) => {
-      const pivot = new THREE3.Group();
+      const pivot = new THREE4.Group();
       pivot.position.set(side * 1.48, 2.74, 0);
-      const shoulder = new THREE3.Mesh(createBrickBoxGeometry(0.84, 0.84, 0.92, 1.4), slateMat);
+      const shoulder = new THREE4.Mesh(createBrickBoxGeometry(0.84, 0.84, 0.92, 1.4), slateMat);
       shoulder.castShadow = true;
-      const forearm = new THREE3.Mesh(createBrickBoxGeometry(0.7, 1.04, 0.88, 1.4), crimsonMat);
+      const forearm = new THREE4.Mesh(createBrickBoxGeometry(0.7, 1.04, 0.88, 1.4), crimsonMat);
       forearm.position.set(0, -0.72, 0.24);
       forearm.castShadow = true;
-      const cannonBarrel = new THREE3.Mesh(
-        new THREE3.BoxGeometry(0.46, 0.46, 0.88),
+      const cannonBarrel = new THREE4.Mesh(
+        new THREE4.BoxGeometry(0.46, 0.46, 0.88),
         whiteMat
       );
       cannonBarrel.position.set(0, -0.96, 0.66);
-      const muzzleGlow = new THREE3.Mesh(
-        new THREE3.BoxGeometry(0.32, 0.32, 0.14),
-        new THREE3.MeshBasicMaterial({ color: side > 0 ? 16722517 : 16436245 })
+      const muzzleGlow = new THREE4.Mesh(
+        new THREE4.BoxGeometry(0.32, 0.32, 0.14),
+        new THREE4.MeshBasicMaterial({ color: side > 0 ? 16722517 : 16436245 })
       );
       muzzleGlow.position.set(0, -0.96, 1.12);
       pivot.add(shoulder, forearm, cannonBarrel, muzzleGlow);
@@ -17490,13 +18347,13 @@ var HeistWorld = class {
     const rightArmPivot = buildArm(1);
     const plates = [];
     const makePlate = (px, py, pz, bw, bh, bd) => {
-      const pGroup = new THREE3.Group();
+      const pGroup = new THREE4.Group();
       pGroup.position.set(px, py, pz);
-      const slab = new THREE3.Mesh(createBrickBoxGeometry(bw, bh, bd, 1.4), goldMat);
+      const slab = new THREE4.Mesh(createBrickBoxGeometry(bw, bh, bd, 1.4), goldMat);
       slab.castShadow = true;
-      const bolt = new THREE3.Mesh(
-        new THREE3.CylinderGeometry(Math.min(bw, bh) * 0.22, Math.min(bw, bh) * 0.22, bd + 0.16, 10),
-        new THREE3.MeshBasicMaterial({ color: 16722517 })
+      const bolt = new THREE4.Mesh(
+        new THREE4.CylinderGeometry(Math.min(bw, bh) * 0.22, Math.min(bw, bh) * 0.22, bd + 0.16, 10),
+        new THREE4.MeshBasicMaterial({ color: 16722517 })
       );
       if (bw > bd) bolt.rotation.x = Math.PI / 2;
       else bolt.rotation.z = Math.PI / 2;
@@ -17513,22 +18370,22 @@ var HeistWorld = class {
     if (cfg.armorPlates >= 5) {
       makePlate(0, 2.35, -1.04, 1.56, 1.24, 0.32);
     }
-    const laserWarnMesh = new THREE3.Mesh(
-      new THREE3.BoxGeometry(0.36, 0.08, 22),
-      new THREE3.MeshBasicMaterial({ color: 16436245, transparent: true, opacity: 0.65 })
+    const laserWarnMesh = new THREE4.Mesh(
+      new THREE4.BoxGeometry(0.36, 0.08, 22),
+      new THREE4.MeshBasicMaterial({ color: 16436245, transparent: true, opacity: 0.65 })
     );
     laserWarnMesh.visible = false;
     this.levelGroup.add(laserWarnMesh);
-    const laserBeamMesh = new THREE3.Mesh(
-      new THREE3.CylinderGeometry(0.34, 0.34, 24, 16),
-      new THREE3.MeshBasicMaterial({ color: 16722517, transparent: true, opacity: 0.92 })
+    const laserBeamMesh = new THREE4.Mesh(
+      new THREE4.CylinderGeometry(0.34, 0.34, 24, 16),
+      new THREE4.MeshBasicMaterial({ color: 16722517, transparent: true, opacity: 0.92 })
     );
     laserBeamMesh.geometry.rotateX(Math.PI / 2);
     laserBeamMesh.visible = false;
     this.levelGroup.add(laserBeamMesh);
-    const slamLaneMesh = new THREE3.Mesh(
-      new THREE3.BoxGeometry(3.3, 0.06, 12.5),
-      new THREE3.MeshBasicMaterial({ color: 16722517, transparent: true, opacity: 0.46 })
+    const slamLaneMesh = new THREE4.Mesh(
+      new THREE4.BoxGeometry(3.3, 0.06, 12.5),
+      new THREE4.MeshBasicMaterial({ color: 16722517, transparent: true, opacity: 0.46 })
     );
     slamLaneMesh.visible = false;
     this.levelGroup.add(slamLaneMesh);
@@ -17617,21 +18474,21 @@ var HeistWorld = class {
         }
         if (Number.isFinite(dp.x) && Number.isFinite(dp.z)) {
           this.cursorWorld.set(
-            THREE3.MathUtils.clamp(dp.x + this.lastAimDir.x * 4.5, -halfW, halfW),
+            THREE4.MathUtils.clamp(dp.x + this.lastAimDir.x * 4.5, -halfW, halfW),
             1.1,
-            THREE3.MathUtils.clamp(dp.z + this.lastAimDir.y * 4.5, -halfD, halfD)
+            THREE4.MathUtils.clamp(dp.z + this.lastAimDir.y * 4.5, -halfD, halfD)
           );
         }
       }
       return;
     }
     this.raycaster.setFromCamera(this.mouseNdc, this.camera);
-    const hit = new THREE3.Vector3();
+    const hit = new THREE4.Vector3();
     if (this.raycaster.ray.intersectPlane(this.aimPlane, hit) && Number.isFinite(hit.x) && Number.isFinite(hit.z)) {
       this.cursorWorld.set(
-        THREE3.MathUtils.clamp(hit.x, -halfW, halfW),
+        THREE4.MathUtils.clamp(hit.x, -halfW, halfW),
         1.1,
-        THREE3.MathUtils.clamp(hit.z, -halfD, halfD)
+        THREE4.MathUtils.clamp(hit.z, -halfD, halfD)
       );
     }
   }
@@ -17816,14 +18673,14 @@ var HeistWorld = class {
           this.droneRb.setLinvel({ x: 0, y: 0, z: 0 }, true);
         } else {
           const targetY = this.isBoosting ? 2.15 : 1.85;
-          const vy = THREE3.MathUtils.clamp((targetY - dp.y) * 9, -18, 18);
+          const vy = THREE4.MathUtils.clamp((targetY - dp.y) * 9, -18, 18);
           const speedMult = this.isBoosting ? stats.boostSpeedMult : 1;
           const conv = this.getConveyorForceAt(dp.x, dp.z);
           const desiredVx = input.mx * stats.moveSpeed * speedMult + conv.fx * 0.92;
           const desiredVz = input.mz * stats.moveSpeed * speedMult + conv.fz * 0.92;
           const blend = 1 - Math.exp(-(this.isBoosting ? 14 : 11) * subDt);
-          const nvx = THREE3.MathUtils.clamp(curVel.x + (desiredVx - curVel.x) * blend, -36, 36);
-          const nvz = THREE3.MathUtils.clamp(curVel.z + (desiredVz - curVel.z) * blend, -36, 36);
+          const nvx = THREE4.MathUtils.clamp(curVel.x + (desiredVx - curVel.x) * blend, -36, 36);
+          const nvz = THREE4.MathUtils.clamp(curVel.z + (desiredVz - curVel.z) * blend, -36, 36);
           this.droneRb.setLinvel({ x: nvx, y: vy, z: nvz }, true);
           const spd = Math.hypot(nvx, nvz);
           if (spd > 1.4 || this.isBoosting) {
@@ -18210,7 +19067,7 @@ var HeistWorld = class {
         let vx = lv.x;
         let vz = lv.z;
         const yDamp = Math.exp(-11.9 * dt);
-        const vy = THREE3.MathUtils.clamp(lv.y * yDamp + hoverLift * dt * 14, -6, 8);
+        const vy = THREE4.MathUtils.clamp(lv.y * yDamp + hoverLift * dt * 14, -6, 8);
         const weightFactor = Math.max(0.32, Math.min(1.35, stats.magnetPower * 8.5 / loot.weight));
         if (dist > maxLen * 0.72) {
           const stretch = dist - maxLen * 0.72;
@@ -18245,14 +19102,14 @@ var HeistWorld = class {
         }
         if (loot.weight >= 12 && dist > maxLen * 0.55) {
           const dragBack = Math.min(11.5, loot.weight * 0.42 / stats.magnetPower);
-          const nextDvx = THREE3.MathUtils.clamp(dv.x + nx * dragBack * dt * 9, -36, 36);
-          const nextDvz = THREE3.MathUtils.clamp(dv.z + nz * dragBack * dt * 9, -36, 36);
+          const nextDvx = THREE4.MathUtils.clamp(dv.x + nx * dragBack * dt * 9, -36, 36);
+          const nextDvz = THREE4.MathUtils.clamp(dv.z + nz * dragBack * dt * 9, -36, 36);
           if (Number.isFinite(nextDvx) && Number.isFinite(nextDvz) && Number.isFinite(dv.y)) {
             this.droneRb.setLinvel({ x: nextDvx, y: dv.y, z: nextDvz }, true);
           }
         }
-        const start = new THREE3.Vector3(dp.x, dp.y - 0.3, dp.z);
-        const end = new THREE3.Vector3(lp.x, lp.y, lp.z);
+        const start = new THREE4.Vector3(dp.x, dp.y - 0.3, dp.z);
+        const end = new THREE4.Vector3(lp.x, lp.y, lp.z);
         const beamLen = start.distanceTo(end);
         if (Number.isFinite(beamLen) && beamLen > 1e-3) {
           this.tetherBeam.visible = true;
@@ -18374,8 +19231,8 @@ var HeistWorld = class {
     const glassRadius = 3.6 + stats.pulseRadiusBonus * 0.6;
     for (const w of this.wallList) {
       if (w.broken || w.kind !== "glass") continue;
-      const cx = THREE3.MathUtils.clamp(dp.x, w.x - w.w / 2, w.x + w.w / 2);
-      const cz = THREE3.MathUtils.clamp(dp.z, w.z - w.d / 2, w.z + w.d / 2);
+      const cx = THREE4.MathUtils.clamp(dp.x, w.x - w.w / 2, w.x + w.w / 2);
+      const cz = THREE4.MathUtils.clamp(dp.z, w.z - w.d / 2, w.z + w.d / 2);
       if (Math.hypot(dp.x - cx, dp.z - cz) < glassRadius) {
         this.breakWall(w);
       }
@@ -18421,8 +19278,8 @@ var HeistWorld = class {
       if (conv.fx === 0 && conv.fz === 0) continue;
       const lv = l.rb.linvel();
       const pullScale = Math.max(0.45, Math.min(1.15, 7.5 / l.weight));
-      const nvx = THREE3.MathUtils.clamp(lv.x + conv.fx * pullScale * 4.4 * dt, -28, 28);
-      const nvz = THREE3.MathUtils.clamp(lv.z + conv.fz * pullScale * 4.4 * dt, -28, 28);
+      const nvx = THREE4.MathUtils.clamp(lv.x + conv.fx * pullScale * 4.4 * dt, -28, 28);
+      const nvz = THREE4.MathUtils.clamp(lv.z + conv.fz * pullScale * 4.4 * dt, -28, 28);
       l.rb.setLinvel({ x: nvx, y: lv.y, z: nvz }, true);
     }
   }
@@ -18431,10 +19288,10 @@ var HeistWorld = class {
       if (!l.isExplosive || l.exploded || l.extracted || l.fuseTimer < 0) continue;
       l.fuseTimer -= dt;
       if (l.bodyMesh) {
-        const mat = l.bodyMesh.material;
+        const mat2 = l.bodyMesh.material;
         const flash = Math.sin(this.simTime * 55) > 0;
-        mat.emissive.setHex(flash ? 16436245 : 16722517);
-        mat.emissiveIntensity = flash ? 0.95 : 0.45;
+        mat2.emissive.setHex(flash ? 16436245 : 16722517);
+        mat2.emissiveIntensity = flash ? 0.95 : 0.45;
       }
       const pulseScale = 1 + 0.16 * Math.abs(Math.sin(this.simTime * 36));
       l.mesh.scale.setScalar(pulseScale);
@@ -18483,8 +19340,8 @@ var HeistWorld = class {
     const blastR = 5.8;
     for (const w of [...this.wallList]) {
       if (w.broken || w.kind === "solid") continue;
-      const cx = THREE3.MathUtils.clamp(bx, w.x - w.w / 2, w.x + w.w / 2);
-      const cz = THREE3.MathUtils.clamp(bz, w.z - w.d / 2, w.z + w.d / 2);
+      const cx = THREE4.MathUtils.clamp(bx, w.x - w.w / 2, w.x + w.w / 2);
+      const cz = THREE4.MathUtils.clamp(bz, w.z - w.d / 2, w.z + w.d / 2);
       if (Math.hypot(bx - cx, bz - cz) < blastR) {
         this.breakWall(w);
       }
@@ -18883,7 +19740,7 @@ var HeistWorld = class {
           en.rb.setLinvel(
             {
               x: cur.x + (vx - cur.x) * blend,
-              y: THREE3.MathUtils.clamp((1.65 - ep.y) * 8, -12, 12),
+              y: THREE4.MathUtils.clamp((1.65 - ep.y) * 8, -12, 12),
               z: cur.z + (vz - cur.z) * blend
             },
             true
@@ -19017,16 +19874,16 @@ var HeistWorld = class {
   }
   spawnProjectile(x, y, z, dx, dy, dz, speed) {
     const len = Math.hypot(dx, dy, dz) || 1;
-    const mesh = new THREE3.Mesh(
-      new THREE3.SphereGeometry(0.28, 16, 12),
-      new THREE3.MeshBasicMaterial({ color: 16739125 })
+    const mesh = new THREE4.Mesh(
+      new THREE4.SphereGeometry(0.28, 16, 12),
+      new THREE4.MeshBasicMaterial({ color: 16739125 })
     );
     mesh.position.set(x, y, z);
     this.scene.add(mesh);
     this.projectiles.push({
       mesh,
-      pos: new THREE3.Vector3(x, y, z),
-      vel: new THREE3.Vector3(dx / len * speed, dy / len * speed, dz / len * speed),
+      pos: new THREE4.Vector3(x, y, z),
+      vel: new THREE4.Vector3(dx / len * speed, dy / len * speed, dz / len * speed),
       life: 3.4,
       reflected: false
     });
@@ -19122,8 +19979,8 @@ var HeistWorld = class {
           w.hp -= dmg;
           if (w.hp <= 0) this.breakWall(w);
           else {
-            const mat = w.mesh.material;
-            mat.emissiveIntensity = Math.min(0.85, mat.emissiveIntensity + 0.3);
+            const mat2 = w.mesh.material;
+            mat2.emissiveIntensity = Math.min(0.85, mat2.emissiveIntensity + 0.3);
             audio.play("clang");
             this.shakeIntensity = Math.max(this.shakeIntensity, 0.22);
             this.spawnBrickShatter(w.x, 1.5, w.z, [16347926, 16436245, 16707722], 7);
@@ -19322,16 +20179,16 @@ var HeistWorld = class {
     let p = rb.translation();
     let v = rb.linvel();
     if (!Number.isFinite(p.x) || !Number.isFinite(p.y) || !Number.isFinite(p.z) || !Number.isFinite(v.x) || !Number.isFinite(v.y) || !Number.isFinite(v.z)) {
-      const rx = THREE3.MathUtils.clamp(fallbackX, -halfW, halfW);
-      const ry = THREE3.MathUtils.clamp(fallbackY, minY, maxY);
-      const rz = THREE3.MathUtils.clamp(fallbackZ, -halfD, halfD);
+      const rx = THREE4.MathUtils.clamp(fallbackX, -halfW, halfW);
+      const ry = THREE4.MathUtils.clamp(fallbackY, minY, maxY);
+      const rz = THREE4.MathUtils.clamp(fallbackZ, -halfD, halfD);
       rb.setTranslation({ x: rx, y: ry, z: rz }, true);
       rb.setLinvel({ x: 0, y: 0, z: 0 }, true);
       return { x: rx, y: ry, z: rz, vx: 0, vy: 0, vz: 0 };
     }
-    let cx = THREE3.MathUtils.clamp(p.x, -halfW, halfW);
-    let cy = THREE3.MathUtils.clamp(p.y, minY, maxY);
-    let cz = THREE3.MathUtils.clamp(p.z, -halfD, halfD);
+    let cx = THREE4.MathUtils.clamp(p.x, -halfW, halfW);
+    let cy = THREE4.MathUtils.clamp(p.y, minY, maxY);
+    let cz = THREE4.MathUtils.clamp(p.z, -halfD, halfD);
     let vx = v.x;
     let vy = v.y;
     let vz = v.z;
@@ -19351,7 +20208,7 @@ var HeistWorld = class {
       clampedVel = true;
     }
     if (Math.abs(vy) > maxSpeed) {
-      vy = THREE3.MathUtils.clamp(vy, -maxSpeed, maxSpeed);
+      vy = THREE4.MathUtils.clamp(vy, -maxSpeed, maxSpeed);
       clampedVel = true;
     }
     if (clampedVel) {
@@ -19364,8 +20221,8 @@ var HeistWorld = class {
     const sp = this.currentLevel.spawn;
     const drone = this.clampBodyToArena(this.droneRb, 0.78, 0.85, 5.2, sp.x, 1.85, sp.z, 36);
     this.droneVisual.position.set(drone.x, drone.y, drone.z);
-    const tiltX = THREE3.MathUtils.clamp(drone.vz * 0.032, -0.35, 0.35);
-    const tiltZ = THREE3.MathUtils.clamp(-drone.vx * 0.032, -0.35, 0.35);
+    const tiltX = THREE4.MathUtils.clamp(drone.vz * 0.032, -0.35, 0.35);
+    const tiltZ = THREE4.MathUtils.clamp(-drone.vx * 0.032, -0.35, 0.35);
     this.droneVisual.rotation.set(tiltX, 0, tiltZ);
     this.droneVisual.visible = this.invulnTimer <= 0 || Math.floor(this.simTime * 20) % 2 === 0;
     if (this.powerupTimers.shield > 0) {
@@ -19625,7 +20482,7 @@ var HeistWorld = class {
   }
   spawnBrickShatter(x, y, z, palette, count, translucent = false) {
     const mats = palette.map(
-      (hex) => new THREE3.MeshStandardMaterial({
+      (hex) => new THREE4.MeshStandardMaterial({
         color: hex,
         roughness: translucent ? 0.14 : 0.28,
         metalness: 0.08,
@@ -19635,8 +20492,8 @@ var HeistWorld = class {
     );
     for (let i = 0; i < count; i++) {
       const geo = this.brickDebrisGeos[i % this.brickDebrisGeos.length];
-      const mat = mats[i % mats.length];
-      const m = new THREE3.Mesh(geo, mat);
+      const mat2 = mats[i % mats.length];
+      const m = new THREE4.Mesh(geo, mat2);
       m.position.set(x + (Math.random() - 0.5) * 0.85, y, z + (Math.random() - 0.5) * 0.85);
       const s = 0.65 + Math.random() * 0.75;
       m.scale.setScalar(s);
@@ -19646,8 +20503,8 @@ var HeistWorld = class {
       const spd = 3.5 + Math.random() * 9.5;
       this.debris.push({
         mesh: m,
-        vel: new THREE3.Vector3(Math.cos(ang) * spd, 4.5 + Math.random() * 7.5, Math.sin(ang) * spd),
-        rotVel: new THREE3.Vector3((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 14, (Math.random() - 0.5) * 14),
+        vel: new THREE4.Vector3(Math.cos(ang) * spd, 4.5 + Math.random() * 7.5, Math.sin(ang) * spd),
+        rotVel: new THREE4.Vector3((Math.random() - 0.5) * 14, (Math.random() - 0.5) * 14, (Math.random() - 0.5) * 14),
         life: 0.72 + Math.random() * 0.42,
         maxLife: 1.14,
         baseScale: s
@@ -19660,9 +20517,9 @@ var HeistWorld = class {
     const useAlt = Math.random() < 0.42;
     const color = useAlt ? vis.trailSecondary : vis.trailColor;
     const size = boosting ? 0.14 : 0.1;
-    const mesh = new THREE3.Mesh(
+    const mesh = new THREE4.Mesh(
       this.brickDebrisGeos[0],
-      new THREE3.MeshBasicMaterial({ color, transparent: true, opacity: boosting ? 0.92 : 0.72 })
+      new THREE4.MeshBasicMaterial({ color, transparent: true, opacity: boosting ? 0.92 : 0.72 })
     );
     mesh.position.set(
       x + (Math.random() - 0.5) * 0.65,
@@ -19674,21 +20531,21 @@ var HeistWorld = class {
     this.scene.add(mesh);
     this.skinParticles.push({
       mesh,
-      vel: new THREE3.Vector3(
+      vel: new THREE4.Vector3(
         -vx * 0.18 + (Math.random() - 0.5) * 1.4,
         0.6 + Math.random() * 1.1,
         -vz * 0.18 + (Math.random() - 0.5) * 1.4
       ),
-      rotVel: new THREE3.Vector3(3.5, 4.2, 2.8),
+      rotVel: new THREE4.Vector3(3.5, 4.2, 2.8),
       life: boosting ? 0.42 : 0.36,
       maxLife: boosting ? 0.42 : 0.36,
       baseScale
     });
   }
   spawnPulseRing(x, y, z, colorHex, maxAge) {
-    const ring = new THREE3.Mesh(
-      new THREE3.RingGeometry(0.6, 0.95, 44),
-      new THREE3.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.9, side: THREE3.DoubleSide })
+    const ring = new THREE4.Mesh(
+      new THREE4.RingGeometry(0.6, 0.95, 44),
+      new THREE4.MeshBasicMaterial({ color: colorHex, transparent: true, opacity: 0.9, side: THREE4.DoubleSide })
     );
     ring.rotation.x = -Math.PI / 2;
     ring.position.set(x, y, z);
@@ -19760,12 +20617,12 @@ var HeistWorld = class {
     if (this.screen !== "title" && this.droneRb) {
       const dp = this.droneRb.translation();
       if (Number.isFinite(dp.x) && Number.isFinite(dp.z)) {
-        const lookAheadX = THREE3.MathUtils.clamp((this.cursorWorld.x - dp.x) * 0.12, -2.5, 2.5);
-        const lookAheadZ = THREE3.MathUtils.clamp((this.cursorWorld.z - dp.z) * 0.12, -2, 2);
-        const targetFocus = new THREE3.Vector3(
-          THREE3.MathUtils.clamp(dp.x + lookAheadX, -maxFocusX, maxFocusX),
+        const lookAheadX = THREE4.MathUtils.clamp((this.cursorWorld.x - dp.x) * 0.12, -2.5, 2.5);
+        const lookAheadZ = THREE4.MathUtils.clamp((this.cursorWorld.z - dp.z) * 0.12, -2, 2);
+        const targetFocus = new THREE4.Vector3(
+          THREE4.MathUtils.clamp(dp.x + lookAheadX, -maxFocusX, maxFocusX),
           0.5,
-          THREE3.MathUtils.clamp(dp.z + lookAheadZ, -maxFocusZ, maxFocusZ)
+          THREE4.MathUtils.clamp(dp.z + lookAheadZ, -maxFocusZ, maxFocusZ)
         );
         this.camFocus.lerp(targetFocus, 1 - Math.exp(-8 * dt));
       }
@@ -19779,11 +20636,11 @@ var HeistWorld = class {
     const aspect = this.camera.aspect || 1;
     let distScale = 1;
     if (aspect < 0.85) {
-      distScale = THREE3.MathUtils.clamp(0.88 / Math.max(0.38, aspect), 1.05, 1.56);
+      distScale = THREE4.MathUtils.clamp(0.88 / Math.max(0.38, aspect), 1.05, 1.56);
     } else if (aspect < 1.35) {
-      distScale = THREE3.MathUtils.lerp(1.12, 1.04, (aspect - 0.85) / 0.5);
+      distScale = THREE4.MathUtils.lerp(1.12, 1.04, (aspect - 0.85) / 0.5);
     } else if (aspect > 1.9) {
-      distScale = THREE3.MathUtils.clamp(1 + (aspect - 1.9) * 0.16, 1, 1.12);
+      distScale = THREE4.MathUtils.clamp(1 + (aspect - 1.9) * 0.16, 1, 1.12);
     }
     this.camera.position.set(
       this.camFocus.x + sx,
@@ -19795,7 +20652,7 @@ var HeistWorld = class {
     this.dirLight.target.position.copy(this.camFocus);
   }
   projectScreen(wx, wy, wz) {
-    const v = new THREE3.Vector3(wx, wy, wz);
+    const v = new THREE4.Vector3(wx, wy, wz);
     v.project(this.camera);
     const w = this.canvas.clientWidth || window.innerWidth;
     const h = this.canvas.clientHeight || window.innerHeight;
@@ -20177,8 +21034,8 @@ var HeistWorld = class {
     if (!this.droneRb) return;
     const halfW = Math.max(2, this.currentLevel.arenaWidth * 0.5 - 0.8);
     const halfD = Math.max(2, this.currentLevel.arenaDepth * 0.5 - 0.8);
-    const cx = THREE3.MathUtils.clamp(x, -halfW, halfW);
-    const cz = THREE3.MathUtils.clamp(z, -halfD, halfD);
+    const cx = THREE4.MathUtils.clamp(x, -halfW, halfW);
+    const cz = THREE4.MathUtils.clamp(z, -halfD, halfD);
     this.droneRb.setTranslation({ x: cx, y: 1.85, z: cz }, true);
     this.droneRb.setLinvel({ x: 0, y: 0, z: 0 }, true);
   }
@@ -21513,9 +22370,9 @@ var ads = new AdManager();
 // src/main.ts
 var LANG_PLATFORM_KEY = "magnetic_heist_lang";
 async function bootstrap() {
-  const canvas = document.getElementById("game-canvas");
+  const canvas2 = document.getElementById("game-canvas");
   const overlayEl = document.getElementById("hud-overlay");
-  if (!canvas || !overlayEl) return;
+  if (!canvas2 || !overlayEl) return;
   const meta = new MetaStore();
   const [, assets, , , storedLang] = await Promise.all([
     RAPIER2.init(),
@@ -21586,7 +22443,7 @@ async function bootstrap() {
       setTouchControls(true);
     }
   };
-  world = new HeistWorld(canvas, assets, meta.data, handleRunEnd, togglePause);
+  world = new HeistWorld(canvas2, assets, meta.data, handleRunEnd, togglePause);
   const startHeist = (levelId, forceDebug = false) => {
     const resolvedId = forceDebug || isLevelUnlocked(meta.data, levelId) ? levelId : meta.data.selectedLevelId;
     audio.unlock();
@@ -21839,7 +22696,7 @@ async function bootstrap() {
   setTouchControls(false);
   world.step(1 / 60, true);
   hud.update(world.getHudSnapshot(), meta.data);
-  const timer = new THREE4.Timer();
+  const timer = new THREE5.Timer();
   const loop = (now) => {
     requestAnimationFrame(loop);
     timer.update(now);

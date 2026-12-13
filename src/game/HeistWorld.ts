@@ -23,6 +23,7 @@ import {
   type BlockyCloud,
 } from './blockTextures';
 import { getPlayerStats } from './meta';
+import { buildDecor, floorMaterial, LEVEL_STYLES, skyTexture, styleIdForLevel, type LevelStyle } from './levelStyles';
 import { arenaTitanCash, arenaWaveClearCash, EXTRA_TIME_SEC, levelPayoutScale, POWER_PACK_SEC, REVIVE_ARMOR_RATIO, survivalSafeCash } from './economy';
 import type {
   ActivePowerupSnap,
@@ -235,6 +236,11 @@ export class HeistWorld {
   private camera: THREE.PerspectiveCamera;
   private composer: EffectComposer;
   private dirLight: THREE.DirectionalLight;
+  private hemiLight!: THREE.HemisphereLight;
+  private rimLight!: THREE.DirectionalLight;
+  private skyDome!: THREE.Mesh;
+  private cloudRoot!: THREE.Group;
+  private style: LevelStyle = LEVEL_STYLES.bank;
 
   private world: RAPIER.World | null = null;
   private eventQueue: RAPIER.EventQueue | null = null;
@@ -401,9 +407,11 @@ export class HeistWorld {
     pmrem.dispose();
 
     // Bright sunny skybox dome + floating blocky clouds
-    this.scene.add(createSkyDome());
+    this.skyDome = createSkyDome();
+    this.scene.add(this.skyDome);
     const cloudData = createBlockyClouds();
     this.clouds = cloudData.clouds;
+    this.cloudRoot = cloudData.root;
     this.scene.add(cloudData.root);
 
     const w = canvas.clientWidth || window.innerWidth;
@@ -414,6 +422,7 @@ export class HeistWorld {
 
     // Warm, bright toy-brick sunny lighting so saturated colors pop cleanly
     const hemi = new THREE.HemisphereLight(0xffffff, 0x60a5fa, 1.05);
+    this.hemiLight = hemi;
     this.scene.add(hemi);
 
     this.dirLight = new THREE.DirectionalLight(0xfff7dc, 1.65);
@@ -433,6 +442,7 @@ export class HeistWorld {
 
     const rimLight = new THREE.DirectionalLight(0x38bdf8, 0.38);
     rimLight.position.set(-18, 14, -18);
+    this.rimLight = rimLight;
     this.scene.add(rimLight);
 
     this.scene.add(this.levelGroup);
@@ -782,17 +792,26 @@ export class HeistWorld {
       this.onboardingStep = 0;
     }
 
-    // Bright cheerful sky background & airy horizon fog for all themes
-    const skyBg =
-      this.currentLevel.theme === 'bank'
-        ? 0x38bdf8
-        : this.currentLevel.theme === 'museum'
-        ? 0x38bdf8
-        : this.currentLevel.theme === 'vault'
-        ? 0x0284c7
-        : 0x0ea5e9;
-    this.scene.background = new THREE.Color(skyBg);
-    (this.scene.fog as THREE.Fog).color.setHex(0x7dd3fc);
+    // Each part of the campaign has its own setting (see levelStyles.ts): sky, fog, lighting, floor, walls, scenery.
+    const style = LEVEL_STYLES[styleIdForLevel(this.currentLevel, this.levelIndex)];
+    this.style = style;
+    this.scene.background = new THREE.Color(style.sky[2]);
+    const fog = this.scene.fog as THREE.Fog;
+    fog.color.setHex(style.fog.color);
+    fog.near = style.fog.near;
+    fog.far = style.fog.far;
+    (this.skyDome.material as THREE.MeshBasicMaterial).map = skyTexture(style);
+    (this.skyDome.material as THREE.MeshBasicMaterial).needsUpdate = true;
+    this.cloudRoot.visible = style.clouds;
+    this.renderer.toneMappingExposure = style.exposure;
+    this.scene.environmentIntensity = style.env;
+    this.hemiLight.color.setHex(style.hemi.sky);
+    this.hemiLight.groundColor.setHex(style.hemi.ground);
+    this.hemiLight.intensity = style.hemi.i;
+    this.dirLight.color.setHex(style.sun.color);
+    this.dirLight.intensity = style.sun.i;
+    this.rimLight.color.setHex(style.rim.color);
+    this.rimLight.intensity = style.rim.i;
 
     // Fresh Rapier world (guard free() in case a prior world was left in an invalid state)
     if (this.eventQueue) {
@@ -821,74 +840,41 @@ export class HeistWorld {
     const floorRb = this.world.createRigidBody(RAPIER.RigidBodyDesc.fixed().setTranslation(0, -0.5, 0));
     this.world.createCollider(RAPIER.ColliderDesc.cuboid(aw / 2 + 2, 0.5, ad / 2 + 2), floorRb);
 
-    // Procedural plastic stud floor baseplate per theme
-    const floorColors =
-      this.currentLevel.theme === 'bank'
-        ? { baseColor: '#e2f1ec', altColor: '#cbd5e1' }
-        : this.currentLevel.theme === 'museum'
-        ? { baseColor: '#fef9e7', altColor: '#fde68a' }
-        : this.currentLevel.theme === 'vault'
-        ? { baseColor: '#dbeafe', altColor: '#bfdbfe' }
-        : { baseColor: '#bae6fd', altColor: '#e0f2fe' };
-    const floorTex = createStudAlbedoTexture({
-      baseColor: floorColors.baseColor,
-      altColor: floorColors.altColor,
-      checker: true,
-      cellsPerTile: 4,
-    });
-    const floorRepX = Math.max(2, Math.round(aw / 2.2));
-    const floorRepY = Math.max(2, Math.round(ad / 2.2));
-    floorTex.repeat.set(floorRepX, floorRepY);
-    const floorBump = this.studBumpTex.clone();
-    floorBump.needsUpdate = true;
-    floorBump.repeat.set(floorRepX, floorRepY);
-
-    const floorMat = new THREE.MeshStandardMaterial({
-      map: floorTex,
-      bumpMap: floorBump,
-      bumpScale: 0.08,
-      roughness: 0.34,
-      metalness: 0.04,
-    });
+    const floorMat = floorMaterial(style, aw, ad);
     const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(aw, ad), floorMat);
     floorMesh.rotation.x = -Math.PI / 2;
     floorMesh.receiveShadow = true;
     this.levelGroup.add(floorMesh);
 
     // Chunky colorful studded toy-brick baseplate skirt outside arena edges
-    const skirtColors =
-      this.currentLevel.theme === 'ship'
-        ? { baseColor: '#0284c7', altColor: '#0369a1' }
-        : this.currentLevel.theme === 'vault'
-        ? { baseColor: '#4f46e5', altColor: '#4338ca' }
-        : { baseColor: '#22c55e', altColor: '#16a34a' };
+    const skirtColors = { baseColor: style.skirt.color, altColor: style.skirt.alt };
     const skirtTex = createStudAlbedoTexture({
       baseColor: skirtColors.baseColor,
       altColor: skirtColors.altColor,
       checker: true,
     });
     skirtTex.repeat.set(Math.round((aw + 14) / 2.4), Math.round((ad + 14) / 2.4));
-    const skirtMat = new THREE.MeshStandardMaterial({
-      map: skirtTex,
-      bumpMap: this.studBumpTex,
-      bumpScale: 0.08,
-      roughness: 0.34,
-      metalness: 0.03,
-    });
-    const skirtMesh = new THREE.Mesh(new THREE.BoxGeometry(aw + 10, 0.8, ad + 10), skirtMat);
+    const skirtMat = style.skirt.water
+      ? new THREE.MeshStandardMaterial({ color: style.skirt.color, roughness: 0.08, metalness: 0.35, emissive: style.skirt.alt, emissiveIntensity: 0.25 })
+      : new THREE.MeshStandardMaterial({
+          map: skirtTex,
+          bumpMap: this.studBumpTex,
+          bumpScale: 0.08,
+          roughness: 0.34,
+          metalness: 0.03,
+          emissive: style.skirt.emissive ?? '#000000',
+          emissiveIntensity: style.skirt.emissive ? 0.6 : 0,
+        });
+    // Water / void settings extend much further so the arena floats in them.
+    const skirtExtent = style.skirt.water ? 140 : 10;
+    const skirtMesh = new THREE.Mesh(new THREE.BoxGeometry(aw + skirtExtent, 0.8, ad + skirtExtent), skirtMat);
     skirtMesh.position.y = -0.42;
     skirtMesh.receiveShadow = true;
     this.levelGroup.add(skirtMesh);
+    this.levelGroup.add(buildDecor(style, aw, ad, this.levelIndex + 7));
 
     // Perimeter boundary toy-brick walls (bright saturated bricks with yellow studded trim)
-    const wallPalette =
-      this.currentLevel.theme === 'bank'
-        ? { wall: '#2563eb', wallAlt: '#1d4ed8', trim: '#facc15', glow: 0x38bdf8 }
-        : this.currentLevel.theme === 'museum'
-        ? { wall: '#8b5cf6', wallAlt: '#7c3aed', trim: '#fbbf24', glow: 0xa78bfa }
-        : this.currentLevel.theme === 'vault'
-        ? { wall: '#0ea5e9', wallAlt: '#0284c7', trim: '#facc15', glow: 0xfacc15 }
-        : { wall: '#ef4444', wallAlt: '#dc2626', trim: '#facc15', glow: 0x38bdf8 };
+    const wallPalette = style.perimeter;
 
     const perimThick = 1.6;
     const perimHeight = 2.6;
@@ -1132,7 +1118,7 @@ export class HeistWorld {
     let mat: THREE.Material;
     if (wDef.kind === 'glass') {
       mat = new THREE.MeshPhysicalMaterial({
-        color: 0x7dd3fc,
+        color: this.style.glass,
         transparent: true,
         opacity: 0.48,
         roughness: 0.12,
@@ -1140,8 +1126,8 @@ export class HeistWorld {
       });
     } else if (wDef.kind === 'cracked') {
       const crackedTex = createStudAlbedoTexture({
-        baseColor: '#f97316',
-        altColor: '#fb923c',
+        baseColor: this.style.cracked.base,
+        altColor: this.style.cracked.alt,
         brickRows: true,
         cracked: true,
       });
@@ -1151,26 +1137,12 @@ export class HeistWorld {
         bumpScale: 0.12,
         roughness: 0.3,
         metalness: 0.05,
-        emissive: 0x7c2d12,
-        emissiveIntensity: 0.14,
+        emissive: this.style.cracked.emissive,
+        emissiveIntensity: 0.18,
       });
     } else {
-      const solidHex =
-        this.currentLevel.theme === 'ship'
-          ? '#0284c7'
-          : this.currentLevel.theme === 'museum'
-          ? '#e7e5e4'
-          : this.currentLevel.theme === 'vault'
-          ? '#6366f1'
-          : '#3b82f6';
-      const altHex =
-        this.currentLevel.theme === 'ship'
-          ? '#0369a1'
-          : this.currentLevel.theme === 'museum'
-          ? '#d6d3d1'
-          : this.currentLevel.theme === 'vault'
-          ? '#4f46e5'
-          : '#2563eb';
+      const solidHex = this.style.solid.base;
+      const altHex = this.style.solid.alt;
       const solidTex = createStudAlbedoTexture({
         baseColor: solidHex,
         altColor: altHex,
@@ -1207,7 +1179,7 @@ export class HeistWorld {
       cap.position.y = wDef.h / 2 + 0.08;
       mesh.add(cap);
     } else if (wDef.kind === 'solid') {
-      const capColor = this.currentLevel.theme === 'museum' ? '#fbbf24' : '#facc15';
+      const capColor = this.style.solid.cap;
       const capMat = new THREE.MeshStandardMaterial({
         map: createStudAlbedoTexture({ baseColor: capColor }),
         bumpMap: this.studBumpTex,

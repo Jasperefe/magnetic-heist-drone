@@ -713,6 +713,27 @@ function buildBossLevel(
   return { config, meta };
 }
 
+/** Flips a level front-to-back (z → -z) including movement directions. */
+function mirrorLevelZ(cfg: LevelConfig): void {
+  const flip = (o: unknown): void => {
+    if (Array.isArray(o)) {
+      o.forEach(flip);
+      return;
+    }
+    if (!o || typeof o !== 'object') return;
+    const rec = o as Record<string, unknown>;
+    for (const k of Object.keys(rec)) {
+      const v = rec[k];
+      if (typeof v === 'number' && (k === 'z' || k === 'z1' || k === 'z2' || k === 'generatorZ' || k === 'patrolZ' || k === 'dirZ')) {
+        rec[k] = v === 0 ? 0 : -v;
+      } else if (v && typeof v === 'object') {
+        flip(v);
+      }
+    }
+  };
+  flip(cfg);
+}
+
 export const EXPANSION_LEVELS: LevelConfig[] = [];
 export const EXPANSION_LEVEL_META: Record<string, ExpansionLevelMeta> = {};
 
@@ -724,6 +745,10 @@ for (let levelNum = 31; levelNum <= 100; levelNum++) {
     posInSector === 9
       ? buildBossLevel(levelNum, sector)
       : buildStandardLevel(levelNum, sector, posInSector);
+  // The generator has 7 floor plans (+1 boss plan). Mirror every other cycle front-to-back so no two
+  // levels share a layout (previously e.g. levels 40/50 and 80/90 were identical).
+  const mirror = posInSector === 9 ? sectorIdx % 2 === 1 : Math.floor((levelNum - 31) / 7) % 2 === 1;
+  if (mirror) mirrorLevelZ(built.config);
   EXPANSION_LEVELS.push(built.config);
   EXPANSION_LEVEL_META[built.config.id] = built.meta;
 }

@@ -40,6 +40,14 @@ none until 3 heists are cleared; none right after a reward ad. The game pauses a
 
 Test every ad flow without the SDK by adding `?ads=mock` (or `?ads=mock-fail`) to the URL.
 
+## Level settings
+
+Every part of the campaign has its own look (`src/game/levelStyles.ts`): Bank, Art Museum, Cargo Ship, Vault,
+Foundry, Penthouse, and one per late sector — Neon Foundry, Orbital Mint, Diamond Gallery, Titan Fleet,
+Obsidian Black-Site, Singularity Spire, Omega Citadel — plus the Fight Arena. Each changes floor, sky, fog,
+lighting, wall colors and the scenery around the arena. Generated levels 31–100 alternate mirrored layouts,
+so no two levels share a floor plan.
+
 ## Economy
 
 See `src/game/economy.ts`. Campaign payouts grow gently (≈$4k on level 1 → ≈$15k on level 100), upgrades cost ×2.1
