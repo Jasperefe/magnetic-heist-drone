@@ -767,7 +767,8 @@ export class HeistWorld {
     this.arenaBarrelTimer = 6.0;
     this.dynamicPowerupTimer = 10.0;
     this.powerupTimers = { magnet: 0, shield: 0, turbo: 0 };
-    this.invulnTimer = 0;
+    // Short spawn protection so a turret near the start can't hit before the player can react.
+    this.invulnTimer = nextScreen === 'playing' ? 2.5 : 0;
     this.hitStopTimer = 0;
     this.slowMoTimer = 0;
     this.shakeIntensity = 0;

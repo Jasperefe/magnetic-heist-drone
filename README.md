@@ -56,5 +56,7 @@ no longer zig-zag. Levels 1–3 are never made harder than designed.
 
 ## Economy
 
-See `src/game/economy.ts`. Campaign payouts grow gently (≈$4k on level 1 → ≈$15k on level 100), upgrades cost ×2.1
-per level, and perks/skins were repriced so there is something to save for until roughly the middle of the campaign.
+See `src/game/economy.ts` and `src/game/meta.ts`. Campaign payouts grow gently (≈$4k on level 1 → ≈$26k on level 100
+including smash and time bonuses). Upgrades cost ×2.9 per level, perks $15k–75k, skins $5k–160k, so upgrades are
+usually maxed around levels 50–65 and the last skins around level 80 — progress keeps pace with the difficulty.
+Failed heists bank 50% of the loot.

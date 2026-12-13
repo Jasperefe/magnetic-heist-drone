@@ -12699,6 +12699,34 @@ function buildBossLevel(levelNum, sector) {
   };
   return { config, meta };
 }
+function resolveWallOverlaps(cfg) {
+  const hw = cfg.arenaWidth / 2;
+  const hd = cfg.arenaDepth / 2;
+  const blocked = (x, z, r) => Math.abs(x) > hw - 1 - r || Math.abs(z) > hd - 1 - r || cfg.walls.some((w) => Math.abs(x - w.x) < w.w / 2 + r && Math.abs(z - w.z) < w.d / 2 + r) || Math.hypot(x - cfg.portal.x, z - cfg.portal.z) < 2.6 + r || Math.hypot(x - cfg.spawn.x, z - cfg.spawn.z) < 1.8 + r;
+  const fix = (p, r) => {
+    if (!blocked(p.x, p.z, r)) return;
+    for (let rad = 0.5; rad <= 9; rad += 0.5) {
+      for (let k = 0; k < 16; k++) {
+        const a = k / 16 * Math.PI * 2;
+        const x = round1(p.x + Math.cos(a) * rad);
+        const z = round1(p.z + Math.sin(a) * rad);
+        if (!blocked(x, z, r)) {
+          const dx = x - p.x;
+          const dz = z - p.z;
+          p.x = x;
+          p.z = z;
+          const e = p;
+          if (typeof e.patrolX === "number") e.patrolX = round1(e.patrolX + dx);
+          if (typeof e.patrolZ === "number") e.patrolZ = round1(e.patrolZ + dz);
+          return;
+        }
+      }
+    }
+  };
+  for (const l of cfg.loot) fix(l, 0.8);
+  for (const e of cfg.enemies) fix(e, e.kind === "turret" ? 0.8 : 0.7);
+  for (const p of cfg.powerups ?? []) fix(p, 0.6);
+}
 function mirrorLevelZ(cfg) {
   const flip = (o) => {
     if (Array.isArray(o)) {
@@ -12726,6 +12754,7 @@ for (let levelNum = 31; levelNum <= 100; levelNum++) {
   const sector = SECTORS[sectorIdx];
   const built = posInSector === 9 ? buildBossLevel(levelNum, sector) : buildStandardLevel(levelNum, sector, posInSector);
   const mirror = posInSector === 9 ? sectorIdx % 2 === 1 : Math.floor((levelNum - 31) / 7) % 2 === 1;
+  resolveWallOverlaps(built.config);
   if (mirror) mirrorLevelZ(built.config);
   EXPANSION_LEVELS.push(built.config);
   EXPANSION_LEVEL_META[built.config.id] = built.meta;
@@ -15590,28 +15619,28 @@ var PERKS = [
     id: "blastGuard",
     name: "Blast Shielding",
     desc: "Immune to your own barrel explosions & -25% Boss shockwave damage.",
-    cost: 8e3,
+    cost: 15e3,
     accent: "#f97316"
   },
   {
     id: "portalVortex",
     name: "Portal Vortex",
     desc: "Expands Extraction Portal capture radius & pulls nearby loot inward.",
-    cost: 15e3,
+    cost: 3e4,
     accent: "#22c55e"
   },
   {
     id: "comboMaster",
     name: "Combo Overdrive",
     desc: "Extends smash combo timer by +50% & grants +25% bonus combo cash.",
-    cost: 24e3,
+    cost: 5e4,
     accent: "#ec4899"
   },
   {
     id: "cashBroker",
     name: "Heist Broker",
     desc: "Boosts all extracted loot values and smash cash rewards by +25%.",
-    cost: 36e3,
+    cost: 75e3,
     accent: "#eab308"
   }
 ];
@@ -15627,14 +15656,14 @@ var SKINS = [
     id: "cyberpunk",
     name: "Cyberpunk Neon",
     desc: "Obsidian stealth frame laced with glowing magenta plasma coils & neon ring.",
-    cost: 3e3,
+    cost: 5e3,
     swatch: "#ec4899"
   },
   {
     id: "crimson",
     name: "Crimson Striker",
     desc: "Anodized racing-red hull with blazing solar rotor discs & ember trail.",
-    cost: 7e3,
+    cost: 1e4,
     adViews: 3,
     swatch: "#ef4444"
   },
@@ -15642,14 +15671,14 @@ var SKINS = [
     id: "skull",
     name: "Golden Skull",
     desc: "24-karat sculpted gold cranium shell with crimson targeting optics.",
-    cost: 12e3,
+    cost: 2e4,
     swatch: "#fbbf24"
   },
   {
     id: "arctic",
     name: "Arctic Cryo",
     desc: "Glacier-white chassis with crystalline cyan halo & frost-spark trail.",
-    cost: 2e4,
+    cost: 35e3,
     adViews: 5,
     swatch: "#38bdf8"
   },
@@ -15657,21 +15686,21 @@ var SKINS = [
     id: "ufo",
     name: "UFO Saucer",
     desc: "Sleek extraterrestrial disc with emerald tractor emitters.",
-    cost: 32e3,
+    cost: 6e4,
     swatch: "#34d399"
   },
   {
     id: "phantom",
     name: "Void Phantom",
     desc: "Obsidian skull frame orbited by dual counter-spinning violet energy rings.",
-    cost: 5e4,
+    cost: 1e5,
     swatch: "#a855f7"
   },
   {
     id: "quantum",
     name: "Quantum Nova",
     desc: "Solar-gold alien saucer with dual gyroscope plasma rings & starlight trail.",
-    cost: 8e4,
+    cost: 16e4,
     swatch: "#10b981"
   }
 ];
@@ -15688,7 +15717,7 @@ var VALID_SKIN_IDS = [
 var VALID_PERK_IDS = ["blastGuard", "portalVortex", "comboMaster", "cashBroker"];
 function getUpgradeCost(info, currentLevel) {
   void info.costStep;
-  return Math.round(info.baseCost * Math.pow(2.1, Math.max(0, currentLevel - 1)) / 50) * 50;
+  return Math.round(info.baseCost * Math.pow(2.9, Math.max(0, currentLevel - 1)) / 50) * 50;
 }
 function getPlayerStats(save) {
   const m = save.upgrades.magnet;
@@ -17321,7 +17350,7 @@ var HeistWorld = class {
     this.arenaBarrelTimer = 6;
     this.dynamicPowerupTimer = 10;
     this.powerupTimers = { magnet: 0, shield: 0, turbo: 0 };
-    this.invulnTimer = 0;
+    this.invulnTimer = nextScreen === "playing" ? 2.5 : 0;
     this.hitStopTimer = 0;
     this.slowMoTimer = 0;
     this.shakeIntensity = 0;
@@ -21691,7 +21720,7 @@ var HudOverlay = class {
       const packReady = ad?.enabled && ad.powerPackPending ? `<div class="pack-ready">\u26A1 ${t("powerPackReady")}</div>` : "";
       this.root.innerHTML = `
         <div class="modal-wrap">
-          <div class="toy-plate-light modal-panel" style="max-width:540px;">
+          <div class="toy-plate-light modal-panel summary-panel" style="max-width:540px;">
             <div class="modal-header">
               <div>
                 <div class="card-tag">${s.levelTitle}</div>
@@ -21706,6 +21735,9 @@ var HudOverlay = class {
             </div>
             <p class="card-desc" style="margin:0 0 10px 0;font-weight:700;">${s.reason}</p>
             ${unlockedTitle ? `<div class="unlock-callout">\u{1F513} ${t("newLevelUnlocked", { title: unlockedTitle.toUpperCase() })}</div>` : ""}
+            ${keptNote}
+            ${rewards.length ? `<div class="reward-row">${rewards.join("")}</div>` : ""}
+            ${packReady}
             <div class="summary-grid">
               <span>${s.endless || s.arena ? t("wavesCleared", { n: Math.max(0, s.waveReached - 1) }) : t("targetsExtracted", { a: s.targetsExtracted, b: s.targetsTotal })}</span>
               <span style="font-family:var(--font-display);font-weight:700;color:#0f172a;">$${s.lootValue.toLocaleString()}</span>
@@ -21716,9 +21748,6 @@ var HudOverlay = class {
               <span class="summary-total">${t("totalHaul")}</span>
               <span class="summary-total">+$${banked.toLocaleString()}</span>
             </div>
-            ${keptNote}
-            ${rewards.length ? `<div class="reward-row">${rewards.join("")}</div>` : ""}
-            ${packReady}
             <div class="summary-actions">
               <button class="btn-ghost" data-act="title">${t("mainMenu")}</button>
               <button class="btn-heist" data-act="garage">${t("upgradesBtn")}</button>

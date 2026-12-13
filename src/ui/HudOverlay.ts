@@ -693,7 +693,7 @@ export class HudOverlay {
       const packReady = ad?.enabled && ad.powerPackPending ? `<div class="pack-ready">⚡ ${t('powerPackReady')}</div>` : '';
       this.root.innerHTML = `
         <div class="modal-wrap">
-          <div class="toy-plate-light modal-panel" style="max-width:540px;">
+          <div class="toy-plate-light modal-panel summary-panel" style="max-width:540px;">
             <div class="modal-header">
               <div>
                 <div class="card-tag">${s.levelTitle}</div>
@@ -712,6 +712,9 @@ export class HudOverlay {
                 ? `<div class="unlock-callout">🔓 ${t('newLevelUnlocked', { title: unlockedTitle.toUpperCase() })}</div>`
                 : ''
             }
+            ${keptNote}
+            ${rewards.length ? `<div class="reward-row">${rewards.join('')}</div>` : ''}
+            ${packReady}
             <div class="summary-grid">
               <span>${
                 s.endless || s.arena
@@ -726,9 +729,6 @@ export class HudOverlay {
               <span class="summary-total">${t('totalHaul')}</span>
               <span class="summary-total">+$${banked.toLocaleString()}</span>
             </div>
-            ${keptNote}
-            ${rewards.length ? `<div class="reward-row">${rewards.join('')}</div>` : ''}
-            ${packReady}
             <div class="summary-actions">
               <button class="btn-ghost" data-act="title">${t('mainMenu')}</button>
               <button class="btn-heist" data-act="garage">${t('upgradesBtn')}</button>

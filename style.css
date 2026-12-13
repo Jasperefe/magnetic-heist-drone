@@ -2352,3 +2352,28 @@ html, body {
 @media (prefers-reduced-motion: reduce) {
   #mhd-loading *, .ld-glow { animation: none !important; }
 }
+
+/* Results panel: scroll instead of cutting off the bottom buttons on short (landscape phone) screens */
+.summary-panel {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+.summary-panel .summary-actions {
+  position: sticky;
+  bottom: -18px;
+  margin-bottom: -18px;
+  padding: 10px 0 18px;
+  background: #ffffff;
+  box-shadow: 0 -10px 12px -8px rgba(15, 23, 42, 0.18);
+}
+.summary-panel .reward-row { margin: 8px 0 10px; }
+@media (max-height: 500px) {
+  .summary-panel { padding: 10px 14px; }
+  .summary-panel .summary-grid { gap: 2px 10px; font-size: 12px; }
+  .summary-panel .modal-title { font-size: 22px; }
+  .summary-panel .reward-row { gap: 6px; margin-top: 8px; }
+  .summary-panel .btn-reward { min-height: 34px; padding: 5px 10px; font-size: 12px; }
+  .summary-panel .kept-note, .summary-panel .unlock-callout { margin-top: 6px; padding: 5px 8px; font-size: 12px; }
+  .summary-panel .summary-actions { bottom: -10px; margin-bottom: -10px; padding-bottom: 10px; }
+}

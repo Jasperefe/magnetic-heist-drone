@@ -115,28 +115,28 @@ export const PERKS: PerkInfo[] = [
     id: 'blastGuard',
     name: 'Blast Shielding',
     desc: 'Immune to your own barrel explosions & -25% Boss shockwave damage.',
-    cost: 8000,
+    cost: 15000,
     accent: '#f97316',
   },
   {
     id: 'portalVortex',
     name: 'Portal Vortex',
     desc: 'Expands Extraction Portal capture radius & pulls nearby loot inward.',
-    cost: 15000,
+    cost: 30000,
     accent: '#22c55e',
   },
   {
     id: 'comboMaster',
     name: 'Combo Overdrive',
     desc: 'Extends smash combo timer by +50% & grants +25% bonus combo cash.',
-    cost: 24000,
+    cost: 50000,
     accent: '#ec4899',
   },
   {
     id: 'cashBroker',
     name: 'Heist Broker',
     desc: 'Boosts all extracted loot values and smash cash rewards by +25%.',
-    cost: 36000,
+    cost: 75000,
     accent: '#eab308',
   },
 ];
@@ -163,14 +163,14 @@ export const SKINS: SkinInfo[] = [
     id: 'cyberpunk',
     name: 'Cyberpunk Neon',
     desc: 'Obsidian stealth frame laced with glowing magenta plasma coils & neon ring.',
-    cost: 3000,
+    cost: 5000,
     swatch: '#ec4899',
   },
   {
     id: 'crimson',
     name: 'Crimson Striker',
     desc: 'Anodized racing-red hull with blazing solar rotor discs & ember trail.',
-    cost: 7000,
+    cost: 10000,
     adViews: 3,
     swatch: '#ef4444',
   },
@@ -178,14 +178,14 @@ export const SKINS: SkinInfo[] = [
     id: 'skull',
     name: 'Golden Skull',
     desc: '24-karat sculpted gold cranium shell with crimson targeting optics.',
-    cost: 12000,
+    cost: 20000,
     swatch: '#fbbf24',
   },
   {
     id: 'arctic',
     name: 'Arctic Cryo',
     desc: 'Glacier-white chassis with crystalline cyan halo & frost-spark trail.',
-    cost: 20000,
+    cost: 35000,
     adViews: 5,
     swatch: '#38bdf8',
   },
@@ -193,21 +193,21 @@ export const SKINS: SkinInfo[] = [
     id: 'ufo',
     name: 'UFO Saucer',
     desc: 'Sleek extraterrestrial disc with emerald tractor emitters.',
-    cost: 32000,
+    cost: 60000,
     swatch: '#34d399',
   },
   {
     id: 'phantom',
     name: 'Void Phantom',
     desc: 'Obsidian skull frame orbited by dual counter-spinning violet energy rings.',
-    cost: 50000,
+    cost: 100000,
     swatch: '#a855f7',
   },
   {
     id: 'quantum',
     name: 'Quantum Nova',
     desc: 'Solar-gold alien saucer with dual gyroscope plasma rings & starlight trail.',
-    cost: 80000,
+    cost: 160000,
     swatch: '#10b981',
   },
 ];
@@ -225,9 +225,10 @@ const VALID_SKIN_IDS: SkinId[] = [
 const VALID_PERK_IDS: PerkId[] = ['blastGuard', 'portalVortex', 'comboMaster', 'cashBroker'];
 
 export function getUpgradeCost(info: UpgradeInfo, currentLevel: number): number {
-  // Each level costs ~2.1x the previous one (was a flat +base per level, far too cheap).
+  // Each level costs ~2.9x the previous one, so upgrades keep pace with the rising difficulty and are
+  // typically maxed around levels 50–65 (was a flat +base per level: everything maxed by level ~11).
   void info.costStep;
-  return Math.round((info.baseCost * Math.pow(2.1, Math.max(0, currentLevel - 1))) / 50) * 50;
+  return Math.round((info.baseCost * Math.pow(2.9, Math.max(0, currentLevel - 1))) / 50) * 50;
 }
 
 export function getPlayerStats(save: SaveData) {

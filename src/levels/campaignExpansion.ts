@@ -713,6 +713,45 @@ function buildBossLevel(
   return { config, meta };
 }
 
+/**
+ * The generator sometimes drops turrets, drones or loot inside a wall (67 cases in 27 levels), which buries
+ * turrets and traps safes inside glass panes. Move each one to the nearest free spot inside the arena.
+ */
+function resolveWallOverlaps(cfg: LevelConfig): void {
+  const hw = cfg.arenaWidth / 2;
+  const hd = cfg.arenaDepth / 2;
+  const blocked = (x: number, z: number, r: number) =>
+    Math.abs(x) > hw - 1 - r ||
+    Math.abs(z) > hd - 1 - r ||
+    cfg.walls.some((w) => Math.abs(x - w.x) < w.w / 2 + r && Math.abs(z - w.z) < w.d / 2 + r) ||
+    Math.hypot(x - cfg.portal.x, z - cfg.portal.z) < 2.6 + r ||
+    Math.hypot(x - cfg.spawn.x, z - cfg.spawn.z) < 1.8 + r;
+  const fix = (p: { x: number; z: number }, r: number) => {
+    if (!blocked(p.x, p.z, r)) return;
+    for (let rad = 0.5; rad <= 9; rad += 0.5) {
+      for (let k = 0; k < 16; k++) {
+        const a = (k / 16) * Math.PI * 2;
+        const x = round1(p.x + Math.cos(a) * rad);
+        const z = round1(p.z + Math.sin(a) * rad);
+        if (!blocked(x, z, r)) {
+          const dx = x - p.x;
+          const dz = z - p.z;
+          p.x = x;
+          p.z = z;
+          // Keep a drone's patrol route the same shape.
+          const e = p as { patrolX?: number; patrolZ?: number };
+          if (typeof e.patrolX === 'number') e.patrolX = round1(e.patrolX + dx);
+          if (typeof e.patrolZ === 'number') e.patrolZ = round1(e.patrolZ + dz);
+          return;
+        }
+      }
+    }
+  };
+  for (const l of cfg.loot) fix(l, 0.8);
+  for (const e of cfg.enemies) fix(e, e.kind === 'turret' ? 0.8 : 0.7);
+  for (const p of cfg.powerups ?? []) fix(p, 0.6);
+}
+
 /** Flips a level front-to-back (z → -z) including movement directions. */
 function mirrorLevelZ(cfg: LevelConfig): void {
   const flip = (o: unknown): void => {
@@ -748,6 +787,7 @@ for (let levelNum = 31; levelNum <= 100; levelNum++) {
   // The generator has 7 floor plans (+1 boss plan). Mirror every other cycle front-to-back so no two
   // levels share a layout (previously e.g. levels 40/50 and 80/90 were identical).
   const mirror = posInSector === 9 ? sectorIdx % 2 === 1 : Math.floor((levelNum - 31) / 7) % 2 === 1;
+  resolveWallOverlaps(built.config);
   if (mirror) mirrorLevelZ(built.config);
   EXPANSION_LEVELS.push(built.config);
   EXPANSION_LEVEL_META[built.config.id] = built.meta;
