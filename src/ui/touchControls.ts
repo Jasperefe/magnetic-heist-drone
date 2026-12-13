@@ -17,7 +17,8 @@ export class TouchControls {
   private held = new Set<string>();
   private stickId: number | null = null;
   private center = { x: 0, y: 0 };
-  private visible = false;
+  // Starts true so the constructor's setVisible(false) really hides the controls.
+  private visible = true;
 
   static shouldUse(): boolean {
     if (window.pillowfort?.gamepad) return false;

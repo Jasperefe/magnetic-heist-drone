@@ -22226,7 +22226,8 @@ var TouchControls = class {
     this.held = /* @__PURE__ */ new Set();
     this.stickId = null;
     this.center = { x: 0, y: 0 };
-    this.visible = false;
+    // Starts true so the constructor's setVisible(false) really hides the controls.
+    this.visible = true;
     this.root = document.createElement("div");
     this.root.className = "touch-controls";
     this.root.innerHTML = `
