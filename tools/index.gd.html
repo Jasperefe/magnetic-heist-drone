@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+  <title>Magnetic Heist Drone</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // GameDistribution HTML5 SDK — loaded once, in <head>, as GD requires.
+    window["GD_OPTIONS"] = {
+      gameId: "8b060b00a80044ca889b8a0fa2d2ac6a",
+      onEvent: function (event) {
+        // Forwarded to the game's ad layer (src/ads.ts): pause/mute on SDK_GAME_PAUSE,
+        // resume on SDK_GAME_START, grant rewards on SDK_REWARDED_WATCH_COMPLETE.
+        if (window.__mhdAdEvent) window.__mhdAdEvent(event.name);
+      }
+    };
+    (function (d, s, id) {
+      var js, fjs = d.getElementsByTagName(s)[0];
+      if (d.getElementById(id)) return;
+      js = d.createElement(s);
+      js.id = id;
+      js.src = "https://html5.api.gamedistribution.com/main.min.js";
+      fjs.parentNode.insertBefore(js, fjs);
+    })(document, "script", "gamedistribution-jssdk");
+  </script>
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+    <div id="hud-overlay"></div>
+  </div>
+  <script type="module" src="dist/bundle.js"></script>
+</body>
+</html>

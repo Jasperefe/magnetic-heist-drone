@@ -19,6 +19,43 @@ export interface HudCallbacks {
   onSelectLevel: (levelId: string) => void;
   onDismissGuide: () => void;
   onLanguageChange?: () => void;
+  /** A reward-ad button was tapped. */
+  onReward?: (kind: RewardKind, arg?: string) => void;
+  onClaimDaily?: () => void;
+  /** Live ad/reward state for rendering reward buttons. */
+  getAdState?: () => AdUiState;
+}
+
+export type RewardKind =
+  | 'revive'
+  | 'time'
+  | 'double'
+  | 'keepLoot'
+  | 'skip'
+  | 'powerPack'
+  | 'cash'
+  | 'freeUpgrade'
+  | 'skinAd'
+  | 'dailyDouble';
+
+export interface AdUiState {
+  enabled: boolean;
+  doubleUsed: boolean;
+  keepUsed: boolean;
+  powerPackPending: boolean;
+  skipAvailable: boolean;
+  dailyDay: number | null;
+  dailyAmount: number;
+  dailyNextDay: number;
+  adCash: number;
+  cashAdReady: boolean;
+  freeUpgradesLeft: number;
+}
+
+const PLAY_ICON = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></svg>';
+
+function rewardBtn(kind: RewardKind, label: string, arg = '', extraClass = ''): string {
+  return `<button class="btn-reward ${extraClass}" data-reward="${kind}" data-arg="${arg}">${PLAY_ICON}<span>${label}</span></button>`;
 }
 
 import { getCampaignPack } from '../i18n/campaignI18n';
@@ -522,6 +559,26 @@ export class HudOverlay {
     }
 
     if (screen === 'title') {
+      const ad = this.cb.getAdState?.();
+      let dailyHtml = '';
+      if (ad && ad.dailyDay !== null) {
+        dailyHtml = `
+          <div class="toy-plate interactive daily-card">
+            <div class="daily-info">
+              <div class="daily-title">🎁 ${t('dailyTitle')}</div>
+              <div class="daily-sub">${t('dailyDay', { n: ad.dailyDay })}</div>
+            </div>
+            <div class="daily-btns">
+              <button class="btn-green" data-act="daily">${t('dailyClaim', { c: ad.dailyAmount.toLocaleString() })}</button>
+              ${ad.enabled ? rewardBtn('dailyDouble', t('dailyDouble', { c: (ad.dailyAmount * 2).toLocaleString() }), '', 'gold') : ''}
+            </div>
+          </div>`;
+      }
+      const packHtml = ad?.enabled
+        ? ad.powerPackPending
+          ? `<span class="pack-ready inline">⚡ ${t('powerPackReady')}</span>`
+          : rewardBtn('powerPack', t('rwPowerPack'))
+        : '';
       this.root.innerHTML = `
         <div class="title-screen">
           <div class="title-header">
@@ -537,6 +594,7 @@ export class HudOverlay {
           </div>
 
           <div class="title-actions-bar">
+            ${dailyHtml}
             <div class="toy-plate interactive title-dock">
               <div class="title-target-info">
                 <div style="font-family:var(--font-display);font-weight:700;font-size:11px;color:#fde047;letter-spacing:0.06em;">${t('activeTarget')}</div>
@@ -547,6 +605,7 @@ export class HudOverlay {
                 <button class="btn-cyan" data-act="missions">${t('missions')} (${unlockedCount}/${HEIST_LEVELS.length})</button>
                 <button class="btn-arena" data-act="arena">${t('fightArena')}</button>
                 <button class="btn-heist" data-act="garage">${t('garageSkins')}</button>
+                ${packHtml}
               </div>
             </div>
             <div class="toy-plate controls-strip">
@@ -615,6 +674,23 @@ export class HudOverlay {
         : s.arena
         ? t('arenaComplete')
         : t('heistFailed');
+      const ad = this.cb.getAdState?.();
+      const banked = s.bankedCash ?? s.totalEarned;
+      const keptNote =
+        !s.won && !s.arena && !s.endless && banked < s.totalEarned
+          ? `<div class="kept-note">${t('keptHalf', { c: banked.toLocaleString() })}</div>`
+          : '';
+      const rewards: string[] = [];
+      if (ad?.enabled) {
+        if (s.canRevive) rewards.push(rewardBtn('revive', s.arena ? t('rwReviveArena') : t('rwRevive'), '', 'hot'));
+        if (s.canAddTime) rewards.push(rewardBtn('time', t('rwTime', { n: 20 }), '', 'hot'));
+        if (s.won && banked > 0 && !ad.doubleUsed) rewards.push(rewardBtn('double', t('rwDouble', { c: banked.toLocaleString() }), '', 'gold'));
+        if (!s.won && banked < s.totalEarned && !ad.keepUsed)
+          rewards.push(rewardBtn('keepLoot', t('rwKeepLoot', { c: (s.totalEarned - banked).toLocaleString() }), '', 'gold'));
+        if (ad.skipAvailable) rewards.push(rewardBtn('skip', t('rwSkip')));
+        if (!ad.powerPackPending) rewards.push(rewardBtn('powerPack', t('rwPowerPack')));
+      }
+      const packReady = ad?.enabled && ad.powerPackPending ? `<div class="pack-ready">⚡ ${t('powerPackReady')}</div>` : '';
       this.root.innerHTML = `
         <div class="modal-wrap">
           <div class="toy-plate-light modal-panel" style="max-width:540px;">
@@ -648,8 +724,11 @@ export class HudOverlay {
               <span>${t('timeBonusLine')}</span>
               <span style="font-family:var(--font-display);font-weight:700;color:#16a34a;">+$${s.timeBonus.toLocaleString()}</span>
               <span class="summary-total">${t('totalHaul')}</span>
-              <span class="summary-total">+$${s.totalEarned.toLocaleString()}</span>
+              <span class="summary-total">+$${banked.toLocaleString()}</span>
             </div>
+            ${keptNote}
+            ${rewards.length ? `<div class="reward-row">${rewards.join('')}</div>` : ''}
+            ${packReady}
             <div class="summary-actions">
               <button class="btn-ghost" data-act="title">${t('mainMenu')}</button>
               <button class="btn-heist" data-act="garage">${t('upgradesBtn')}</button>
@@ -675,6 +754,7 @@ export class HudOverlay {
         audio.play('ui_click');
         this.cb.onNextMission();
       });
+      this.bindRewardButtons();
       return;
     }
 
@@ -801,6 +881,31 @@ export class HudOverlay {
       audio.play('ui_click');
       this.cb.onTogglePause();
     });
+  }
+
+  private bindRewardButtons(): void {
+    this.root.querySelectorAll<HTMLButtonElement>('[data-reward]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        audio.play('ui_click');
+        btn.disabled = true;
+        this.cb.onReward?.(btn.dataset.reward as RewardKind, btn.dataset.arg || undefined);
+      });
+    });
+    this.root.querySelector('[data-act="daily"]')?.addEventListener('click', () => {
+      audio.play('cash');
+      this.cb.onClaimDaily?.();
+    });
+  }
+
+  /** Short floating message (reward received, no ad available, …). */
+  toast(msg: string, good = true): void {
+    const el = document.createElement('div');
+    el.className = `hud-toast ${good ? 'good' : 'bad'}`;
+    el.textContent = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.classList.add('out'), 2200);
+    setTimeout(() => el.remove(), 2700);
   }
 
   private renderMissionsModal(save: SaveData): string {
@@ -933,6 +1038,7 @@ export class HudOverlay {
   }
 
   private renderGarageModal(save: SaveData): string {
+    const ad = this.cb.getAdState?.();
     const upgradeCards = UPGRADES.map((u) => {
       const lvl = save.upgrades[u.key] ?? 1;
       const maxed = lvl >= u.maxLevel;
@@ -957,6 +1063,11 @@ export class HudOverlay {
             <button class="btn-cyan" style="width:100%;" data-upgrade="${u.key}" ${canBuy ? '' : 'disabled'}>
               ${maxed ? t('maxedOut') : t('upgradeCost', { c: cost.toLocaleString() })}
             </button>
+            ${
+              ad?.enabled && !maxed && !canBuy && ad.freeUpgradesLeft > 0
+                ? rewardBtn('freeUpgrade', t('rwFreeUpgrade', { n: ad.freeUpgradesLeft }), u.key, 'small')
+                : ''
+            }
           </div>
         </div>
       `;
@@ -999,9 +1110,16 @@ export class HudOverlay {
             <div class="card-name">${sLoc.name}</div>
             <div class="card-desc">${sLoc.desc}</div>
           </div>
-          <button class="${equipped ? 'btn-ghost' : 'btn-heist'}" style="width:100%;padding:9px 12px;font-size:14px;" data-skin="${sk.id}" ${unlocked || canBuy ? '' : 'disabled'}>
-            ${equipped ? t('equipped') : unlocked ? t('equipShell') : t('unlockSkin', { c: sk.cost.toLocaleString() })}
-          </button>
+          <div class="skin-btns">
+            <button class="${equipped ? 'btn-ghost' : 'btn-heist'}" style="width:100%;padding:9px 12px;font-size:14px;" data-skin="${sk.id}" ${unlocked || canBuy ? '' : 'disabled'}>
+              ${equipped ? t('equipped') : unlocked ? t('equipShell') : t('unlockSkin', { c: sk.cost.toLocaleString() })}
+            </button>
+            ${
+              ad?.enabled && !unlocked && sk.adViews
+                ? rewardBtn('skinAd', t('rwSkinAds', { a: save.adSkinProgress[sk.id] ?? 0, b: sk.adViews }), sk.id, 'small')
+                : ''
+            }
+          </div>
         </div>
       `;
     }).join('');
@@ -1020,6 +1138,11 @@ export class HudOverlay {
             </div>
           </div>
           <div class="modal-scroll">
+            ${
+              ad?.enabled && ad.cashAdReady
+                ? `<div class="card-tag">${t('rewardsTitle')}</div><div class="reward-row garage">${rewardBtn('cash', t('rwCash', { c: ad.adCash.toLocaleString() }), '', 'gold')}</div>`
+                : ''
+            }
             <div class="card-tag">${t('hardwareUpgrades')}</div>
             <div class="upgrades-grid">${upgradeCards}</div>
             <div class="card-tag" style="margin-top:4px;">${t('tacticalPerks')}</div>
@@ -1097,9 +1220,11 @@ export class HudOverlay {
       audio.play('ui_click');
       this.cb.onToggleMute();
     });
+    this.bindRewardButtons();
   }
 
   private bindModalButtons(save: SaveData): void {
+    this.bindRewardButtons();
     this.root.querySelector('[data-close-modal]')?.addEventListener('click', () => {
       audio.play('ui_click');
       this.modal = 'none';

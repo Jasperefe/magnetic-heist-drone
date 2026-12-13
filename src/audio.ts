@@ -179,6 +179,17 @@ class AudioManager {
     }
   }
 
+  /** Silences everything while an ad plays, then restores the player's own mute setting. */
+  setAdMute(on: boolean): void {
+    Howler.mute(on || this.muted);
+    if (on) this.setMagneticHum(false);
+    const ctx = Howler.ctx;
+    if (ctx) {
+      if (on && ctx.state === 'running') void ctx.suspend();
+      else if (!on && ctx.state === 'suspended' && this.unlocked) void ctx.resume();
+    }
+  }
+
   setMuted(mute: boolean): void {
     this.muted = mute;
     Howler.mute(mute);

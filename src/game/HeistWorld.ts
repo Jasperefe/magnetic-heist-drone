@@ -23,6 +23,7 @@ import {
   type BlockyCloud,
 } from './blockTextures';
 import { getPlayerStats } from './meta';
+import { arenaTitanCash, arenaWaveClearCash, EXTRA_TIME_SEC, levelPayoutScale, POWER_PACK_SEC, REVIVE_ARMOR_RATIO, survivalSafeCash } from './economy';
 import type {
   ActivePowerupSnap,
   BossConfig,
@@ -282,6 +283,12 @@ export class HeistWorld {
   private currentLevel: LevelConfig;
   private levelIndex = 0;
   public screen: GameScreen = 'title';
+  /** Flattens the campaign loot curve (see economy.ts). */
+  private payoutScale = 1;
+  /** Why the last run ended in failure, for the revive / extra-time reward ads. */
+  private lastFailKind: 'armor' | 'time' | null = null;
+  private revivesUsed = 0;
+  private timeExtensionsUsed = 0;
   private armor = 100;
   private maxArmor = 100;
   private timeRemaining = 60;
@@ -686,6 +693,10 @@ export class HeistWorld {
   loadLevel(levelId: string, nextScreen: GameScreen): void {
     this.currentLevel = getLevelById(levelId);
     this.levelIndex = Math.max(0, HEIST_LEVELS.findIndex((l) => l.id === this.currentLevel.id));
+    this.payoutScale = levelPayoutScale(this.currentLevel, this.levelIndex);
+    this.lastFailKind = null;
+    this.revivesUsed = 0;
+    this.timeExtensionsUsed = 0;
     this.screen = nextScreen;
     const stats = getPlayerStats(this.save);
 
@@ -2350,6 +2361,7 @@ export class HeistWorld {
       this.timeRemaining -= subDt;
       if (this.timeRemaining <= 0) {
         this.timeRemaining = 0;
+        this.lastFailKind = 'time';
         this.finishRun(false, t('reasonTime'));
         break;
       }
@@ -2661,7 +2673,7 @@ export class HeistWorld {
       if (this.arenaWaveCooldown <= 0) {
         this.arenaWaveCooldown = 1.45;
         const timeGain = this.wave % 3 === 0 ? 24 : 18;
-        const clearCash = 1000 + this.wave * 400;
+        const clearCash = arenaWaveClearCash(this.wave);
         this.timeRemaining = Math.min(95, this.timeRemaining + timeGain);
         this.armor = Math.min(this.maxArmor, this.armor + 20);
         this.lootCashEarned += clearCash;
@@ -2719,7 +2731,7 @@ export class HeistWorld {
         name: `ARENA TITAN MK-${Math.floor(w / 3)}`,
         armorPlates: plates,
         coreHp,
-        lootValue: 3000 + w * 400,
+        lootValue: arenaTitanCash(w),
         lootLabel: 'Titan Trophy',
       });
       audio.play('boss_warn');
@@ -3620,7 +3632,7 @@ export class HeistWorld {
         x: bx,
         z: bz,
         isTarget: false,
-        value: 1500,
+        value: 600,
         weight: 18,
         weightClass: 'heavy',
         label: boss.cfg.lootLabel,
@@ -4190,6 +4202,7 @@ export class HeistWorld {
       this.spawnPopup(dp.x, dp.y + 1.1, dp.z, t('popupOuch', { n: amount }), '#fb7185', 1.1);
     }
     if (this.armor <= 0) {
+      this.lastFailKind = 'armor';
       this.finishRun(false, t('reasonArmor'));
     }
   }
@@ -4401,7 +4414,7 @@ export class HeistWorld {
       audio.setMagneticHum(false);
     }
 
-    const payout = Math.round(l.value * (this.hasPerk('cashBroker') ? 1.25 : 1));
+    const payout = Math.round(l.value * this.payoutScale * (this.hasPerk('cashBroker') ? 1.25 : 1));
     this.lootCashEarned += payout;
     this.runCash += payout;
     this.spawnBrickShatter(lp.x, 1.2, lp.z, [0x22c55e, 0x4ade80, 0xfacc15, 0xffffff], 16);
@@ -4450,7 +4463,7 @@ export class HeistWorld {
       x: spot.x,
       z: spot.z,
       isTarget: true,
-      value: 2800 + this.wave * 600,
+      value: survivalSafeCash(this.wave),
       weight: Math.min(26, pick.weight),
       weightClass: 'heavy',
       label: pick.label,
@@ -5124,6 +5137,55 @@ export class HeistWorld {
         tetheredLabel: this.tetheredLoot ? this.tetheredLoot.label : null,
       },
     };
+  }
+
+  /** Which "continue" reward ads the just-finished run may offer. */
+  getContinueOptions(): { canRevive: boolean; canAddTime: boolean; failKind: 'armor' | 'time' | null } {
+    const ended = this.screen === 'gameover';
+    const kind = ended ? this.lastFailKind : null;
+    return {
+      failKind: kind,
+      canRevive: kind === 'armor' && this.revivesUsed === 0,
+      canAddTime: kind === 'time' && this.timeExtensionsUsed === 0 && !this.currentLevel.isArena,
+    };
+  }
+
+  /** Resumes a failed run after a reward ad: revive with half armor, or add extra time. */
+  continueRun(kind: 'revive' | 'time'): boolean {
+    const opts = this.getContinueOptions();
+    if (kind === 'revive' && !opts.canRevive) return false;
+    if (kind === 'time' && !opts.canAddTime) return false;
+    if (kind === 'revive') {
+      this.revivesUsed++;
+      this.armor = Math.max(1, Math.round(this.maxArmor * (this.currentLevel.isArena ? 1 : REVIVE_ARMOR_RATIO)));
+      this.invulnTimer = 2.5;
+      this.powerupTimers.shield = Math.max(this.powerupTimers.shield, 4);
+      this.showBanner(t('bannerRevived'));
+    } else {
+      this.timeExtensionsUsed++;
+      this.timeRemaining = EXTRA_TIME_SEC;
+      this.showBanner(t('bannerTimeAdded', { n: EXTRA_TIME_SEC }));
+    }
+    this.lastFailKind = null;
+    // A failed run banks nothing in the world itself; main.ts reverses what it banked.
+    this.screen = 'playing';
+    audio.play('combo');
+    return true;
+  }
+
+  /** Reward ad "Power Pack": Overcharge Magnet + Energy Shield + Turbo, and a cracked boss plate. */
+  grantPowerPack(): void {
+    this.powerupTimers.magnet = Math.max(this.powerupTimers.magnet, POWER_PACK_SEC);
+    this.powerupTimers.shield = Math.max(this.powerupTimers.shield, POWER_PACK_SEC);
+    this.powerupTimers.turbo = Math.max(this.powerupTimers.turbo, POWER_PACK_SEC);
+    this.boostEnergy = 1;
+    this.boostLockout = false;
+    if (this.boss && !this.boss.defeated) {
+      const bp = this.boss.rb.translation();
+      this.damageBoss(1, bp.x, bp.z, true);
+    }
+    this.showBanner(t('bannerPowerPack'));
+    audio.play('combo');
   }
 
   getCurrentLevelId(): string {

@@ -28,6 +28,11 @@ export const DEFAULT_SAVE: SaveData = {
   arenaBestScore: 0,
   arenaBestWave: 0,
   muted: false,
+  adSkinProgress: {},
+  dailyLastDay: 0,
+  dailyStreak: 0,
+  freeUpgradeDay: 0,
+  freeUpgradesUsed: 0,
 };
 
 export interface UpgradeInfo {
@@ -110,28 +115,28 @@ export const PERKS: PerkInfo[] = [
     id: 'blastGuard',
     name: 'Blast Shielding',
     desc: 'Immune to your own barrel explosions & -25% Boss shockwave damage.',
-    cost: 2200,
+    cost: 8000,
     accent: '#f97316',
   },
   {
     id: 'portalVortex',
     name: 'Portal Vortex',
     desc: 'Expands Extraction Portal capture radius & pulls nearby loot inward.',
-    cost: 3000,
+    cost: 15000,
     accent: '#22c55e',
   },
   {
     id: 'comboMaster',
     name: 'Combo Overdrive',
     desc: 'Extends smash combo timer by +50% & grants +25% bonus combo cash.',
-    cost: 3500,
+    cost: 24000,
     accent: '#ec4899',
   },
   {
     id: 'cashBroker',
     name: 'Heist Broker',
     desc: 'Boosts all extracted loot values and smash cash rewards by +25%.',
-    cost: 4500,
+    cost: 36000,
     accent: '#eab308',
   },
 ];
@@ -141,6 +146,8 @@ export interface SkinInfo {
   name: string;
   desc: string;
   cost: number;
+  /** If set, the skin can also be unlocked by watching this many reward ads. */
+  adViews?: number;
   swatch: string;
 }
 
@@ -156,49 +163,51 @@ export const SKINS: SkinInfo[] = [
     id: 'cyberpunk',
     name: 'Cyberpunk Neon',
     desc: 'Obsidian stealth frame laced with glowing magenta plasma coils & neon ring.',
-    cost: 1500,
+    cost: 3000,
     swatch: '#ec4899',
   },
   {
     id: 'crimson',
     name: 'Crimson Striker',
     desc: 'Anodized racing-red hull with blazing solar rotor discs & ember trail.',
-    cost: 2500,
+    cost: 7000,
+    adViews: 3,
     swatch: '#ef4444',
   },
   {
     id: 'skull',
     name: 'Golden Skull',
     desc: '24-karat sculpted gold cranium shell with crimson targeting optics.',
-    cost: 4000,
+    cost: 12000,
     swatch: '#fbbf24',
   },
   {
     id: 'arctic',
     name: 'Arctic Cryo',
     desc: 'Glacier-white chassis with crystalline cyan halo & frost-spark trail.',
-    cost: 5500,
+    cost: 20000,
+    adViews: 5,
     swatch: '#38bdf8',
   },
   {
     id: 'ufo',
     name: 'UFO Saucer',
     desc: 'Sleek extraterrestrial disc with emerald tractor emitters.',
-    cost: 7500,
+    cost: 32000,
     swatch: '#34d399',
   },
   {
     id: 'phantom',
     name: 'Void Phantom',
     desc: 'Obsidian skull frame orbited by dual counter-spinning violet energy rings.',
-    cost: 9500,
+    cost: 50000,
     swatch: '#a855f7',
   },
   {
     id: 'quantum',
     name: 'Quantum Nova',
     desc: 'Solar-gold alien saucer with dual gyroscope plasma rings & starlight trail.',
-    cost: 12500,
+    cost: 80000,
     swatch: '#10b981',
   },
 ];
@@ -216,7 +225,9 @@ const VALID_SKIN_IDS: SkinId[] = [
 const VALID_PERK_IDS: PerkId[] = ['blastGuard', 'portalVortex', 'comboMaster', 'cashBroker'];
 
 export function getUpgradeCost(info: UpgradeInfo, currentLevel: number): number {
-  return info.baseCost + (currentLevel - 1) * info.costStep;
+  // Each level costs ~2.1x the previous one (was a flat +base per level, far too cheap).
+  void info.costStep;
+  return Math.round((info.baseCost * Math.pow(2.1, Math.max(0, currentLevel - 1))) / 50) * 50;
 }
 
 export function getPlayerStats(save: SaveData) {
@@ -344,7 +355,26 @@ export function hydrateSave(raw: unknown): SaveData {
     arenaBestScore: Number.isFinite(r.arenaBestScore) ? Math.max(0, Number(r.arenaBestScore)) : 0,
     arenaBestWave: Number.isFinite(r.arenaBestWave) ? Math.max(0, Number(r.arenaBestWave)) : 0,
     muted: Boolean(r.muted),
+    adSkinProgress: hydrateAdProgress(r.adSkinProgress),
+    dailyLastDay: finiteInt(r.dailyLastDay),
+    dailyStreak: Math.min(7, finiteInt(r.dailyStreak)),
+    freeUpgradeDay: finiteInt(r.freeUpgradeDay),
+    freeUpgradesUsed: finiteInt(r.freeUpgradesUsed),
   };
+}
+
+function finiteInt(v: unknown): number {
+  return Number.isFinite(v) ? Math.max(0, Math.floor(Number(v))) : 0;
+}
+
+function hydrateAdProgress(v: unknown): Partial<Record<SkinId, number>> {
+  const out: Partial<Record<SkinId, number>> = {};
+  if (v && typeof v === 'object') {
+    for (const [k, n] of Object.entries(v as Record<string, unknown>)) {
+      if (VALID_SKIN_IDS.includes(k as SkinId)) out[k as SkinId] = finiteInt(n);
+    }
+  }
+  return out;
 }
 
 export class MetaStore {
@@ -407,6 +437,63 @@ export class MetaStore {
     this.data.equippedSkin = id;
     void this.saveNow();
     return true;
+  }
+
+  addCash(amount: number): void {
+    this.data.cash += Math.max(0, Math.round(amount));
+    void this.saveNow();
+  }
+
+  /** Counts one reward-ad view toward an ad-unlockable skin; unlocks & equips it when complete. */
+  addSkinAdView(id: SkinId): 'progress' | 'unlocked' | false {
+    const info = SKINS.find((s) => s.id === id);
+    if (!info?.adViews || this.data.unlockedSkins.includes(id)) return false;
+    const n = (this.data.adSkinProgress[id] ?? 0) + 1;
+    this.data.adSkinProgress[id] = n;
+    if (n >= info.adViews) {
+      this.data.unlockedSkins.push(id);
+      this.data.equippedSkin = id;
+      void this.saveNow();
+      return 'unlocked';
+    }
+    void this.saveNow();
+    return 'progress';
+  }
+
+  freeUpgradesLeft(today: number, perDay: number): number {
+    if (this.data.freeUpgradeDay !== today) return perDay;
+    return Math.max(0, perDay - this.data.freeUpgradesUsed);
+  }
+
+  /** Raises an upgrade one level for free (reward ad). */
+  grantFreeUpgrade(key: UpgradeKey, today: number, perDay: number): boolean {
+    const info = UPGRADES.find((u) => u.key === key);
+    if (!info) return false;
+    const lvl = this.data.upgrades[key] ?? 1;
+    if (lvl >= info.maxLevel || this.freeUpgradesLeft(today, perDay) <= 0) return false;
+    if (this.data.freeUpgradeDay !== today) {
+      this.data.freeUpgradeDay = today;
+      this.data.freeUpgradesUsed = 0;
+    }
+    this.data.freeUpgradesUsed++;
+    this.data.upgrades[key] = lvl + 1;
+    void this.saveNow();
+    return true;
+  }
+
+  /** Daily bonus state for `today`: which streak day is claimable, or null if already claimed. */
+  dailyBonusDay(today: number): number | null {
+    if (this.data.dailyLastDay === today) return null;
+    const continues = this.data.dailyLastDay === today - 1;
+    return continues ? Math.min(7, this.data.dailyStreak + 1) : 1;
+  }
+
+  claimDaily(today: number, amount: number): void {
+    const day = this.dailyBonusDay(today);
+    if (day === null) return;
+    this.data.dailyStreak = day;
+    this.data.dailyLastDay = today;
+    this.addCash(amount);
   }
 
   dispose(): void {

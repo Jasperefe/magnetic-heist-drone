@@ -1,4 +1,5 @@
 import type { PerkId, PowerupType, SkinId, UpgradeKey } from '../types';
+import { AD_STRINGS } from './adTranslations';
 import {
   EXTRA_POWERUP_LABELS,
   EXTRA_SKIN_I18N,
@@ -1903,7 +1904,8 @@ const UI_STRINGS: Record<LangCode, Record<string, string>> = {
 export function t(key: string, params?: Record<string, string | number>): string {
   const dict = UI_STRINGS[currentLang] ?? UI_STRINGS.en;
   const gDict = GARAGE_UI_STRINGS[currentLang] ?? GARAGE_UI_STRINGS.en;
-  let str = dict[key] ?? gDict[key] ?? UI_STRINGS.en[key] ?? GARAGE_UI_STRINGS.en[key] ?? key;
+  const aDict = AD_STRINGS[currentLang] ?? AD_STRINGS.en;
+  let str = dict[key] ?? gDict[key] ?? aDict[key] ?? UI_STRINGS.en[key] ?? GARAGE_UI_STRINGS.en[key] ?? AD_STRINGS.en[key] ?? key;
   if (params) {
     for (const [k, v] of Object.entries(params)) {
       str = str.replaceAll(`{${k}}`, String(v));

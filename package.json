@@ -1,0 +1,21 @@
+{
+  "name": "magnetic-heist-drone",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "build:gd": "node tools/build.mjs gd",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "howler": "2.2.4",
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "@types/howler": "^2.2.13",
+    "@types/three": "^0.187.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

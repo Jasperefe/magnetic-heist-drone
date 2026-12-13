@@ -140,6 +140,14 @@ export interface SaveData {
   arenaBestScore: number;
   arenaBestWave: number;
   muted: boolean;
+  /** Reward-ad views counted toward skins that can be unlocked by watching ads. */
+  adSkinProgress: Partial<Record<SkinId, number>>;
+  /** Daily bonus: last claimed local day stamp and current streak (1..7). */
+  dailyLastDay: number;
+  dailyStreak: number;
+  /** Free upgrades (reward ad) used on `freeUpgradeDay`. */
+  freeUpgradeDay: number;
+  freeUpgradesUsed: number;
 }
 
 export interface RunSummary {
@@ -159,6 +167,12 @@ export interface RunSummary {
   destructionCount: number;
   maxCombo: number;
   newlyUnlockedLevelTitle?: string | null;
+  /** Cash actually added to the bank for this run (50% on a failed campaign heist). */
+  bankedCash?: number;
+  /** Why a run failed, so the summary can offer the matching reward ad. */
+  failKind?: 'armor' | 'time' | null;
+  canRevive?: boolean;
+  canAddTime?: boolean;
 }
 
 export interface WorldPopupSnap {
