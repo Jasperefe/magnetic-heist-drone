@@ -24,6 +24,17 @@ import type { UpgradeKey, SkinId } from './types';
 
 const LANG_PLATFORM_KEY = 'magnetic_heist_lang';
 
+declare global {
+  interface Window {
+    __mhdLoading?: { set: (v: number) => void; done: () => void; fail: (msg?: string) => void };
+  }
+}
+
+// Loading screen progress (index.html): 0–30% while the code downloads, 30–92% for models/textures.
+THREE.DefaultLoadingManager.onProgress = (_url, loaded, total) => {
+  if (total > 0) window.__mhdLoading?.set(0.3 + 0.62 * (loaded / total));
+};
+
 async function bootstrap(): Promise<void> {
   const canvas = document.getElementById('game-canvas') as HTMLCanvasElement | null;
   const overlayEl = document.getElementById('hud-overlay');
@@ -394,6 +405,11 @@ async function bootstrap(): Promise<void> {
     touch?.setVisible(world.screen === 'playing' && !hud.isModalOpen());
   };
   requestAnimationFrame(loop);
+  // Hide the loading screen once the first frame (title screen) has been drawn.
+  requestAnimationFrame(() => requestAnimationFrame(() => window.__mhdLoading?.done()));
 }
 
-void bootstrap();
+bootstrap().catch((err) => {
+  console.error(err);
+  window.__mhdLoading?.fail();
+});

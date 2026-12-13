@@ -13404,44 +13404,6 @@ var HEIST_LEVELS = [
     ]
   },
   {
-    id: "bank_2",
-    title: "Bank Vault: Reserve Core",
-    subtitle: "Twin laser gates, explosive barrels & turrets guard the Reserve Safe & Armored Van.",
-    theme: "bank",
-    durationSec: 68,
-    arenaWidth: 40,
-    arenaDepth: 28,
-    spawn: { x: -14, z: 0 },
-    portal: { x: -15, z: 9.5 },
-    walls: [
-      { x: -4, z: -9.5, w: 1.5, h: 3.2, d: 9, kind: "solid" },
-      { x: -4, z: 9.5, w: 1.5, h: 3.2, d: 9, kind: "solid" },
-      { x: 6.5, z: -9.5, w: 1.5, h: 3.2, d: 9, kind: "cracked" },
-      { x: 6.5, z: 9.5, w: 1.5, h: 3.2, d: 9, kind: "cracked" },
-      { x: 12, z: 0, w: 7, h: 2.4, d: 0.45, kind: "glass" }
-    ],
-    loot: [
-      { type: "safe", x: 14, z: -8.5, isTarget: true, value: 3500, weight: 19, weightClass: "heavy", label: "North Safe" },
-      { type: "armored_vehicle", x: 14, z: 8.5, isTarget: true, value: 3800, weight: 20, weightClass: "heavy", label: "Armored Van" },
-      { type: "gold_stack", x: 1.5, z: -8.5, value: 900, weight: 8, weightClass: "medium", label: "Gold Stack" },
-      { type: "gold_stack", x: 1.5, z: 8.5, value: 900, weight: 8, weightClass: "medium", label: "Gold Stack" },
-      { type: "explosive_barrel", x: 4, z: -10.5, value: 250, weight: 2.8, weightClass: "light", label: "Boom Barrel" },
-      { type: "explosive_barrel", x: 4, z: 10.5, value: 250, weight: 2.8, weightClass: "light", label: "Boom Barrel" },
-      { type: "cash_register", x: -9.5, z: -5.5, value: 450, weight: 2.6, weightClass: "light", label: "Cash Register" },
-      { type: "trash_can", x: -10.5, z: 4, value: 150, weight: 1.6, weightClass: "light", label: "Steel Bin" }
-    ],
-    lasers: [
-      { x1: -4, z1: -4.8, x2: -4, z2: 4.8, generatorX: -7.5, generatorZ: -8.5 },
-      { x1: 6.5, z1: -4.8, x2: 6.5, z2: 4.8, generatorX: 3, generatorZ: 0 }
-    ],
-    enemies: [
-      { kind: "turret", x: 11, z: -3.5 },
-      { kind: "turret", x: 11, z: 4 },
-      { kind: "drone", x: 1.5, z: 0, patrolX: 1.5, patrolZ: -9.5 },
-      { kind: "drone", x: 15.5, z: -3, patrolX: 15.5, patrolZ: 4.5 }
-    ]
-  },
-  {
     id: "museum_1",
     title: "Art Museum: Grand Gallery",
     subtitle: "Ride magnetic belts, detonate barrels & steal the Golden Winged Statue.",
@@ -13482,6 +13444,44 @@ var HEIST_LEVELS = [
       { kind: "turret", x: 13, z: 0 },
       { kind: "drone", x: 0, z: -8, patrolX: 12, patrolZ: -8 },
       { kind: "drone", x: 12, z: 8, patrolX: 0, patrolZ: 8 }
+    ]
+  },
+  {
+    id: "bank_2",
+    title: "Bank Vault: Reserve Core",
+    subtitle: "Twin laser gates, explosive barrels & turrets guard the Reserve Safe & Armored Van.",
+    theme: "bank",
+    durationSec: 68,
+    arenaWidth: 40,
+    arenaDepth: 28,
+    spawn: { x: -14, z: 0 },
+    portal: { x: -15, z: 9.5 },
+    walls: [
+      { x: -4, z: -9.5, w: 1.5, h: 3.2, d: 9, kind: "solid" },
+      { x: -4, z: 9.5, w: 1.5, h: 3.2, d: 9, kind: "solid" },
+      { x: 6.5, z: -9.5, w: 1.5, h: 3.2, d: 9, kind: "cracked" },
+      { x: 6.5, z: 9.5, w: 1.5, h: 3.2, d: 9, kind: "cracked" },
+      { x: 12, z: 0, w: 7, h: 2.4, d: 0.45, kind: "glass" }
+    ],
+    loot: [
+      { type: "safe", x: 14, z: -8.5, isTarget: true, value: 3500, weight: 19, weightClass: "heavy", label: "North Safe" },
+      { type: "armored_vehicle", x: 14, z: 8.5, isTarget: true, value: 3800, weight: 20, weightClass: "heavy", label: "Armored Van" },
+      { type: "gold_stack", x: 1.5, z: -8.5, value: 900, weight: 8, weightClass: "medium", label: "Gold Stack" },
+      { type: "gold_stack", x: 1.5, z: 8.5, value: 900, weight: 8, weightClass: "medium", label: "Gold Stack" },
+      { type: "explosive_barrel", x: 4, z: -10.5, value: 250, weight: 2.8, weightClass: "light", label: "Boom Barrel" },
+      { type: "explosive_barrel", x: 4, z: 10.5, value: 250, weight: 2.8, weightClass: "light", label: "Boom Barrel" },
+      { type: "cash_register", x: -9.5, z: -5.5, value: 450, weight: 2.6, weightClass: "light", label: "Cash Register" },
+      { type: "trash_can", x: -10.5, z: 4, value: 150, weight: 1.6, weightClass: "light", label: "Steel Bin" }
+    ],
+    lasers: [
+      { x1: -4, z1: -4.8, x2: -4, z2: 4.8, generatorX: -7.5, generatorZ: -8.5 },
+      { x1: 6.5, z1: -4.8, x2: 6.5, z2: 4.8, generatorX: 3, generatorZ: 0 }
+    ],
+    enemies: [
+      { kind: "turret", x: 11, z: -3.5 },
+      { kind: "turret", x: 11, z: 4 },
+      { kind: "drone", x: 1.5, z: 0, patrolX: 1.5, patrolZ: -9.5 },
+      { kind: "drone", x: 15.5, z: -3, patrolX: 15.5, patrolZ: 4.5 }
     ]
   },
   {
@@ -15924,6 +15924,91 @@ var MetaStore = class {
   }
 };
 
+// src/game/difficulty.ts
+function fitQuadratic(xs, ys) {
+  const n = xs.length;
+  let s0 = n, s1 = 0, s2 = 0, s3 = 0, s4 = 0, t0 = 0, t1 = 0, t2 = 0;
+  for (let k = 0; k < n; k++) {
+    const x = xs[k], y = ys[k];
+    s1 += x;
+    s2 += x * x;
+    s3 += x ** 3;
+    s4 += x ** 4;
+    t0 += y;
+    t1 += x * y;
+    t2 += x * x * y;
+  }
+  const det = (m) => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+  const A = [[s0, s1, s2], [s1, s2, s3], [s2, s3, s4]];
+  const D = det(A) || 1;
+  const a = det([[t0, s1, s2], [t1, s2, s3], [t2, s3, s4]]) / D;
+  const b = det([[s0, t0, s2], [s1, t1, s3], [s2, t2, s4]]) / D;
+  const c = det([[s0, s1, t0], [s1, s2, t1], [s2, s3, t2]]) / D;
+  return (i) => a + b * i + c * i * i;
+}
+var table = null;
+var clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+var skill = (i) => ({ ds: Math.min(7.5, i), ht: Math.pow(clamp((i - 9) / 90, 0, 1), 1.4) });
+function score(l, i, fireMul, speedMul, timeMul) {
+  const { ds, ht } = skill(i);
+  const dFire = Math.max(1.05, Math.max(1.5, 2.25 - ds * 0.1) - ht * 0.42) / fireMul;
+  const dSp = (11.2 + Math.min(4.2, ds * 0.65) + ht * 4.2) * speedMul;
+  const dLead = Math.min(0.32, Math.min(0.24, ds * 0.04) + ht * 0.08);
+  const tFire = Math.max(0.92, Math.max(1.25, 2 - ds * 0.11) - ht * 0.32) / fireMul;
+  const tSp = (12.2 + Math.min(4.5, ds * 0.65) + ht * 4.5) * speedMul;
+  const tLead = Math.min(0.4, Math.min(0.32, ds * 0.055) + ht * 0.08);
+  const burst = i >= 60 ? 3 : ds >= 4 ? 2 : 1;
+  const drone = 1 / dFire * (dSp / 11.2) * (1 + dLead) * (1 + ht * 0.4);
+  const turret = 1 / tFire * burst * 0.6 * (tSp / 12.2) * (1 + tLead);
+  const en = l.enemies ?? [];
+  const nd = en.filter((e) => e.kind === "drone").length;
+  const nt = en.filter((e) => e.kind === "turret").length;
+  const boss = l.boss ? (l.boss.armorPlates ?? 3) * (l.boss.coreHp ?? 3) * 0.25 * (1 + ht) * fireMul : 0;
+  const threat = nd * drone + nt * turret + (l.lasers?.length ?? 0) * 0.5 + boss;
+  const targets = (l.loot ?? []).filter((x) => x.isTarget).length + (l.boss ? 1 : 0);
+  const press = Math.max(1, targets) / (l.durationSec * timeMul / 60) * (1 + l.arenaWidth * l.arenaDepth / 3e3);
+  return threat * 0.6 + press * 2.2;
+}
+function build() {
+  const idx = [];
+  const raw = [];
+  HEIST_LEVELS.forEach((l, i) => {
+    if (l.endless || l.isArena) return;
+    idx.push(i);
+    raw.push(score(l, i, 1, 1, 1));
+  });
+  const fit = fitQuadratic(idx, raw);
+  let floor = 0;
+  const target = /* @__PURE__ */ new Map();
+  for (const i of idx) {
+    floor = Math.max(floor * 1 + 1e-4, fit(i));
+    target.set(i, floor);
+  }
+  return HEIST_LEVELS.map((l, i) => {
+    const { ds, ht } = skill(i);
+    if (l.endless || l.isArena) return { ds, ht, fireMul: 1, speedMul: 1, timeMul: 1 };
+    const r = (target.get(i) ?? 1) / Math.max(0.5, score(l, i, 1, 1, 1));
+    const early = i < 30;
+    const maxUp = i < 3 ? 1 : i < 10 ? 1.3 : early ? 1.8 : 1.5;
+    const minTime = i < 3 ? 1 : i < 10 ? 0.9 : early ? 0.8 : 0.85;
+    const fireMul = clamp(Math.pow(r, 0.9), early ? 0.6 : 0.75, maxUp);
+    return {
+      ds,
+      ht,
+      fireMul,
+      speedMul: 1 + (fireMul - 1) * 0.4,
+      timeMul: clamp(Math.pow(r, -0.35), minTime, early ? 1.2 : 1.15)
+    };
+  });
+}
+function difficultyFor(levelIndex, level) {
+  if (!table) table = build();
+  if (level.isArena || level.endless || levelIndex < 0 || levelIndex >= table.length) {
+    return { ds: Math.min(7.5, Math.max(0, levelIndex)), ht: 0, fireMul: 1, speedMul: 1, timeMul: 1 };
+  }
+  return table[levelIndex];
+}
+
 // src/game/levelStyles.ts
 import * as THREE3 from "three";
 var S = (s) => s;
@@ -16838,6 +16923,8 @@ var HeistWorld = class {
     this.screen = "title";
     /** Flattens the campaign loot curve (see economy.ts). */
     this.payoutScale = 1;
+    /** Smooth per-level difficulty (see difficulty.ts). */
+    this.diff = { ds: 0, ht: 0, fireMul: 1, speedMul: 1, timeMul: 1 };
     /** Why the last run ended in failure, for the revive / extra-time reward ads. */
     this.lastFailKind = null;
     this.revivesUsed = 0;
@@ -17179,6 +17266,7 @@ var HeistWorld = class {
     this.currentLevel = getLevelById(levelId);
     this.levelIndex = Math.max(0, HEIST_LEVELS.findIndex((l) => l.id === this.currentLevel.id));
     this.payoutScale = levelPayoutScale(this.currentLevel, this.levelIndex);
+    this.diff = difficultyFor(this.levelIndex, this.currentLevel);
     this.lastFailKind = null;
     this.revivesUsed = 0;
     this.timeExtensionsUsed = 0;
@@ -17218,7 +17306,7 @@ var HeistWorld = class {
     audio.setMagneticHum(false);
     this.maxArmor = stats.maxArmor;
     this.armor = stats.maxArmor;
-    this.timeRemaining = this.currentLevel.durationSec + stats.bonusTimeSec;
+    this.timeRemaining = Math.round(this.currentLevel.durationSec * this.diff.timeMul) + stats.bonusTimeSec;
     this.runCash = 0;
     this.lootCashEarned = 0;
     this.comboBonusEarned = 0;
@@ -18964,9 +19052,9 @@ var HeistWorld = class {
       if (!Number.isFinite(dDrone) || dDrone > maxRange + l.radius) continue;
       if (this.isLaserBlockingTether(dp.x, dp.z, lp.x, lp.z)) continue;
       const dCursor = Math.hypot(lp.x - this.cursorWorld.x, lp.z - this.cursorWorld.z);
-      const score = dCursor * 0.75 + dDrone * 0.45 - (l.isTarget ? 1.2 : 0);
-      if (score < bestScore) {
-        bestScore = score;
+      const score2 = dCursor * 0.75 + dDrone * 0.45 - (l.isTarget ? 1.2 : 0);
+      if (score2 < bestScore) {
+        bestScore = score2;
         best = l;
       }
     }
@@ -19431,7 +19519,7 @@ var HeistWorld = class {
     const toDz = dp.z - bp.z;
     const dist = Math.hypot(toDx, toDz) || 1;
     const desiredYaw = Math.atan2(toDx, toDz);
-    const bossTier = !this.currentLevel.isArena && this.levelIndex >= 30 ? Math.min(1, (this.levelIndex - 29) / 70) : 0;
+    const bossTier = this.currentLevel.isArena ? 0 : this.diff.ht;
     if (boss.state === "staggered") {
       boss.laserWarnMesh.visible = false;
       boss.laserBeamMesh.visible = false;
@@ -19709,8 +19797,10 @@ var HeistWorld = class {
     if (!this.droneRb) return;
     const dp = this.droneRb.translation();
     const dv = this.droneRb.linvel();
-    const diffScale = this.currentLevel.endless ? this.levelIndex + (this.wave - 1) * 0.45 : this.levelIndex;
-    const highTier = !this.currentLevel.endless && !this.currentLevel.isArena && this.levelIndex >= 30 ? Math.min(1, (this.levelIndex - 29) / 70) : 0;
+    const diffScale = this.currentLevel.endless ? this.levelIndex + (this.wave - 1) * 0.45 : this.diff.ds;
+    const highTier = this.currentLevel.endless || this.currentLevel.isArena ? 0 : this.diff.ht;
+    const fireMul = this.diff.fireMul;
+    const speedMul = this.diff.speedMul;
     for (const en of this.enemyList) {
       if (!en.alive) continue;
       if (en.staggerTimer > 0) {
@@ -19758,8 +19848,8 @@ var HeistWorld = class {
         const telegraphing = en.staggerTimer <= 0 && en.fireTimer < 0.35 && dist < fireRange;
         en.mesh.scale.setScalar(telegraphing ? 1.12 : 1);
         if (en.staggerTimer <= 0 && en.fireTimer <= 0 && dist < fireRange) {
-          en.fireTimer = Math.max(1.05, Math.max(1.5, 2.25 - diffScale * 0.1) - highTier * 0.42);
-          const pSpeed = 11.2 + Math.min(4.2, diffScale * 0.65) + highTier * 4.2;
+          en.fireTimer = Math.max(1.05, Math.max(1.5, 2.25 - diffScale * 0.1) - highTier * 0.42) / fireMul;
+          const pSpeed = (11.2 + Math.min(4.2, diffScale * 0.65) + highTier * 4.2) * speedMul;
           const lead = Math.min(0.32, Math.min(0.24, diffScale * 0.04) + highTier * 0.08);
           this.spawnProjectile(
             ep.x,
@@ -19786,7 +19876,7 @@ var HeistWorld = class {
         const telegraphing = en.fireTimer < 0.35 && dist < turretRange;
         en.mesh.scale.setScalar(telegraphing ? 1.08 : 1);
         if (en.fireTimer <= 0 && dist < turretRange) {
-          const pSpeed = 12.2 + Math.min(4.5, diffScale * 0.65) + highTier * 4.5;
+          const pSpeed = (12.2 + Math.min(4.5, diffScale * 0.65) + highTier * 4.5) * speedMul;
           this.spawnProjectile(
             ep.x,
             1.42,
@@ -19803,7 +19893,7 @@ var HeistWorld = class {
             const hasTripleBurst = !this.currentLevel.endless && !this.currentLevel.isArena && this.levelIndex >= 60;
             const hasBurst = diffScale >= 4;
             en.burstLeft = hasTripleBurst ? 2 : hasBurst ? 1 : 0;
-            en.fireTimer = Math.max(0.92, Math.max(1.25, 2 - diffScale * 0.11) - highTier * 0.32);
+            en.fireTimer = Math.max(0.92, Math.max(1.25, 2 - diffScale * 0.11) - highTier * 0.32) / fireMul;
           }
         }
       }
@@ -22369,6 +22459,9 @@ var ads = new AdManager();
 
 // src/main.ts
 var LANG_PLATFORM_KEY = "magnetic_heist_lang";
+THREE5.DefaultLoadingManager.onProgress = (_url, loaded, total) => {
+  if (total > 0) window.__mhdLoading?.set(0.3 + 0.62 * (loaded / total));
+};
 async function bootstrap() {
   const canvas2 = document.getElementById("game-canvas");
   const overlayEl = document.getElementById("hud-overlay");
@@ -22706,8 +22799,12 @@ async function bootstrap() {
     touch?.setVisible(world.screen === "playing" && !hud.isModalOpen());
   };
   requestAnimationFrame(loop);
+  requestAnimationFrame(() => requestAnimationFrame(() => window.__mhdLoading?.done()));
 }
-void bootstrap();
+bootstrap().catch((err) => {
+  console.error(err);
+  window.__mhdLoading?.fail();
+});
 /*! Bundled license information:
 
 howler/dist/howler.js:

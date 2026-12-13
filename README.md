@@ -48,6 +48,12 @@ Obsidian Black-Site, Singularity Spire, Omega Citadel — plus the Fight Arena. 
 lighting, wall colors and the scenery around the arena. Generated levels 31–100 alternate mirrored layouts,
 so no two levels share a floor plan.
 
+## Difficulty
+
+`src/game/difficulty.ts` gives every level a smoothly rising enemy skill (fire rate, bullet speed, aim) from
+level 1 to 100, then corrects each level's enemy strength and timer toward a smooth target curve, so levels
+no longer zig-zag. Levels 1–3 are never made harder than designed.
+
 ## Economy
 
 See `src/game/economy.ts`. Campaign payouts grow gently (≈$4k on level 1 → ≈$15k on level 100), upgrades cost ×2.1

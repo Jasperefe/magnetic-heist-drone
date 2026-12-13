@@ -18,6 +18,86 @@
   </script>
 </head>
 <body>
+  <!-- Loading screen (shown instantly; removed by src/main.ts when the game is ready) -->
+  <div id="mhd-loading" role="status" aria-live="polite">
+    <div class="ld-glow"></div>
+    <div class="ld-center">
+      <div class="ld-scene" aria-hidden="true">
+        <svg class="ld-drone" viewBox="0 0 220 110">
+          <g class="ld-rotor" style="transform-origin:38px 20px"><ellipse cx="38" cy="20" rx="30" ry="6" fill="#bae6fd" stroke="#0f172a" stroke-width="3"/></g>
+          <g class="ld-rotor r2" style="transform-origin:182px 20px"><ellipse cx="182" cy="20" rx="30" ry="6" fill="#bae6fd" stroke="#0f172a" stroke-width="3"/></g>
+          <rect x="34" y="20" width="8" height="18" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+          <rect x="178" y="20" width="8" height="18" fill="#334155" stroke="#0f172a" stroke-width="3"/>
+          <rect x="22" y="34" width="176" height="20" rx="6" fill="#facc15" stroke="#0f172a" stroke-width="4"/>
+          <rect x="62" y="30" width="96" height="44" rx="10" fill="#fde047" stroke="#0f172a" stroke-width="4"/>
+          <circle cx="86" cy="30" r="7" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="110" cy="30" r="7" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+          <circle cx="134" cy="30" r="7" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+          <rect x="78" y="48" width="64" height="14" rx="5" fill="#0f172a"/>
+          <circle class="ld-eye" cx="96" cy="55" r="4" fill="#22d3ee"/>
+          <circle class="ld-eye" cx="124" cy="55" r="4" fill="#22d3ee"/>
+          <path d="M92 74 h36 l-6 14 h-24 z" fill="#ef4444" stroke="#0f172a" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M96 88 v10 M124 88 v10" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="ld-beam"><i></i><i></i><i></i></div>
+        <svg class="ld-safe" viewBox="0 0 120 110">
+          <rect x="6" y="6" width="108" height="92" rx="12" fill="#64748b" stroke="#0f172a" stroke-width="5"/>
+          <rect x="18" y="18" width="84" height="68" rx="8" fill="#94a3b8" stroke="#0f172a" stroke-width="4"/>
+          <circle cx="60" cy="52" r="20" fill="#e2e8f0" stroke="#0f172a" stroke-width="4"/>
+          <g class="ld-dial" style="transform-origin:60px 52px"><path d="M60 52 L60 36" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/></g>
+          <circle cx="60" cy="52" r="5" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+          <rect x="94" y="40" width="10" height="24" rx="4" fill="#facc15" stroke="#0f172a" stroke-width="3"/>
+          <text x="60" y="104" text-anchor="middle" font-size="14" font-weight="700" fill="#facc15" font-family="sans-serif">$$$</text>
+        </svg>
+        <div class="ld-coins"><b></b><b></b><b></b><b></b></div>
+      </div>
+      <h1 class="ld-title"><span class="ld-t1">MAGNETIC</span><span class="ld-t2">HEIST DRONE</span></h1>
+      <div class="ld-bar"><div class="ld-fill" id="ld-fill"></div><div class="ld-studs"></div></div>
+      <div class="ld-label"><span id="ld-text">LOADING</span><span id="ld-pct">0%</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var words = { en: 'LOADING', es: 'CARGANDO', fr: 'CHARGEMENT', de: 'LÄDT', pt: 'CARREGANDO', it: 'CARICAMENTO', nl: 'LADEN', pl: 'ŁADOWANIE', tr: 'YÜKLENİYOR', sv: 'LADDAR', cs: 'NAČÍTÁNÍ', uk: 'ЗАВАНТАЖЕННЯ', vi: 'ĐANG TẢI', th: 'กำลังโหลด', id: 'MEMUAT', ja: 'ロード中', ko: '로딩 중', zh: '加载中', hi: 'लोड हो रहा है' };
+      var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en']);
+      for (var i = 0; i < langs.length; i++) {
+        var c = String(langs[i] || '').slice(0, 2).toLowerCase();
+        if (words[c]) { document.getElementById('ld-text').textContent = words[c]; document.documentElement.lang = c; break; }
+      }
+      var el = document.getElementById('mhd-loading');
+      var fill = document.getElementById('ld-fill');
+      var pct = document.getElementById('ld-pct');
+      var shown = 0, target = 0, finished = false, t0 = performance.now();
+      function frame() {
+        if (finished) return;
+        // While the game code downloads there is no byte count, so ease toward 30% over time.
+        var auto = 0.3 * (1 - Math.exp(-(performance.now() - t0) / 2600));
+        var goal = Math.max(target, auto);
+        shown += (goal - shown) * 0.1;
+        fill.style.width = (shown * 100).toFixed(1) + '%';
+        pct.textContent = Math.floor(shown * 100) + '%';
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+      window.__mhdLoading = {
+        set: function (v) { target = Math.max(target, Math.min(0.97, v)); },
+        done: function () {
+          if (finished) return;
+          finished = true;
+          fill.style.width = '100%';
+          pct.textContent = '100%';
+          setTimeout(function () {
+            el.classList.add('ld-out');
+            setTimeout(function () { el.remove(); }, 650);
+          }, 250);
+        },
+        fail: function (msg) {
+          pct.textContent = '';
+          document.getElementById('ld-text').textContent = msg || 'Could not load — please refresh';
+        }
+      };
+    })();
+  </script>
   <div id="game-root">
     <canvas id="game-canvas"></canvas>
     <div id="hud-overlay"></div>

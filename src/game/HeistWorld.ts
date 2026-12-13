@@ -23,6 +23,7 @@ import {
   type BlockyCloud,
 } from './blockTextures';
 import { getPlayerStats } from './meta';
+import { difficultyFor, type LevelDifficulty } from './difficulty';
 import { buildDecor, floorMaterial, LEVEL_STYLES, skyTexture, styleIdForLevel, type LevelStyle } from './levelStyles';
 import { arenaTitanCash, arenaWaveClearCash, EXTRA_TIME_SEC, levelPayoutScale, POWER_PACK_SEC, REVIVE_ARMOR_RATIO, survivalSafeCash } from './economy';
 import type {
@@ -291,6 +292,8 @@ export class HeistWorld {
   public screen: GameScreen = 'title';
   /** Flattens the campaign loot curve (see economy.ts). */
   private payoutScale = 1;
+  /** Smooth per-level difficulty (see difficulty.ts). */
+  private diff: LevelDifficulty = { ds: 0, ht: 0, fireMul: 1, speedMul: 1, timeMul: 1 };
   /** Why the last run ended in failure, for the revive / extra-time reward ads. */
   private lastFailKind: 'armor' | 'time' | null = null;
   private revivesUsed = 0;
@@ -704,6 +707,7 @@ export class HeistWorld {
     this.currentLevel = getLevelById(levelId);
     this.levelIndex = Math.max(0, HEIST_LEVELS.findIndex((l) => l.id === this.currentLevel.id));
     this.payoutScale = levelPayoutScale(this.currentLevel, this.levelIndex);
+    this.diff = difficultyFor(this.levelIndex, this.currentLevel);
     this.lastFailKind = null;
     this.revivesUsed = 0;
     this.timeExtensionsUsed = 0;
@@ -748,7 +752,7 @@ export class HeistWorld {
     // Reset stats
     this.maxArmor = stats.maxArmor;
     this.armor = stats.maxArmor;
-    this.timeRemaining = this.currentLevel.durationSec + stats.bonusTimeSec;
+    this.timeRemaining = Math.round(this.currentLevel.durationSec * this.diff.timeMul) + stats.bonusTimeSec;
     this.runCash = 0;
     this.lootCashEarned = 0;
     this.comboBonusEarned = 0;
@@ -3308,9 +3312,7 @@ export class HeistWorld {
     const dist = Math.hypot(toDx, toDz) || 1;
     const desiredYaw = Math.atan2(toDx, toDz);
 
-    const bossTier = !this.currentLevel.isArena && this.levelIndex >= 30
-      ? Math.min(1, (this.levelIndex - 29) / 70)
-      : 0;
+    const bossTier = this.currentLevel.isArena ? 0 : this.diff.ht;
 
     if (boss.state === 'staggered') {
       boss.laserWarnMesh.visible = false;
@@ -3634,11 +3636,12 @@ export class HeistWorld {
     if (!this.droneRb) return;
     const dp = this.droneRb.translation();
     const dv = this.droneRb.linvel();
-    const diffScale = this.currentLevel.endless ? this.levelIndex + (this.wave - 1) * 0.45 : this.levelIndex;
-    // Smooth high-tier escalation for Levels 31-100 (0.0 on L1-30, strictly rising 0.014 -> 1.0 on L31-100)
-    const highTier = !this.currentLevel.endless && !this.currentLevel.isArena && this.levelIndex >= 30
-      ? Math.min(1, (this.levelIndex - 29) / 70)
-      : 0;
+    // Enemy skill: smooth curve across all 100 levels plus a per-level correction (difficulty.ts).
+    // Endless keeps its own wave-based ramp.
+    const diffScale = this.currentLevel.endless ? this.levelIndex + (this.wave - 1) * 0.45 : this.diff.ds;
+    const highTier = this.currentLevel.endless || this.currentLevel.isArena ? 0 : this.diff.ht;
+    const fireMul = this.diff.fireMul;
+    const speedMul = this.diff.speedMul;
 
     for (const en of this.enemyList) {
       if (!en.alive) continue;
@@ -3695,8 +3698,8 @@ export class HeistWorld {
         const telegraphing = en.staggerTimer <= 0 && en.fireTimer < 0.35 && dist < fireRange;
         en.mesh.scale.setScalar(telegraphing ? 1.12 : 1.0);
         if (en.staggerTimer <= 0 && en.fireTimer <= 0 && dist < fireRange) {
-          en.fireTimer = Math.max(1.05, Math.max(1.5, 2.25 - diffScale * 0.1) - highTier * 0.42);
-          const pSpeed = 11.2 + Math.min(4.2, diffScale * 0.65) + highTier * 4.2;
+          en.fireTimer = Math.max(1.05, Math.max(1.5, 2.25 - diffScale * 0.1) - highTier * 0.42) / fireMul;
+          const pSpeed = (11.2 + Math.min(4.2, diffScale * 0.65) + highTier * 4.2) * speedMul;
           const lead = Math.min(0.32, Math.min(0.24, diffScale * 0.04) + highTier * 0.08);
           this.spawnProjectile(
             ep.x,
@@ -3724,7 +3727,7 @@ export class HeistWorld {
         const telegraphing = en.fireTimer < 0.35 && dist < turretRange;
         en.mesh.scale.setScalar(telegraphing ? 1.08 : 1.0);
         if (en.fireTimer <= 0 && dist < turretRange) {
-          const pSpeed = 12.2 + Math.min(4.5, diffScale * 0.65) + highTier * 4.5;
+          const pSpeed = (12.2 + Math.min(4.5, diffScale * 0.65) + highTier * 4.5) * speedMul;
           this.spawnProjectile(
             ep.x,
             1.42,
@@ -3741,7 +3744,7 @@ export class HeistWorld {
             const hasTripleBurst = !this.currentLevel.endless && !this.currentLevel.isArena && this.levelIndex >= 60;
             const hasBurst = diffScale >= 4;
             en.burstLeft = hasTripleBurst ? 2 : hasBurst ? 1 : 0;
-            en.fireTimer = Math.max(0.92, Math.max(1.25, 2.0 - diffScale * 0.11) - highTier * 0.32);
+            en.fireTimer = Math.max(0.92, Math.max(1.25, 2.0 - diffScale * 0.11) - highTier * 0.32) / fireMul;
           }
         }
       }
