@@ -15,7 +15,8 @@
         if (window.__mhdAdEvent) window.__mhdAdEvent(event.name);
       }
     };
-    (function (d, s, id) {
+    // Test mode (?ads=mock): don't load the real SDK — it only runs on GameDistribution's own sites.
+    if (!/[?&]ads=mock/.test(location.search)) (function (d, s, id) {
       var js, fjs = d.getElementsByTagName(s)[0];
       if (d.getElementById(id)) return;
       js = d.createElement(s);
