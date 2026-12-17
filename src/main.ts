@@ -401,8 +401,10 @@ async function bootstrap(): Promise<void> {
     timer.update(now);
     const dt = Math.min(0.05, timer.getDelta());
     world.step(dt, true);
-    hud.update(world.getHudSnapshot(), meta.data);
+    const snap = world.getHudSnapshot();
+    hud.update(snap, meta.data);
     touch?.setVisible(world.screen === 'playing' && !hud.isModalOpen());
+    touch?.setStatus(snap.boostRatio, snap.pulseCooldownSec, snap.pulseCooldownRatio);
   };
   requestAnimationFrame(loop);
   // Hide the loading screen once the first frame (title screen) has been drawn.

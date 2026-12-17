@@ -264,6 +264,8 @@ export class HudOverlay {
         : snap.levelTitle;
     }
 
+    // Touch layouts only show the bottom pill while something is grabbed (see body.touch-ui in style.css).
+    this.root.querySelector('.hud-bottom-center')?.classList.toggle('is-tethered', Boolean(snap.tetheredLabel));
     if (this.tetherLabelEl && this.tetherWeightEl) {
       const isCoarse = window.matchMedia?.('(pointer: coarse)')?.matches ?? false;
       if (snap.tetheredLabel) {

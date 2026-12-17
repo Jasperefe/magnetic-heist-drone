@@ -32,11 +32,12 @@ export class TouchControls {
     this.root.innerHTML = `
       <div class="tc-stick"><div class="tc-knob"></div></div>
       <div class="tc-buttons">
-        <button class="tc-btn tc-boost" data-code="Space" data-mode="hold"></button>
-        <button class="tc-btn tc-pulse" data-code="KeyK" data-mode="tap"></button>
+        <button class="tc-btn tc-boost" data-code="Space" data-mode="hold"><span class="tc-lbl"></span></button>
+        <button class="tc-btn tc-pulse" data-code="KeyK" data-mode="tap"><span class="tc-lbl"></span><span class="tc-cd"></span></button>
         <button class="tc-btn tc-magnet" data-code="KeyJ" data-mode="hold"></button>
       </div>`;
     parent.appendChild(this.root);
+    document.body.classList.add('touch-ui');
     this.base = this.root.querySelector('.tc-stick') as HTMLDivElement;
     this.knob = this.root.querySelector('.tc-knob') as HTMLDivElement;
     this.relabel();
@@ -95,8 +96,24 @@ export class TouchControls {
       if (el) el.textContent = txt;
     };
     set('.tc-magnet', t('tcMagnet'));
-    set('.tc-pulse', t('tcPulse'));
-    set('.tc-boost', t('tcBoost'));
+    set('.tc-pulse .tc-lbl', t('tcPulse'));
+    set('.tc-boost .tc-lbl', t('tcBoost'));
+  }
+
+  /** Shows boost energy as a ring on BOOST and the pulse cooldown on PULSE (replaces the desktop hint bar). */
+  setStatus(boostRatio: number, pulseCooldownSec: number, pulseCooldownRatio: number): void {
+    if (!this.visible) return;
+    const boost = this.root.querySelector<HTMLElement>('.tc-boost');
+    const pulse = this.root.querySelector<HTMLElement>('.tc-pulse');
+    const cd = this.root.querySelector<HTMLElement>('.tc-pulse .tc-cd');
+    const b = Math.max(0, Math.min(1, boostRatio));
+    if (boost) {
+      boost.style.setProperty('--fill', `${Math.round(b * 360)}deg`);
+      boost.classList.toggle('low', b < 0.28);
+    }
+    const cooling = pulseCooldownRatio > 0.01;
+    pulse?.classList.toggle('cooling', cooling);
+    if (cd) cd.textContent = cooling ? pulseCooldownSec.toFixed(1) : '';
   }
 
   setVisible(on: boolean): void {

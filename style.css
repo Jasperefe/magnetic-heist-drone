@@ -2377,3 +2377,58 @@ html, body {
   .summary-panel .kept-note, .summary-panel .unlock-callout { margin-top: 6px; padding: 5px 8px; font-size: 12px; }
   .summary-panel .summary-actions { bottom: -10px; margin-bottom: -10px; padding-bottom: 10px; }
 }
+
+/* ───────────── Touch layout (phones/tablets without Pillowfort's gamepad) ───────────── */
+/* The desktop hint bar ("HOLD MAGNET · PULSE · BOOST", boost meter, pulse status) is replaced by the
+   buttons themselves; the bottom pill only appears while something is grabbed, to show its weight. */
+body.touch-ui .hud-bottom-center:not(.is-tethered) { display: none; }
+body.touch-ui .tether-pill .tether-sep,
+body.touch-ui .tether-pill .boost-pill-wrap,
+body.touch-ui .tether-pill #hud-pulse-ready { display: none; }
+body.touch-ui .tether-pill { padding: 6px 12px; font-size: 13px; }
+
+.tc-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; overflow: visible; }
+.tc-lbl { position: relative; z-index: 1; }
+.tc-boost::before {
+  /* Boost energy ring */
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  background: conic-gradient(#fde047 var(--fill, 360deg), rgba(15, 23, 42, 0.35) 0);
+  -webkit-mask: radial-gradient(circle, transparent 58%, #000 60%);
+  mask: radial-gradient(circle, transparent 58%, #000 60%);
+  z-index: 0;
+}
+.tc-boost.low::before { background: conic-gradient(#f87171 var(--fill, 0deg), rgba(15, 23, 42, 0.35) 0); }
+.tc-pulse.cooling { filter: grayscale(0.85) brightness(0.8); }
+.tc-cd { font-size: 15px; line-height: 1; color: #fde047; position: relative; z-index: 1; }
+.tc-cd:empty { display: none; }
+
+/* Upright phone: controls sit in the empty strip below the arena, the grabbed-item pill above them. */
+@media (orientation: portrait) {
+  body.touch-ui .tc-stick { left: 20px; bottom: max(28px, calc(env(safe-area-inset-bottom) + 18px)); width: 128px; height: 128px; }
+  body.touch-ui .tc-buttons { right: 14px; bottom: max(24px, calc(env(safe-area-inset-bottom) + 14px)); }
+  body.touch-ui .hud-bottom-center { margin-bottom: 196px; }
+}
+
+/* Sideways phone: smaller, more transparent controls tucked into the corners so the arena stays visible. */
+@media (orientation: landscape) and (max-height: 520px) {
+  body.touch-ui .tc-stick {
+    left: max(14px, env(safe-area-inset-left));
+    bottom: 12px;
+    width: 104px;
+    height: 104px;
+    background: rgba(15, 23, 42, 0.18);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+  body.touch-ui .tc-knob { width: 44px; height: 44px; }
+  body.touch-ui .tc-buttons {
+    right: max(10px, env(safe-area-inset-right));
+    bottom: 8px;
+    transform: scale(0.72);
+    transform-origin: bottom right;
+  }
+  body.touch-ui .tc-btn { opacity: 0.82; }
+  body.touch-ui .hud-bottom-center { margin-bottom: 6px; max-width: calc(100vw - 340px); }
+}

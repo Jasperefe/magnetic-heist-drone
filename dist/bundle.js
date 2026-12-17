@@ -21340,6 +21340,7 @@ var HudOverlay = class {
     if (this.waveBadge) {
       this.waveBadge.textContent = snap.arena ? `${t("fightArena")} \u2022 ${t("wave")} ${snap.wave}` : snap.endless ? `${t("wave")} ${snap.wave} \u2022 ${snap.levelTitle}` : snap.levelTitle;
     }
+    this.root.querySelector(".hud-bottom-center")?.classList.toggle("is-tethered", Boolean(snap.tetheredLabel));
     if (this.tetherLabelEl && this.tetherWeightEl) {
       const isCoarse = window.matchMedia?.("(pointer: coarse)")?.matches ?? false;
       if (snap.tetheredLabel) {
@@ -22262,11 +22263,12 @@ var TouchControls = class {
     this.root.innerHTML = `
       <div class="tc-stick"><div class="tc-knob"></div></div>
       <div class="tc-buttons">
-        <button class="tc-btn tc-boost" data-code="Space" data-mode="hold"></button>
-        <button class="tc-btn tc-pulse" data-code="KeyK" data-mode="tap"></button>
+        <button class="tc-btn tc-boost" data-code="Space" data-mode="hold"><span class="tc-lbl"></span></button>
+        <button class="tc-btn tc-pulse" data-code="KeyK" data-mode="tap"><span class="tc-lbl"></span><span class="tc-cd"></span></button>
         <button class="tc-btn tc-magnet" data-code="KeyJ" data-mode="hold"></button>
       </div>`;
     parent.appendChild(this.root);
+    document.body.classList.add("touch-ui");
     this.base = this.root.querySelector(".tc-stick");
     this.knob = this.root.querySelector(".tc-knob");
     this.relabel();
@@ -22327,8 +22329,23 @@ var TouchControls = class {
       if (el) el.textContent = txt;
     };
     set(".tc-magnet", t("tcMagnet"));
-    set(".tc-pulse", t("tcPulse"));
-    set(".tc-boost", t("tcBoost"));
+    set(".tc-pulse .tc-lbl", t("tcPulse"));
+    set(".tc-boost .tc-lbl", t("tcBoost"));
+  }
+  /** Shows boost energy as a ring on BOOST and the pulse cooldown on PULSE (replaces the desktop hint bar). */
+  setStatus(boostRatio, pulseCooldownSec, pulseCooldownRatio) {
+    if (!this.visible) return;
+    const boost = this.root.querySelector(".tc-boost");
+    const pulse = this.root.querySelector(".tc-pulse");
+    const cd = this.root.querySelector(".tc-pulse .tc-cd");
+    const b = Math.max(0, Math.min(1, boostRatio));
+    if (boost) {
+      boost.style.setProperty("--fill", `${Math.round(b * 360)}deg`);
+      boost.classList.toggle("low", b < 0.28);
+    }
+    const cooling = pulseCooldownRatio > 0.01;
+    pulse?.classList.toggle("cooling", cooling);
+    if (cd) cd.textContent = cooling ? pulseCooldownSec.toFixed(1) : "";
   }
   setVisible(on) {
     if (on === this.visible) return;
@@ -22825,8 +22842,10 @@ async function bootstrap() {
     timer.update(now);
     const dt = Math.min(0.05, timer.getDelta());
     world.step(dt, true);
-    hud.update(world.getHudSnapshot(), meta.data);
+    const snap = world.getHudSnapshot();
+    hud.update(snap, meta.data);
     touch?.setVisible(world.screen === "playing" && !hud.isModalOpen());
+    touch?.setStatus(snap.boostRatio, snap.pulseCooldownSec, snap.pulseCooldownRatio);
   };
   requestAnimationFrame(loop);
   requestAnimationFrame(() => requestAnimationFrame(() => window.__mhdLoading?.done()));
