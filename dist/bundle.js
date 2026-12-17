@@ -20256,15 +20256,15 @@ var HeistWorld = class {
           Math.min(1.8, 1.3 + (this.combo - 2) * 0.12)
         );
       }
-      this.showBanner(`${meta.title} ${label} +$${bonus.toLocaleString()}`);
-    } else {
-      this.showBanner(`${label} +$${bonus.toLocaleString()}`);
+    } else if (wx !== void 0 && wy !== void 0 && wz !== void 0) {
+      this.spawnPopup(wx, wy + 0.7, wz, `+$${bonus.toLocaleString()}`, "#fde047", 0.95);
     }
+    void label;
     return bonus;
   }
   showBanner(text) {
     this.bannerText = text;
-    this.bannerTimer = 2;
+    this.bannerTimer = 1.7;
   }
   damageDrone(amount, msg) {
     if (this.invulnTimer > 0 || this.screen !== "playing") return;
@@ -20282,7 +20282,7 @@ var HeistWorld = class {
     this.invulnTimer = 0.45;
     this.shakeIntensity = Math.max(this.shakeIntensity, 0.42);
     audio.play("laser_hit");
-    this.showBanner(msg);
+    void msg;
     if (this.droneRb) {
       const dp = this.droneRb.translation();
       this.spawnPopup(dp.x, dp.y + 1.1, dp.z, t("popupOuch", { n: amount }), "#fb7185", 1.1);
@@ -21233,6 +21233,7 @@ var HudOverlay = class {
     this.tetherLabelEl = null;
     this.tetherWeightEl = null;
     this.pulseReadyEl = null;
+    this.lastArmorSeen = null;
     this.boostFillEl = null;
     this.toastEl = null;
     this.edgeLootEl = null;
@@ -21340,6 +21341,15 @@ var HudOverlay = class {
     if (this.waveBadge) {
       this.waveBadge.textContent = snap.arena ? `${t("fightArena")} \u2022 ${t("wave")} ${snap.wave}` : snap.endless ? `${t("wave")} ${snap.wave} \u2022 ${snap.levelTitle}` : snap.levelTitle;
     }
+    if (snap.screen === "playing" && this.lastArmorSeen !== null && snap.armor < this.lastArmorSeen - 0.5) {
+      const card = this.armorFill?.closest(".stat-card");
+      if (card) {
+        card.classList.remove("hurt");
+        void card.offsetWidth;
+        card.classList.add("hurt");
+      }
+    }
+    this.lastArmorSeen = snap.screen === "playing" ? snap.armor : null;
     this.root.querySelector(".hud-bottom-center")?.classList.toggle("is-tethered", Boolean(snap.tetheredLabel));
     if (this.tetherLabelEl && this.tetherWeightEl) {
       const isCoarse = window.matchMedia?.("(pointer: coarse)")?.matches ?? false;

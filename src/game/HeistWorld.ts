@@ -4144,16 +4144,17 @@ export class HeistWorld {
           Math.min(1.8, 1.3 + (this.combo - 2) * 0.12)
         );
       }
-      this.showBanner(`${meta.title} ${label} +$${bonus.toLocaleString()}`);
-    } else {
-      this.showBanner(`${label} +$${bonus.toLocaleString()}`);
+      // The floating popup above already shows this; no centre banner (it covered the action).
+    } else if (wx !== undefined && wy !== undefined && wz !== undefined) {
+      this.spawnPopup(wx, wy + 0.7, wz, `+$${bonus.toLocaleString()}`, '#fde047', 0.95);
     }
+    void label;
     return bonus;
   }
 
   private showBanner(text: string): void {
     this.bannerText = text;
-    this.bannerTimer = 2.0;
+    this.bannerTimer = 1.7;
   }
 
   private damageDrone(amount: number, msg: string): void {
@@ -4172,7 +4173,7 @@ export class HeistWorld {
     this.invulnTimer = 0.45;
     this.shakeIntensity = Math.max(this.shakeIntensity, 0.42);
     audio.play('laser_hit');
-    this.showBanner(msg);
+    void msg; // Hits are shown by the armor panel flashing (HudOverlay), not a centre banner.
     if (this.droneRb) {
       const dp = this.droneRb.translation();
       this.spawnPopup(dp.x, dp.y + 1.1, dp.z, t('popupOuch', { n: amount }), '#fb7185', 1.1);

@@ -124,6 +124,7 @@ export class HudOverlay {
   private tetherLabelEl: HTMLElement | null = null;
   private tetherWeightEl: HTMLElement | null = null;
   private pulseReadyEl: HTMLElement | null = null;
+  private lastArmorSeen: number | null = null;
   private boostFillEl: HTMLElement | null = null;
   private toastEl: HTMLElement | null = null;
   private edgeLootEl: HTMLElement | null = null;
@@ -264,6 +265,16 @@ export class HudOverlay {
         : snap.levelTitle;
     }
 
+    // Taking damage flashes and shakes the armor panel instead of showing a banner.
+    if (snap.screen === 'playing' && this.lastArmorSeen !== null && snap.armor < this.lastArmorSeen - 0.5) {
+      const card = this.armorFill?.closest('.stat-card') as HTMLElement | null;
+      if (card) {
+        card.classList.remove('hurt');
+        void card.offsetWidth;
+        card.classList.add('hurt');
+      }
+    }
+    this.lastArmorSeen = snap.screen === 'playing' ? snap.armor : null;
     // Touch layouts only show the bottom pill while something is grabbed (see body.touch-ui in style.css).
     this.root.querySelector('.hud-bottom-center')?.classList.toggle('is-tethered', Boolean(snap.tetheredLabel));
     if (this.tetherLabelEl && this.tetherWeightEl) {

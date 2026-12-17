@@ -2432,3 +2432,15 @@ body.touch-ui .tether-pill { padding: 6px 12px; font-size: 13px; }
   body.touch-ui .tc-btn { opacity: 0.82; }
   body.touch-ui .hud-bottom-center { margin-bottom: 6px; max-width: calc(100vw - 340px); }
 }
+
+/* Hit feedback on the armor panel (replaces "HIT BY …" banners) */
+.stat-card.hurt { animation: hud-hurt 0.45s ease-out; }
+@keyframes hud-hurt {
+  0% { transform: translateX(0); box-shadow: 0 0 0 4px #ef4444, 0 0 22px 6px rgba(239, 68, 68, 0.75); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  100% { transform: translateX(0); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+/* Smaller, quicker centre banners on phones */
+body.touch-ui .toast-banner { font-size: 12px; padding: 4px 12px; max-width: min(70vw, 420px); }
